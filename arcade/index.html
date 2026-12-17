@@ -182,7 +182,7 @@ canvas.spr{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 .tok.lift,.pc.lift{opacity:.3}
 .tok.done{box-shadow:none;cursor:default;font-size:14px;min-height:34px;padding:2px 8px 2px 2px;border-width:2px}
 .tok.done canvas{width:24px;height:24px}
-.ghost{position:fixed;pointer-events:none;z-index:50;opacity:.9;margin:0;transform:rotate(-4deg)}
+.dragghost{position:fixed;pointer-events:none;z-index:50;opacity:.9;margin:0;transform:rotate(-4deg)}
 .bins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media(max-width:640px){.bins{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bin{border:3px solid var(--ink);background:var(--paper2);min-height:120px;display:flex;flex-direction:column;cursor:pointer}
@@ -962,7 +962,7 @@ function dnd(items,targets,drop){
   items.forEach(it=>{
     it.addEventListener('click',e=>{if(it.classList.contains('done'))return;e.stopPropagation();if(it._dragged)return;const was=sel===it;unsel();if(!was){sel=it;it.classList.add('sel');SFX.click()}});
     it.addEventListener('pointerdown',e=>{if(it.classList.contains('done')||(e.pointerType==='mouse'&&e.button!==0))return;const r=it.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;let ghost=null;
-      const mv=ev=>{if(!ghost&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>8){ghost=it.cloneNode(true);ghost.classList.remove('sel');ghost.classList.add('ghost');ghost.style.width=r.width+'px';ghost.style.height=r.height+'px';
+      const mv=ev=>{if(!ghost&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>8){ghost=it.cloneNode(true);ghost.classList.remove('sel');ghost.classList.add('dragghost');ghost.style.width=r.width+'px';ghost.style.height=r.height+'px';
           const cs=it.querySelectorAll('canvas'),gs=ghost.querySelectorAll('canvas');cs.forEach((c,i)=>{try{gs[i].getContext('2d').drawImage(c,0,0)}catch(_){}});document.body.appendChild(ghost);it.classList.add('lift')}
         if(ghost){ev.preventDefault();ghost.style.left=(ev.clientX-r.width/2)+'px';ghost.style.top=(ev.clientY-r.height/2)+'px'}};
       const up=ev=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);
