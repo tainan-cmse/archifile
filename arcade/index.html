@@ -75,6 +75,38 @@ canvas.spr{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 .opt[disabled]{pointer-events:none}
 .ic{flex:none}
 .prog{font-size:14px;color:var(--muted)}
+/* scenes (scenes.js) */
+.stagewrap{position:relative;flex:1;display:flex;min-height:170px;margin:-14px -14px 22px;border-bottom:4px solid var(--ink);overflow:hidden}
+.stagewrap .stage{position:relative;z-index:1;flex:1;min-height:0}
+.stagewrap .prog{position:absolute;z-index:3;top:8px;left:8px;background:rgba(255,255,255,.9);border:2px solid var(--ink);padding:0 8px;color:var(--ink)}
+.stagewrap .prog:empty{display:none}
+canvas.scnbg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0}
+.scnhud{position:absolute;z-index:3;top:8px;right:8px;display:flex;align-items:center;gap:5px;background:rgba(23,18,31,.82);color:#fff;border:2px solid var(--ink);padding:1px 7px;font-size:13px;line-height:1.5;white-space:nowrap}
+.scnhud canvas{width:14px;height:14px}
+.pics{position:absolute;z-index:2;left:8px;right:8px;top:44px;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}
+.pics>span{animation:scnpop .35s steps(4) both}
+.sp-i{display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.86);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:4px}
+.sp-i i{font-style:normal;font-size:12px;line-height:1.3;margin-top:2px}
+.sp-a{font-size:18px;color:var(--ink);text-shadow:0 0 3px #fff}
+.sp-c{background:var(--yellow);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:0 8px;font-size:17px;line-height:1.6}
+canvas.pp{image-rendering:pixelated;display:block}
+@keyframes scnpop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.a-bob{animation:scnbob 1s steps(2) infinite}.a-shake{animation:scnshake .5s steps(3) infinite}.a-scnspin{animation:scnspin 2s steps(8) infinite}
+.a-scnpulse{animation:scnpulse 1s steps(3) infinite}.a-scndrip{animation:scndrip 1.2s steps(4) infinite}.a-scnstamp{animation:scnstamp 1.4s steps(3) infinite}.a-wiggle{animation:scnshake 1s steps(2) infinite}
+@keyframes scnbob{50%{transform:translateY(-4px)}}
+@keyframes scnshake{0%,100%{transform:translateX(0)}33%{transform:translateX(-3px)}66%{transform:translateX(3px)}}
+@keyframes scnspin{to{transform:rotate(360deg)}}
+@keyframes scnpulse{50%{transform:scale(1.15)}}
+@keyframes scndrip{0%{transform:translateY(-4px)}100%{transform:translateY(4px)}}
+@keyframes scnstamp{0%,60%{transform:translateY(0)}20%{transform:translateY(-6px)}}
+.qscene{position:relative;display:flex;align-items:flex-end;min-height:128px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.qscene .boss{position:relative;z-index:1;flex-direction:row;align-items:flex-end;gap:4px;padding:0 0 0 6px}
+.qscene .boss canvas{width:104px;height:104px}
+.qscene .bubble{align-self:flex-start;margin-top:34px;max-width:46vw}
+.qscene .pics{left:auto;right:8px;top:36px;bottom:6px;justify-content:flex-end;align-content:center;max-width:52%}
+.qwrap{grid-template-columns:1fr!important}
+@media(max-width:640px){.qscene{min-height:112px}.qscene .boss canvas{width:84px!important;height:84px!important}.qscene .bubble{font-size:13px;margin-top:30px;max-width:34vw}.qscene .pics{max-width:56%;gap:4px}.scnhud{font-size:11px;padding:0 5px}.pics .sp-c{font-size:14px;padding:0 5px}.sp-i{padding:2px}}
+@media(prefers-reduced-motion:reduce){.pics>span,.pics canvas{animation:none!important}}
 /* placement result */
 .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}
 @media(max-width:640px){.res{grid-template-columns:1fr}}
@@ -215,6 +247,83 @@ canvas.spr{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 .qr{background:#fff;border:3px solid var(--ink);padding:6px;width:180px;height:180px;image-rendering:pixelated}
 .toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:50;background:var(--ink);color:#fff;padding:8px 14px;border:3px solid var(--yellow);width:max-content;max-width:90%;font-size:15px}
 .vs{width:100%;max-width:640px}
+/* readability: crisp text for reading, pixel font only for big titles */
+:root{--tx:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;--muted:#574f45}
+body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
+.mq h1,.logo b,.press,.stamp,.stars,.flash,.code,.big,#v-over .cnt,.qhud .sc,.card h2,.ws h2,.clue .cn{font-family:var(--px);-webkit-font-smoothing:none;font-weight:400}
+.mq h1{font-size:clamp(26px,5vw,36px)}
+.mq small{font:700 13px/1.5 var(--tx);letter-spacing:.06em;color:#2a1d14}
+.logo span{font:700 clamp(16px,3vw,20px)/1.4 var(--tx);letter-spacing:.06em}
+.dlg .who{font-weight:700;font-size:16px}
+.dlg .txt{font-size:19px;line-height:1.75}
+.opt{font-size:18px;font-weight:500}
+.qcard h3{font-weight:700;font-size:clamp(20px,2.6vw,24px)}
+.qcard .src{font-size:14px;font-weight:700}
+.prog{font-size:15px;color:var(--muted)}
+.stagewrap .prog{font-weight:700;font-size:15px;color:var(--ink)}
+.bubble{font-size:16px;font-weight:700}
+.hud,.qhud{font-size:16px}.hud b{font-weight:700}
+.node .lab{font-size:17px;font-weight:700}.node .st{font-size:15px;font-weight:700}.node .tag{font-size:13px;font-weight:700}.node .pass{font-weight:700}
+.stamps span{font-size:13px;font-weight:700}
+.card .kick{font-size:15px;font-weight:700}
+.item{font-size:16px}
+.fb{font-size:17px}.fb b{font-weight:700;font-size:21px}
+.hint{font-size:17px}
+.btn{font-weight:700}
+.mapbar .btn{font-size:16px}
+.sys button{font-size:15px;font-weight:700}
+.tiny{font-size:15px;color:#fff}
+.bcard{font-size:16px}.bcard .bn{font-size:19px;font-weight:700}.bcard .bs{font-size:15px;font-weight:700}.bcard .bd{font-size:15px;color:var(--muted)}
+.ws{font-family:var(--tx);font-size:16px}.ws h3{font:700 19px/1.3 var(--tx)}.ws .meta{font-size:15px}
+.draft{font-size:14px}
+.clue .ck{font-size:14px;font-weight:700}
+.tagline{font-size:18px;font-weight:700}
+.tok{font-size:17px}.tok.done{font-size:15px}
+.seq li{font-size:18px}
+.netbar,.qopp,.toast{font-size:16px}
+.bar{font-size:16px}
+.tally{font-size:19px}
+.scnhud{font-size:14px;font-weight:700}
+.sp-i i{font-size:13px;font-weight:700}
+.qwrap{align-content:start}
+.qscene{min-height:150px}
+.note{max-width:780px;margin:18px auto 0;color:#fff;font:500 16px/1.75 var(--tx);background:rgba(14,10,22,.8);border:3px solid var(--night2);border-radius:8px;padding:14px 20px}
+.note h2{margin:0 0 6px;font:400 24px/1.3 var(--px);color:var(--yellow);-webkit-font-smoothing:none}
+.note ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.note b{color:var(--yellow);font-weight:700}
+.note .draftnote{margin:10px 0 0;color:#d9d0f0}
+.note details{margin-top:12px;border-top:2px dashed #5b4a8c;padding-top:10px}
+.note summary{cursor:pointer;color:var(--yellow);font-weight:700;min-height:32px}
+.note details ul{margin-top:8px;color:#e9e2ff;font-size:15px}
+@media(max-width:640px){.dlg .txt{font-size:18px}.opt{font-size:17px}.scnhud{font-size:12px}.qscene{min-height:116px}.qscene .bubble{font-size:14px}.ws table{font-size:14px}.note{font-size:15px;padding:12px 14px}}
+
+/* 首頁檔案館場景 */
+#v-title{overflow:hidden;padding-bottom:46px}
+#v-title>*:not(canvas):not(.scnhud):not(.pics){position:relative;z-index:1}
+#v-title .scnhud{top:auto;bottom:8px;right:50%;transform:translateX(50%)}
+#v-title .press{text-shadow:3px 3px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}
+#v-title .tiny{background:rgba(14,10,22,.78);color:#fff;padding:4px 10px;border:2px solid var(--ink);max-width:92%}
+#v-title .lineup canvas{filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+
+/* 一點點像素感（ewen：字太清楚了，加 3% 像素感）：標籤和按鈕用像素字，內文保留清楚字體但加硬邊陰影 */
+.dlg .who,.opt .k,.btn,.sys button,.node .lab,.bubble,.stagewrap .prog,.qcard .src,.scnhud,.tagline,.card .kick,.bcard .bn,.ws h3,.note summary,.mq small,.logo span,#v-title .tiny{font-family:var(--px);font-weight:400;-webkit-font-smoothing:none;letter-spacing:.04em}
+.dlg .who{font-size:18px}.opt .k{font-size:18px}.btn{font-size:18px}.mapbar .btn,.sys button{font-size:17px}.node .lab{font-size:18px}.bubble{font-size:17px}
+.stagewrap .prog{font-size:16px}.qcard .src{font-size:15px}.tagline{font-size:19px}.card .kick{font-size:16px}.bcard .bn{font-size:20px}.ws h3{font-size:20px}
+.mq small{font-size:13px}.logo span{font-size:clamp(17px,3vw,21px)}.scnhud{font-size:15px}
+.dlg .txt,.opt,.qcard h3,.fb,.hint,.item,.tok,.seq li{text-shadow:1px 1px 0 rgba(40,24,10,.13)}
+.note,.toast,.netbar{text-shadow:1px 1px 0 rgba(0,0,0,.55)}
+@media(max-width:640px){#v-title{gap:10px;padding-bottom:54px}#lineup{flex-wrap:nowrap;gap:2px}#lineup canvas{width:50px!important;height:50px!important}.stagewrap .scnhud{top:auto;bottom:6px}.dlg .who,.opt .k,.btn{font-size:17px}.scnhud{font-size:13px}.bubble{font-size:15px}}
+
+/* 檔案館也出現在序章、任務地圖、結局 */
+.map canvas.scnbg{border:3px solid var(--ink);opacity:.95}
+.map .scnhud,.map .pics{display:none}
+#v-end{overflow:hidden;padding-bottom:46px}
+#v-end>*:not(canvas):not(.scnhud):not(.pics){position:relative;z-index:1}
+#v-end .scnhud{top:auto;bottom:8px;right:50%;transform:translateX(50%)}
+#v-end>div:first-of-type{background:var(--yellow);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:2px 14px;font-family:var(--px);-webkit-font-smoothing:none}
+/* 再多 5% 像素感：對話框內文也用像素字 */
+.dlg .txt{font-family:var(--px);font-weight:400;-webkit-font-smoothing:none;font-size:21px;line-height:1.7;letter-spacing:.03em;text-shadow:none}
+@media(max-width:640px){.dlg .txt{font-size:18px}.map canvas.scnbg{border:0}#v-end>div:first-of-type{font-size:26px!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -236,8 +345,7 @@ canvas.spr{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
     </section>
 
     <section class="view" id="v-chat" hidden>
-      <div class="prog" id="chatProg"></div>
-      <div class="stage" id="chatStage"></div>
+      <div class="stagewrap" id="chatWrap"><div class="prog" id="chatProg"></div><div class="stage" id="chatStage"></div></div>
       <div class="dlg"><span class="who" id="chatWho">檔案導覽員 卷卷</span><div class="txt" id="chatTxt"></div><span class="more blink" id="chatMore">▼</span><div class="opts" id="chatOpts"></div></div>
     </section>
 
@@ -262,7 +370,7 @@ canvas.spr{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
       <div class="qhud"><span id="qStage"></span><span class="sc" id="qScore">000000</span><span class="hearts" id="qHearts"></span><span class="combo" id="qCombo"></span></div>
       <div class="qopp" id="qOpp" hidden></div>
       <div class="qwrap">
-        <div class="boss"><canvas class="spr bob" id="qBoss" width="144" height="144"></canvas><div class="bubble" id="qBubble">準備好了嗎？</div></div>
+        <div class="qscene" id="qScene"><div class="boss"><canvas class="spr bob" id="qBoss" width="144" height="144"></canvas><div class="bubble" id="qBubble">準備好了嗎？</div></div></div>
         <div>
           <div class="qcard box-frame" id="qCard">
             <div class="src" id="qSrc"></div>
@@ -288,13 +396,32 @@ canvas.spr{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
     <div class="sys"><button id="bGo">START ▶</button><button id="bMap">任務地圖</button><button id="bSnd" aria-pressed="true">音樂 開</button></div>
   </div>
 </div>
-<p class="note"><b>試玩版說明：</b>題目取自目前 archifile 網站各箱小遊戲的文字，是草稿，等各箱展板依校對定稿後再換成正式題目（題庫在獨立的 questions.js，解謎劇情在 story.js，實作關小遊戲在 minigames.js，搭檔隊長和技能在 buddies.js，都可以直接改文字）。開場可選一個人玩、兩個人在同一台手機或平板輪流玩，或兩個人各用自己的手機連線對戰（三種玩法的進度分開存）。連線對戰要在網站上開才能用，在預覽頁裡連不上；它靠 PeerJS 的免費公用伺服器配對，有些學校或展場網路會擋住，這時可以改用手機網路或同機輪流。每位玩家選一位隊長當搭檔，每一關可以用一次搭檔技能。每一箱先答 5 題問答，再玩一關實作關。進度只存在這台裝置的瀏覽器裡，不會上傳（連線時只把兩人的作答進度傳給對方）。鍵盤可用 1～4 或 A～D 作答、Enter 下一步。</p>
+<section class="note" aria-label="怎麼玩">
+  <h2>怎麼玩</h2>
+  <ul>
+    <li><b>三種玩法：</b>一個人玩、兩個人用同一台手機或平板輪流玩，或兩個人各用自己的手機連線比賽。</li>
+    <li><b>每一箱：</b>先答 5 題問答，再玩一關實作關。每一關可以用一次搭檔隊長的技能。</li>
+    <li><b>操作：</b>直接點答案；用鍵盤的話，1～4 或 A～D 作答，Enter 下一步。</li>
+    <li><b>進度：</b>只存在這台裝置的瀏覽器裡。</li>
+    <li><b>天氣：</b>畫面角落會顯示今天的日期、時間和天氣。第一次會問能不能用位置，不想給就顯示臺北的天氣。</li>
+  </ul>
+  <p class="draftnote">這是試玩版，題目還是草稿，展板定稿後會換成正式題目。</p>
+  <details>
+    <summary>給工作人員</summary>
+    <ul>
+      <li>文字都可以直接改：題庫 questions.js（每題的 pic 是題目上方的小圖）、劇情 story.js、實作關 minigames.js、搭檔 buddies.js、場景和天氣 scenes.js。</li>
+      <li>連線對戰只能在網站上開，預覽頁裡連不上。配對用 PeerJS 的免費公用伺服器，有些學校或展場網路會擋住，這時可以改用手機網路或同機輪流。連線時只把兩人的作答進度傳給對方。</li>
+      <li>天氣資料來自 Open-Meteo。位置只用來查天氣，不會存起來，也不會傳到別的地方；不允許定位或查不到時，用臺北（國家檔案館所在地）。</li>
+    </ul>
+  </details>
+</section>
 
 <script src="lib/qrcode.js"></script>
 <script src="questions.js"></script>
 <script src="story.js"></script>
 <script src="minigames.js"></script>
 <script src="buddies.js"></script>
+<script src="scenes.js"></script>
 <script>
 (()=>{
 const DATA=window.QUIZ_DATA, $=id=>document.getElementById(id);
@@ -439,7 +566,7 @@ async function guestJoin(first){
   S.players=[{name:(su.players&&su.players[0].name)||'',buddy:su.players&&su.players[0].buddy},{name:(old[1]&&old[1].name)||'',buddy:first?null:S.buddy}];save();
   if(!first){send('buddy',{k:1,b:S.buddy});send('ready');N.oppReady=true;toast('重新連上了！');return openMap()}
   S.solved=false;S.place=null;save();
-  show('chat');bgm('map');const st=$('chatStage');st.innerHTML='';const g=sprite('guide',144);g.classList.add('bob');const h=sprite('player',96),me=p2(120);st.append(h,me,g);
+  show('chat');bgm('map');chatScene('gate');const st=$('chatStage');st.innerHTML='';const g=sprite('guide',144);g.classList.add('bob');const h=sprite('player',96),me=p2(120);st.append(h,me,g);
   const GN=DATA.guide.name;$('chatProg').textContent='序章 ・ '+ST.name;
   await talk(g,GN,[`加入成功！你是 ${pl(1)}，要和 ${pl(0)} 一起查案。`]);
   await storyTalk({g:{cv:g,name:GN}},ST.opening,'g');
@@ -681,12 +808,23 @@ function pick(n){const box=document.querySelector('#v-'+cur+' .opts:not([hidden]
 function go(){if(advance){const a=advance;advance=null;a();return true}const p=document.querySelector('#v-'+cur+' [data-primary]:not([hidden]):not([disabled])');if(p){p.click();return true}return false}
 let leaveArmed=0;function confirmLeave(){if(Date.now()-leaveArmed<3000)return true;leaveArmed=Date.now();const t='再按一次「任務地圖」就離開這一關（進度不保留）';if(cur==='mini')$('mnBub').textContent=t;else bubble(t);return false}
 
+/* ---------- scenes / pictures (scenes.js) ---------- */
+let titleScn=null,chatScn=null,quizScn=null,nextPic=null,nextPre=null;
+function titleScene(){if(!window.SCN)return;const host=$('v-title');if(!titleScn){SCN.setToast(toast);titleScn=new SCN.Scene(host,{noAsk:true,ground:()=>{const r=host.getBoundingClientRect(),l=$('lineup').getBoundingClientRect();return r.height?(l.bottom-r.top-6)/r.height:.6}})}titleScn.set('title')}
+function chatScene(key){if(!window.SCN)return;if(!chatScn){SCN.setToast(toast);chatScn=new SCN.Scene($('chatWrap'))}chatScn.clear();chatScn.set(key==='final'||key==='hall'||key==='gate'?key:(STG[key]?key:'hall'))}
+let mapScn=null,endScn=null;
+function mapScene(){if(!window.SCN)return;if(!mapScn){SCN.setToast(toast);mapScn=new SCN.Scene($('map'),{noAsk:true})}mapScn.set('mapbg')}
+function endScene(){if(!window.SCN)return;const v=$('v-end');if(!endScn){SCN.setToast(toast);endScn=new SCN.Scene(v,{noAsk:true,ground:()=>{const r=v.getBoundingClientRect(),l=$('endL').getBoundingClientRect();return r.height?(l.bottom-r.top-6)/r.height:.4}})}endScn.attach(v);endScn.set('endgate')}
+function quizScene(id){if(!window.SCN)return;if(!quizScn){SCN.setToast(toast);quizScn=new SCN.Scene($('qScene'),{size:()=>innerWidth<640?32:44})}quizScn.clear();quizScn.set(id)}
+function linePic(text){if(!chatScn)return;if(nextPic){chatScn.pic(nextPic);nextPic=null;nextPre=null;return}chatScn.text(text,nextPre);nextPre=null}
+function qPic(q){if(quizScn)quizScn.pic(q.pic||'question')}
+function aPic(q,ok){if(!quizScn)return;const it=SCN.fromText(q.e,4);quizScn.show([...SCN.parse(ok?'check:stamp':'cross:shake'),...(it.length?it:SCN.parse(q.pic||''))])}
 /* ---------- dialogue engine ---------- */
 let typing=null;
 function typeText(el,text){return new Promise(res=>{el.textContent='';let i=0;const done=()=>{clearInterval(typing);typing=null;el.textContent=text;res()};
   typing=setInterval(()=>{i++;el.textContent=text.slice(0,i);if(i%2)SFX.blip();if(i>=text.length)done()},38);el._skip=done})}
 async function line(cv,name,text,expr='talk'){
-  $('chatWho').textContent=name;$('chatOpts').innerHTML='';$('chatMore').hidden=true;cv&&setExpr(cv,'talk');
+  $('chatWho').textContent=name;$('chatOpts').innerHTML='';$('chatMore').hidden=true;cv&&setExpr(cv,'talk');linePic(text);
   const el=$('chatTxt');let skipped=false;const p=typeText(el,text);advance=()=>{skipped=true;el._skip()};await p;advance=null;
   cv&&setExpr(cv,expr==='talk'?'idle':expr)}
 function waitTap(){$('chatMore').hidden=false;return new Promise(r=>{advance=()=>{SFX.click();$('chatMore').hidden=true;r()}})}
@@ -699,7 +837,7 @@ async function storyTalk(cast,lines,def){for(const l of lines){const o=typeof l=
   await line(c&&c.cv,c?c.name:'',fill(o.t),o.e||'talk');if(o.e&&o.e!=='talk'&&c)setExpr(c.cv,o.e,1600);await waitTap()}}
 
 /* ---------- title ---------- */
-function title(){show('title');const lu=$('lineup');lu.innerHTML='';['box1','box2','guide','player','box3','box4'].forEach((w,i)=>{const cv=sprite(w,72);cv.classList.add('bob');cv.style.animationDelay=(i*.2)+'s';lu.appendChild(cv)});
+function title(){show('title');setTimeout(titleScene,0);const lu=$('lineup');lu.innerHTML='';['box1','box2','guide','player','box3','box4'].forEach((w,i)=>{const cv=sprite(w,72);cv.classList.add('bob');cv.style.animationDelay=(i*.2)+'s';lu.appendChild(cv)});
   $('tagline').textContent=ST.name+'：'+ST.tagline;
   $('bResume').hidden=!(S.place||S.partner)}
 $('bStart').onclick=()=>{ac();SFX.coin();setTimeout(()=>bgm('map'),400);intro()};
@@ -707,7 +845,7 @@ $('bResume').onclick=()=>{ac();SFX.click();bgm('map');openMap()};
 
 /* ---------- opening chat + placement test ---------- */
 async function intro(){
-  show('chat');const st=$('chatStage');st.innerHTML='';const g=sprite('guide',144);g.classList.add('bob');const me=sprite('player',120);st.append(me,g);
+  show('chat');chatScene('gate');const st=$('chatStage');st.innerHTML='';const g=sprite('guide',144);g.classList.add('bob');const me=sprite('player',120);st.append(me,g);
   const G=DATA.guide.name;$('chatProg').textContent='序章 ・ 和導覽員聊聊';
   await talk(g,G,['嗨！我是檔案導覽員卷卷。歡迎來到「檔案國家隊」的訓練基地！']);
   if(ROOM&&netOK()){await line(g,G,`你的朋友邀請你加入連線房間 ${ROOM}！要加入嗎？`);if(!(await choose(['加入！','不用，我要自己選玩法']))){setMode('net');return guestJoin(true)}}
@@ -743,10 +881,10 @@ async function intro(){
 async function placement(g,me){
   const Q=DATA.placement,ans=[];const G=DATA.guide.name;
   for(let i=0;i<Q.length;i++){const q=Q[i];$('chatProg').textContent=`入隊測驗 ${i+1} / ${Q.length}`;
-    await line(g,G,q.q);const ord=shuffle(q.o.map((t,j)=>({t,ok:j===0})));const k=await choose(ord.map(o=>o.t));const ok=ord[k].ok;
+    nextPic=q.pic||'question';await line(g,G,q.q);const ord=shuffle(q.o.map((t,j)=>({t,ok:j===0})));const k=await choose(ord.map(o=>o.t));const ok=ord[k].ok;
     ans.push({box:q.box,q:q.q,pick:ord[k].t,ans:q.o[0],ok,e:q.e});
     if(ok){SFX.ok();setExpr(g,'happy',1400);setExpr(me,'happy',1400)}else{SFX.ng();setExpr(g,'shock',1400);setExpr(me,'sad',1400)}
-    await talk(g,G,[(ok?'答對了！':`其實是「${q.o[0]}」。`)+q.e])}
+    nextPre=ok?'check:stamp':'cross:shake';await talk(g,G,[(ok?'答對了！':`其實是「${q.o[0]}」。`)+q.e])}
   const score=ans.filter(a=>a.ok).length;
   const per={};BOXES.forEach(b=>per[b]={n:0,ok:0});ans.forEach(a=>{per[a.box].n++;if(a.ok)per[a.box].ok++});
   let rec=null,worst=2;BOXES.forEach(b=>{if(!per[b].n)return;const r=per[b].ok/per[b].n;if(r<worst){worst=r;rec=b}});
@@ -787,7 +925,7 @@ function openMap(){
   $('mStamps').innerHTML=BOXES.map((b,i)=>`<span class="${cleared(b)?'on':''}" title="${sname(b)}">${cleared(b)?'合格':NUM[i]}</span>`).join('');
   $('mScore').textContent=Object.values(S.stages).reduce((a,s)=>a+(s.best||0),0);
   $('bUnlock').hidden=finalOpen();
-  const map=$('map');map.querySelectorAll('.node').forEach(n=>n.remove());
+  const map=$('map');map.querySelectorAll('.node').forEach(n=>n.remove());setTimeout(mapScene,0);
   const ids=[...BOXES,'final'];
   ids.forEach(id=>{const s=STG[id],b=document.createElement('button');b.className='node';b.dataset.id=id;const lock=id==='final'&&!finalOpen();if(lock)b.classList.add('lock');
     const st=S.stages[id];
@@ -849,7 +987,7 @@ async function startStage(id,seed){
   let pool;if(id==='final'){pool=shuffle(BOXES.flatMap(b=>STG[b].questions.map(q=>Object.assign({box:b},q))),R).slice(0,10)}else{pool=shuffle(s.questions.map(q=>Object.assign({box:id},q)),R).slice(0,GD[id]?(DUO()?GD.quizCount+1:GD.quizCount):8)}
   G={id,pool,mini:null,i:0,score:0,hearts:3,combo:0,ok:0,n:0,skill:1,guard:0,used:false,out:false,cont:2,log:[],time:id==='final'?15:20,t0:0,cur:0,seed:seed!=null?seed:null,live:true,duo:null};
   if(NET()&&(!N.opp||N.opp.id!==id))N.opp={id,i:0,n:pool.length,score:0,hearts:3};
-  show('chat');const st=$('chatStage');st.innerHTML='';const b=sprite(id,144);b.classList.add('bob');const me=sprite('player',120);st.append(me,b);
+  show('chat');chatScene(id);const st=$('chatStage');st.innerHTML='';const b=sprite(id,144);b.classList.add('bob');const me=sprite('player',120);st.append(me,b);
   $('chatProg').textContent=`${sname(id)} ・ ${s.title}`;
   if(DUO()){const me2=p2(120);st.insertBefore(me2,b);
     for(const k of [0,1])if(!S.players[k].buddy){await line(b,s.boss,`${pl(k)}，`+BD.ask);S.players[k].buddy=await buddyCards($('chatOpts'),null,k?S.players[0].buddy:null,'1P ');save()}
@@ -870,7 +1008,7 @@ async function startStage(id,seed){
   await talk(b,s.boss,[fill(id==='final'?ST.finalBefore:ST.clues[id].before)]);
   if(DUO())await line(b,s.boss,`${pl(0)}和${pl(1)}輪流答，一共 ${pool.length} 題，一人 ${pool.length/2} 題。各自失誤 3 次就要下場休息，兩個人都下場才要接關。${GD[id]?`答完再一起合作挑戰實作關「${GD[id].title.replace('實作關：','')}」。`:''}READY？`);
   else await line(b,s.boss,(NET()&&live2()?`${pl(OPP())} 也在同時挑戰一樣的題目，各自算分！`:'')+(GD[id]?`先答 ${pool.length} 題問答，再挑戰實作關「${GD[id].title.replace('實作關：','')}」。問答失誤 3 次就要接關。READY？`:`一共 ${pool.length} 題，失誤 3 次就要接關。READY？`));await choose(['GO！']);
-  show('quiz');bgm('quiz');$('qBoss')._who=id;live.add($('qBoss'));setExpr($('qBoss'),'idle');
+  show('quiz');bgm('quiz');quizScene(id);$('qBoss')._who=id;live.add($('qBoss'));setExpr($('qBoss'),'idle');
   $('qStage').textContent=sname(id);$('qBud').innerHTML='';$('qBud').appendChild(sprite(curBK(),40));ask();
 }
 let tmr=null,tLeft=0;
@@ -888,7 +1026,7 @@ function ask(){
   if(G.P){$('qStage').textContent=`${sname(G.id)} ・ ${pl(G.cur)} 的回合`;$('qBud').innerHTML='';$('qBud').appendChild(sprite(curBK(),40));if(G.i===0||G.P[1-G.cur].out===false)flash(`${pl(G.cur)} 答題`,G.cur?'#8a4fd6':'#3a8fd6')}
   if(G.n===0&&G.guard&&buddy()&&buddy().ready){$('qHint').hidden=false;$('qHint').textContent=(G.P?pl(G.cur)+'：':'')+buddy().ready}
   $('qSrc').textContent=`${q.box&&G.id==='final'?sname(q.box)+' ・ ':''}展板 ${q.src||''} ・ 草稿題`;
-  $('qText').textContent=q.q;
+  $('qText').textContent=q.q;qPic(q);
   G.ord=shuffle(q.o.map((t,j)=>({t,ok:j===0})),G.seed!=null?rng(G.seed+G.i*7919+1):undefined);oppLine();
   $('qOpts').innerHTML=G.ord.map((o,i)=>`<button class="opt"><span class="k">${'ABCD'[i]}</span><span>${esc(o.t)}</span></button>`).join('');
   $('qOpts').querySelectorAll('.opt').forEach((b,i)=>b.onclick=()=>answer(i));
@@ -910,7 +1048,7 @@ function answer(i){
   if(!tmr&&i!==-1)return;stopTimer();const q=G.pool[G.i],btns=[...$('qOpts').children];btns.forEach(b=>b.disabled=true);
   const ok=i>-1&&G.ord[i].ok;const ci=G.ord.findIndex(o=>o.ok);btns[ci].classList.add('ok');if(i>-1&&!ok)btns[i].classList.add('ng');
   G.n++;G.log.push({q:q.q,pick:i>-1?G.ord[i].t:'（時間到）',ans:q.o[0],ok,e:q.e,box:q.box,who:G.P?G.cur:0});
-  const boss=$('qBoss');
+  const boss=$('qBoss');aPic(q,ok);
   if(ok){G.ok++;G.combo++;const mult=Math.min(3,1+.5*(G.combo-1));const pts=Math.round((100+Math.max(0,tLeft)*10)*mult);G.score+=pts;SFX.ok();flash('正解！','#3f9f5f');setExpr(boss,'shock');bubble(G.combo>2?'什麼？又答對了！':'唔……答得好。');
     delete S.wrong[q.q]}
   else if(G.guard){G.guard=0;G.skill=0;G.used=true;SFX.coin();flash('擋下！','#3a8fd6');budSay(`${buddy().name}：${buddy().use}`);bubble('什麼？被擋下來了！');
@@ -1075,7 +1213,7 @@ async function stageClear(){
   if(G.id==='final')$('clEnd').onclick=()=>{SFX.click();reveal()};
 }
 async function reveal(){
-  show('chat');bgm('map');const st=$('chatStage');st.innerHTML='';const me=sprite('player',120),g=sprite('guide',120),f=sprite('final',144);g.classList.add('bob');st.append(me,g,f);
+  show('chat');bgm('map');chatScene('final');const st=$('chatStage');st.innerHTML='';const me=sprite('player',120),g=sprite('guide',120),f=sprite('final',144);g.classList.add('bob');st.append(me,g,f);
   $('chatProg').textContent=ST.name+' ・ 揭曉真相';
   await storyTalk({guide:{cv:g,name:DATA.guide.name},final:{cv:f,name:STG.final.boss}},ST.reveal,'guide');
   setExpr(me,'happy');S.solved=true;save();
@@ -1091,7 +1229,7 @@ function ending(){
      ${TWO()?`<div>兩位國手：${esc(pl(0))}（搭檔 ${esc(bname(S.players[0].buddy))}）、${esc(pl(1))}（搭檔 ${esc(bname(S.players[1].buddy))}）${S.duoWin>-1&&S.duoWin!=null?`。總決賽由 ${esc(pl(S.duoWin))} 先拼出真相！`:''}</div>`:S.buddy?`<div>一路陪你的搭檔：${esc(bname(S.buddy))}</div>`:''}
      <div>總分 ${Object.values(S.stages).reduce((a,s)=>a+(s.best||0),0)}</div></div>
    <div class="row" style="justify-content:center"><button class="btn red" id="enWs" data-primary>看我的學習單 ▶</button><button class="btn ghost" id="enMap">回任務地圖</button></div>`;
-  show('end');SFX.clear();(TWO()?['player','p2','guide','box1','box2','box3','box4']:['player','guide','box1','box2','box3','box4']).forEach((w,i)=>{const c=w==='p2'?p2(72,'happy'):sprite(w,72,'happy');c.classList.add('bob');c.style.animationDelay=i*.15+'s';$('endL').appendChild(c)});
+  show('end');SFX.clear();(TWO()?['player','p2','guide','box1','box2','box3','box4']:['player','guide','box1','box2','box3','box4']).forEach((w,i)=>{const c=w==='p2'?p2(72,'happy'):sprite(w,72,'happy');c.classList.add('bob');c.style.animationDelay=i*.15+'s';$('endL').appendChild(c)});setTimeout(endScene,0);
   $('enWs').onclick=()=>{SFX.click();worksheet()};$('enMap').onclick=()=>{SFX.click();openMap()};
 }
 
