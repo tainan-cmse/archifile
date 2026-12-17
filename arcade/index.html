@@ -152,6 +152,14 @@ canvas.spr{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 .ws th{background:#f1ead6;font-weight:500}
 .ws .ok{color:var(--green)}.ws .ng{color:var(--red)}
 .ws textarea{width:100%;min-height:80px;font:16px/1.6 "Noto Sans TC",sans-serif;border:2px solid var(--ink);padding:8px}
+.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.bcard{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;text-align:left;padding:8px 10px;background:var(--paper2);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:15px;line-height:1.45;color:var(--ink)}
+.bcard .spr{grid-row:span 3}.bcard .bn{font-size:18px}.bcard .bs{background:var(--yellow);border:2px solid var(--ink);padding:0 6px;justify-self:start;font-size:14px}.bcard .bd{font-size:14px;color:var(--muted)}
+.bcard.on{outline:4px solid var(--red)}.bcard:hover{transform:translate(-1px,-1px)}
+@media(max-width:560px){.bgrid{grid-template-columns:1fr}}
+.item{display:inline-flex;align-items:center;gap:8px;text-align:left}.item .spr{flex:none}
+.hint{white-space:pre-line;margin-top:10px;background:#fff8c8;border:2px dashed var(--ink);padding:6px 10px;font-size:16px;line-height:1.5}
+.ws input{font:16px "Noto Sans TC",sans-serif;border:0;border-bottom:2px solid var(--ink);padding:2px 4px;min-width:10em;background:transparent}
 .ws .meta{display:flex;flex-wrap:wrap;gap:4px 20px;color:var(--muted);font-size:14px}
 .draft{font-size:12px;color:var(--muted)}
 .clue{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;text-align:left;background:#fffbe6;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:10px 14px;max-width:640px;width:100%;animation:slam .5s steps(4)}
@@ -226,11 +234,12 @@ canvas.spr{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
     <section class="view" id="v-place" hidden></section>
 
     <section class="view" id="v-map" hidden>
-      <div class="hud"><span>任務地圖 ・ 失蹤檔案 <b id="mPartner">－</b> ・ 線索 <b id="mClues">0/4</b></span><span class="stamps" id="mStamps"></span><span>總分 <b id="mScore">0</b></span></div>
+      <div class="hud"><span>任務地圖 ・ 失蹤檔案 <b id="mPartner">－</b> ・ 線索 <b id="mClues">0/4</b> ・ 搭檔 <b id="mBuddy">－</b></span><span class="stamps" id="mStamps"></span><span>總分 <b id="mScore">0</b></span></div>
       <div class="map" id="map"><svg id="mapPath" aria-hidden="true"></svg></div>
       <div class="mapbar">
         <button class="btn ghost" id="bCase">案件簿</button>
         <button class="btn ghost" id="bSheet">我的學習單</button>
+        <button class="btn ghost" id="bBuddy">換搭檔</button>
         <button class="btn ghost" id="bRechat">重新聊天・測驗</button>
         <button class="btn ghost" id="bUnlock">試玩用：開放總決賽</button>
       </div>
@@ -247,8 +256,9 @@ canvas.spr{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
             <h3 id="qText"></h3>
             <div class="timer" id="qTimer"></div>
             <div class="opts qopts" id="qOpts"></div>
+            <div class="hint" id="qHint" hidden></div>
           </div>
-          <div class="qfoot"><button class="item" id="qItem">放大鏡 ×1（刪去兩個錯誤選項）</button><span class="prog" id="qProg"></span></div>
+          <div class="qfoot"><button class="item" id="qItem"><span id="qBud"></span><span id="qItemT"></span></button><span class="prog" id="qProg"></span></div>
           <div class="fb" id="qFb" hidden></div>
         </div>
       </div>
@@ -265,11 +275,12 @@ canvas.spr{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
     <div class="sys"><button id="bGo">START ▶</button><button id="bMap">任務地圖</button><button id="bSnd" aria-pressed="true">音樂 開</button></div>
   </div>
 </div>
-<p class="note"><b>試玩版說明：</b>題目取自目前 archifile 網站各箱小遊戲的文字，是草稿，等各箱展板依校對定稿後再換成正式題目（題庫在獨立的 questions.js，解謎劇情在 story.js，實作關小遊戲在 minigames.js，都可以直接改文字）。每一箱先答 5 題問答，再玩一關實作關。進度只存在這台裝置的瀏覽器裡，不會上傳。鍵盤可用 1～4 或 A～D 作答、Enter 下一步。</p>
+<p class="note"><b>試玩版說明：</b>題目取自目前 archifile 網站各箱小遊戲的文字，是草稿，等各箱展板依校對定稿後再換成正式題目（題庫在獨立的 questions.js，解謎劇情在 story.js，實作關小遊戲在 minigames.js，搭檔隊長和技能在 buddies.js，都可以直接改文字）。開場選一位隊長當搭檔，每一關可以用一次搭檔技能。每一箱先答 5 題問答，再玩一關實作關。進度只存在這台裝置的瀏覽器裡，不會上傳。鍵盤可用 1～4 或 A～D 作答、Enter 下一步。</p>
 
 <script src="questions.js"></script>
 <script src="story.js"></script>
 <script src="minigames.js"></script>
+<script src="buddies.js"></script>
 <script>
 (()=>{
 const DATA=window.QUIZ_DATA, $=id=>document.getElementById(id);
@@ -280,7 +291,14 @@ const NUM=['一','二','三','四'];
 const COL={box1:'#d2392b',box2:'#3a8fd6',box3:'#3f9f5f',box4:'#8a4fd6',final:'#e0a92a'};
 const STG=Object.fromEntries(DATA.stages.map(s=>[s.id,s]));
 const BOXES=['box1','box2','box3','box4'];
-const ST=window.STORY_DATA,GD=window.GAME_DATA;
+const ST=window.STORY_DATA,GD=window.GAME_DATA,BD=window.BUDDY_DATA;
+const buddy=()=>S&&S.buddy?BD.list[S.buddy]:null;
+const bname=k=>{const b=BD.list[k];return b?b.role+' '+b.name:'－'};
+function buddyCards(box,cur){return new Promise(r=>{box.innerHTML='<div class="bgrid"></div>';const gr=box.firstChild;
+  BOXES.forEach(k=>{const b=BD.list[k],d=document.createElement('button');d.className='bcard'+(k===cur?' on':'');d.dataset.k=k;d.appendChild(sprite(k,72));
+    d.insertAdjacentHTML('beforeend',`<span class="bn">${esc(b.role)} ${esc(b.name)}</span><span class="bs">技能：${esc(b.skill)}</span><span class="bd">${esc(b.desc)}</span>`);
+    d.onclick=()=>{SFX.coin();box.innerHTML='';r(k)};gr.appendChild(d)})})}
+function hintFor(q){if(q.h)return q.h;const a=String(q.o[0]),ch=[...a];if(q.e&&ch.length>=2&&q.e.includes(a)){const m=q.e.split(a).join('＿'.repeat(Math.min(ch.length,6)));if(m.replace(/[＿，。、：「」！？\s]/g,'').length>=8)return m}return `答案開頭是「${ch[0]}」，一共 ${ch.length} 個字。`}
 const partner=()=>DATA.interests.find(x=>x.k===S.partner);
 function fill(t){const it=partner()||{a:'那份檔案',t:'',q:'我的問題'};return String(t).replace(/\{a\}/g,it.a).replace(/\{t\}/g,it.t).replace(/\{q\}/g,it.q)}
 const gotClue=b=>!!(S.stages[b]&&S.stages[b].clear);
@@ -290,7 +308,7 @@ const sname=id=>id==='final'?'總決賽':'箱'+NUM[BOXES.indexOf(id)]+' '+STG[id
 /* ---------- save ---------- */
 const KEY='archiquiz_v1';
 let S;
-const blank=()=>({partner:null,place:null,rec:null,stages:{},wrong:{},note:'',unlock:false,cap:'pixel'});
+const blank=()=>({buddy:null,name:'',partner:null,place:null,rec:null,stages:{},wrong:{},note:'',unlock:false,cap:'pixel'});
 function load(){try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'null')||{})}catch(e){S=blank()}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 load();
@@ -506,7 +524,7 @@ let cur='title';
 function show(v){document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);cur=v;$('screen').scrollTop=0;$('v-'+v).scrollTop=0}
 let advance=null;           // click-to-continue resolver for dialogue
 let pickFn=null;            // answer picker for A-D buttons
-document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;const k=e.key.toLowerCase();const n='1234'.indexOf(k)>-1?'1234'.indexOf(k):'abcd'.indexOf(k);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();const n='1234'.indexOf(k)>-1?'1234'.indexOf(k):'abcd'.indexOf(k);
   if(n>-1&&e.key.length===1){if(pick(n))e.preventDefault();return}
   if(k==='enter'||k===' '){if(go())e.preventDefault()}});
 document.querySelectorAll('.ab').forEach(b=>b.onclick=()=>{ac();pick(+b.dataset.k)});
@@ -553,6 +571,11 @@ async function intro(){
   const IN=DATA.interests;a=await choose(IN.map(x=>x.say));const it=IN[a];S.partner=it.k;S.solved=false;save();
   setExpr(g,'happy',1500);$('chatProg').textContent='序章 ・ '+ST.name;
   await storyTalk({g:{cv:g,name:G}},ST.opening,'g');
+  $('chatProg').textContent='序章 ・ 選一位搭檔';
+  await line(g,G,BD.ask);S.buddy=await buddyCards($('chatOpts'),S.buddy);save();
+  const bd=sprite(S.buddy,96,'happy');bd.classList.add('bob');st.insertBefore(bd,g);
+  await talk(bd,bname(S.buddy),[buddy().pick]);setExpr(g,'happy',1200);
+  $('chatProg').textContent='序章 ・ 入隊測驗';
   await line(g,G,'出發前，先做個小小的「入隊測驗」，看看你對國家檔案懂多少。不計時，放輕鬆！');
   await choose(['好，開始測驗！']);
   placement(g,me);
@@ -599,7 +622,7 @@ const finalOpen=()=>S.unlock||BOXES.every(cleared);
 function stars(n,max=3){return '★'.repeat(n)+'<i>'+'★'.repeat(max-n)+'</i>'}
 function openMap(){
   show('map');bgm('map');
-  const it=partner();$('mPartner').textContent=it?it.a:'還沒選';$('mClues').textContent=(S.solved?'已破案':clueCount()+'/4');
+  const it=partner();$('mPartner').textContent=it?it.a:'還沒選';$('mClues').textContent=(S.solved?'已破案':clueCount()+'/4');$('mBuddy').textContent=S.buddy?bname(S.buddy):'還沒選';
   $('mStamps').innerHTML=BOXES.map((b,i)=>`<span class="${cleared(b)?'on':''}" title="${sname(b)}">${cleared(b)?'合格':NUM[i]}</span>`).join('');
   $('mScore').textContent=Object.values(S.stages).reduce((a,s)=>a+(s.best||0),0);
   $('bUnlock').hidden=finalOpen();
@@ -637,6 +660,9 @@ function nodeInfo(id){
 $('nodeSheet').onclick=e=>{if(e.target.id==='nodeSheet')$('nodeSheet').hidden=true};
 $('bSheet').onclick=()=>{SFX.click();worksheet()};
 $('bCase').onclick=()=>{SFX.click();caseBook()};
+$('bBuddy').onclick=async()=>{SFX.click();const c=$('nodeCard');c.innerHTML=`<div class="kick">換搭檔</div><h2>這次要和哪位隊長一起？</h2><div>${esc(BD.change)}</div><div id="bdL"></div><div class="row"><button class="btn ghost" id="bdX">不換了</button></div>`;
+  $('nodeSheet').hidden=false;$('bdX').onclick=()=>{SFX.click();$('nodeSheet').hidden=true};
+  const k=await buddyCards($('bdL'),S.buddy);S.buddy=k;save();$('nodeSheet').hidden=true;openMap()};
 function clueCard(b,anim){const c=ST.clues[b],got=gotClue(b);const d=document.createElement('div');d.className='clue'+(got?'':' no');if(!anim)d.style.animation='none';
   d.innerHTML=`<span class="ci"></span><div><div class="ck">線索 ${c.order} ・ ${esc(sname(b))}</div><div class="cn">${got?esc(c.card):esc(ST.unknown)}</div></div>${got?`<div class="cf">${esc(fill(c.fact))}</div>`:''}`;
   d.querySelector('.ci').appendChild(icon('clue_'+b,48));return d}
@@ -656,22 +682,30 @@ let G={};           // current run
 async function startStage(id){
   const s=STG[id];bgm(null);
   let pool;if(id==='final'){pool=shuffle(BOXES.flatMap(b=>STG[b].questions.map(q=>Object.assign({box:b},q)))).slice(0,10)}else{pool=shuffle(s.questions.map(q=>Object.assign({box:id},q))).slice(0,GD[id]?GD.quizCount:8)}
-  G={id,pool,mini:null,i:0,score:0,hearts:3,combo:0,ok:0,item:1,cont:2,log:[],time:id==='final'?15:20};
+  G={id,pool,mini:null,i:0,score:0,hearts:3,combo:0,ok:0,skill:1,guard:0,used:false,cont:2,log:[],time:id==='final'?15:20,t0:0};
   show('chat');const st=$('chatStage');st.innerHTML='';const b=sprite(id,144);b.classList.add('bob');const me=sprite('player',120);st.append(me,b);
   $('chatProg').textContent=`${sname(id)} ・ ${s.title}`;
+  if(!S.buddy){await line(b,s.boss,BD.ask);S.buddy=await buddyCards($('chatOpts'));save()}
+  const bk=S.buddy,bb=buddy();G.skill=1;G.guard=bb.kind==='guard'?1:0;G.used=false;
+  if(bk!==id&&id!=='final'){const bd=sprite(bk,96);st.insertBefore(bd,b)}
   await talk(b,s.boss,s.intro);
+  if(bk===id)await talk(b,s.boss,[bb.same]);
+  if(id==='final')await talk(b,s.boss,[`${bb.name}也坐在考官席上。不過搭檔技能照樣可以用一次，公平競賽！`]);
   await talk(b,s.boss,[fill(id==='final'?ST.finalBefore:ST.clues[id].before)]);
   await line(b,s.boss,GD[id]?`先答 ${pool.length} 題問答，再挑戰實作關「${GD[id].title.replace('實作關：','')}」。問答失誤 3 次就要接關。READY？`:`一共 ${pool.length} 題，失誤 3 次就要接關。READY？`);await choose(['GO！']);
   show('quiz');bgm('quiz');$('qBoss')._who=id;live.add($('qBoss'));setExpr($('qBoss'),'idle');
-  $('qStage').textContent=sname(id);ask();
+  $('qStage').textContent=sname(id);$('qBud').innerHTML='';$('qBud').appendChild(sprite(bk,40));
+  $('qHint').dataset.ready=G.guard?(bb.ready||''):'';ask();
 }
 let tmr=null,tLeft=0;
 function stopTimer(){clearInterval(tmr);tmr=null}
 function hud(){$('qScore').textContent=String(G.score).padStart(6,'0');$('qHearts').innerHTML='♥'.repeat(G.hearts)+'<i>'+'♥'.repeat(Math.max(0,3-G.hearts))+'</i>';$('qCombo').textContent=G.combo>1?G.combo+' COMBO':'';
-  $('qItem').disabled=!G.item;$('qItem').textContent=G.item?'放大鏡 ×1（刪去兩個錯誤選項）':'放大鏡已用完';$('qProg').textContent=`第 ${G.i+1} / ${G.pool.length} 題`}
+  const bb=buddy();if(bb){const st=bb.kind==='guard'?(G.guard?'待命中（自動）':'已幫你擋下'):(G.skill?'×1・'+bb.desc:'這一關已用過');
+    $('qItem').disabled=!G.skill||bb.kind==='guard';$('qItemT').textContent=`${bb.name}・${bb.skill} ${st}`}$('qProg').textContent=`第 ${G.i+1} / ${G.pool.length} 題`}
 function bubble(t){$('qBubble').textContent=t}
 function ask(){
-  const q=G.pool[G.i];hud();$('qFb').hidden=true;
+  const q=G.pool[G.i];hud();$('qFb').hidden=true;$('qHint').hidden=true;
+  if(G.i===0&&G.guard&&$('qHint').dataset.ready){$('qHint').hidden=false;$('qHint').textContent=$('qHint').dataset.ready}
   $('qSrc').textContent=`${q.box&&G.id==='final'?sname(q.box)+' ・ ':''}展板 ${q.src||''} ・ 草稿題`;
   $('qText').textContent=q.q;
   G.ord=shuffle(q.o.map((t,j)=>({t,ok:j===0})));
@@ -679,12 +713,17 @@ function ask(){
   $('qOpts').querySelectorAll('.opt').forEach((b,i)=>b.onclick=()=>answer(i));
   bubble(['這題你會嗎？','看清楚再按！','想一想展板上寫什麼。','快！時間在跑！'][G.i%4]);
   const N=20;$('qTimer').innerHTML='<i></i>'.repeat(N);$('qTimer').classList.remove('hurry');tLeft=G.time;stopTimer();
-  const segs=[...$('qTimer').children];const t0=Date.now();
-  tmr=setInterval(()=>{tLeft=G.time-(Date.now()-t0)/1000;const on=Math.ceil(tLeft/G.time*N);segs.forEach((s,i)=>s.classList.toggle('off',i>=on));
-    if(tLeft<5){$('qTimer').classList.add('hurry');if(Math.abs(tLeft%1)<.12)SFX.tick()}
+  const segs=[...$('qTimer').children];G.t0=Date.now();
+  tmr=setInterval(()=>{tLeft=G.time-(Date.now()-G.t0)/1000;const on=Math.min(N,Math.ceil(tLeft/G.time*N));segs.forEach((s,i)=>s.classList.toggle('off',i>=on));
+    $('qTimer').classList.toggle('hurry',tLeft<5);if(tLeft<5){if(Math.abs(tLeft%1)<.12)SFX.tick()}
     if(tLeft<=0){stopTimer();answer(-1)}},100);
 }
-$('qItem').onclick=()=>{if(!G.item||!tmr)return;G.item=0;SFX.coin();const wrong=G.ord.map((o,i)=>o.ok?-1:i).filter(i=>i>-1);shuffle(wrong).slice(0,Math.max(0,G.ord.length-2)).forEach(i=>$('qOpts').children[i].classList.add('off'));bubble('哼，讓你一次。');hud()};
+function budSay(t){const h=$('qHint');h.hidden=false;h.textContent=t}
+$('qItem').onclick=()=>{const bb=buddy();if(!bb||!G.skill||!tmr||bb.kind==='guard')return;G.skill=0;G.used=true;SFX.coin();const q=G.pool[G.i];
+  if(bb.kind==='cut'){const wrong=G.ord.map((o,i)=>o.ok?-1:i).filter(i=>i>-1&&!$('qOpts').children[i].classList.contains('off'));shuffle(wrong).slice(0,Math.min(bb.n,Math.max(0,wrong.length-1))).forEach(i=>$('qOpts').children[i].classList.add('off'));budSay(`${bb.name}：${bb.use}`)}
+  else if(bb.kind==='time'){G.t0+=bb.n*1000;budSay(`${bb.name}：${bb.use}`)}
+  else if(bb.kind==='hint'){budSay(`${bb.name}：${bb.use}\n提示：${hintFor(q)}`)}
+  bubble('哼，搭檔來幫忙了？');hud()};
 function flash(t,col){const f=document.createElement('div');f.className='flash';f.textContent=t;f.style.color=col;$('screen').appendChild(f);setTimeout(()=>f.remove(),800)}
 function answer(i){
   if(!tmr&&i!==-1)return;stopTimer();const q=G.pool[G.i],btns=[...$('qOpts').children];btns.forEach(b=>b.disabled=true);
@@ -693,6 +732,8 @@ function answer(i){
   const boss=$('qBoss');
   if(ok){G.ok++;G.combo++;const mult=Math.min(3,1+.5*(G.combo-1));const pts=Math.round((100+Math.max(0,tLeft)*10)*mult);G.score+=pts;SFX.ok();flash('正解！','#3f9f5f');setExpr(boss,'shock');bubble(G.combo>2?'什麼？又答對了！':'唔……答得好。');
     delete S.wrong[q.q]}
+  else if(G.guard){G.guard=0;G.skill=0;G.used=true;SFX.coin();flash('擋下！','#3a8fd6');budSay(`${buddy().name}：${buddy().use}`);bubble('什麼？被擋下來了！');
+    S.wrong[q.q]={q:q.q,a:q.o[0],e:q.e,box:q.box}}
   else{G.combo=0;G.hearts--;SFX.ng();flash(i===-1?'時間到！':'答錯！','#d2392b');setExpr(boss,'happy');bubble('哈哈！這題我贏了！');$('qCard').classList.remove('shake');void $('qCard').offsetWidth;$('qCard').classList.add('shake');
     S.wrong[q.q]={q:q.q,a:q.o[0],e:q.e,box:q.box}}
   save();hud();
@@ -810,7 +851,7 @@ function gameOver(){
 }
 function recordPlay(clear){const st=S.stages[G.id]||(S.stages[G.id]={best:0,stars:0,clear:false,plays:0});st.plays++;
   const rate=G.ok/G.pool.length;const stv=!clear?0:rate===1?3:rate>=.75?2:1;
-  if(clear){st.clear=true}if(clear&&G.final>st.best){st.best=G.final}if(stv>st.stars)st.stars=stv;st.last={ok:G.ok,n:G.pool.length,log:G.log};save();return stv}
+  if(clear){st.clear=true}if(clear&&G.final>st.best){st.best=G.final}if(stv>st.stars)st.stars=stv;st.last={ok:G.ok,n:G.pool.length,log:G.log,buddy:S.buddy,used:!!G.used};save();return stv}
 
 /* ---------- stage clear ---------- */
 async function stageClear(){
@@ -849,6 +890,7 @@ function ending(){
      <div style="font-size:14px;color:var(--red)">國家隊認證</div>
      <div style="font-size:22px">你帶著「${esc(it?it.q:'一個問題')}」出發，</div>
      <div>${S.solved?`一路追查失蹤的「${esc(it?it.a:'')}」，走過徵集、保存、修護、應用四箱，通過了四位隊長的總決賽，也找到了它：它正在閱覽室等你。`:`走過徵集、保存、修護、應用四箱，通過了四位隊長的總決賽。`}</div>
+     ${S.buddy?`<div>一路陪你的搭檔：${esc(bname(S.buddy))}</div>`:''}
      <div>總分 ${Object.values(S.stages).reduce((a,s)=>a+(s.best||0),0)}</div></div>
    <div class="row" style="justify-content:center"><button class="btn red" id="enWs" data-primary>看我的學習單 ▶</button><button class="btn ghost" id="enMap">回任務地圖</button></div>`;
   show('end');SFX.clear();['player','guide','box1','box2','box3','box4'].forEach((w,i)=>{const c=sprite(w,72,'happy');c.classList.add('bob');c.style.animationDelay=i*.15+'s';$('endL').appendChild(c)});
@@ -862,23 +904,24 @@ function worksheet(){
   const v=$('v-sheet');
   v.innerHTML=`<div class="ws" id="ws">
    <div><div class="draft">檔案體驗箱 線上學習單 ・ 試玩版（題目為草稿）</div><h2>檔案國家隊 學習單</h2>
-   <div class="meta"><span>日期：${new Date().toLocaleDateString('zh-TW')}</span><span>入隊測驗：${p?p.date:'未完成'}</span></div></div>
+   <div class="meta"><label>姓名：<input id="wsName" maxlength="20" value="${esc(S.name||'')}" placeholder="寫上班級和姓名"></label><span>日期：${new Date().toLocaleDateString('zh-TW')}</span><span>入隊測驗：${p?p.date:'未完成'}</span></div></div>
    <section><h3>我想知道的問題</h3><div>${it?`${esc(it.q)}<br>我要找的檔案：<b>${esc(it.a)}</b>（${esc(it.t)}類檔案）`:'還沒選，回任務地圖按「重新聊天・測驗」。'}</div></section>
+   <section><h3>我的搭檔</h3><div>${S.buddy?`${esc(bname(S.buddy))}　技能「${esc(buddy().skill)}」：${esc(buddy().desc)}`:'還沒選搭檔。'}</div></section>
    <section><h3>${esc(ST.name)}</h3><div>失蹤的檔案：<b>${it?esc(it.a):'－'}</b>　線索 ${clueCount()} / 4</div>
      <table><thead><tr><th>線索</th><th>哪一箱</th><th>它告訴我</th></tr></thead><tbody>${byOrder().map(b=>{const c=ST.clues[b];return `<tr><td>${gotClue(b)?esc(c.card):'？？？'}</td><td>${esc(sname(b))}</td><td>${gotClue(b)?esc(fill(c.fact)):'還沒拿到'}</td></tr>`}).join('')}</tbody></table>
      <div style="margin-top:6px">${S.solved?'<b>真相：</b>'+esc(fill(ST.truth)):'還沒破案：四條線索到齊、通過總決賽就能揭曉真相。'}</div></section>
    <section><h3>入隊測驗</h3>${p?`<div>得分 ${p.score} / ${DATA.placement.length}　評等：${esc(rating(p.score).title)}　建議起點：${esc(sname(S.rec))}</div>
      <table class="stack"><thead><tr><th>題目</th><th>我的答案</th><th>正確答案</th></tr></thead><tbody>${p.ans.map(a=>`<tr><td>${esc(a.q)}</td><td class="${a.ok?'ok':'ng'}">${a.ok?'✓':'✗'} ${esc(a.pick)}</td><td>${esc(a.ans)}</td></tr>`).join('')}</tbody></table>`:'<div>還沒做入隊測驗。</div>'}</section>
-   <section><h3>四箱闖關紀錄</h3><table><thead><tr><th>關卡</th><th>結果</th><th>最佳分數</th><th>最近一次答對</th></tr></thead><tbody>${ids.map(id=>{const st=S.stages[id];return `<tr><td>${esc(sname(id))}</td><td>${st&&st.clear?'合格 '+'★'.repeat(st.stars):st?'未過關':'未挑戰'}</td><td>${st?st.best:'－'}</td><td>${st&&st.last?st.last.ok+' / '+st.last.n:'－'}</td></tr>`}).join('')}</tbody></table></section>
+   <section><h3>四箱闖關紀錄</h3><table><thead><tr><th>關卡</th><th>結果</th><th>最佳分數</th><th>最近一次答對</th><th>搭檔技能</th></tr></thead><tbody>${ids.map(id=>{const st=S.stages[id],l=st&&st.last;return `<tr><td>${esc(sname(id))}</td><td>${st&&st.clear?'合格 '+'★'.repeat(st.stars):st?'未過關':'未挑戰'}</td><td>${st?st.best:'－'}</td><td>${l?l.ok+' / '+l.n:'－'}</td><td>${l&&l.buddy?esc(BD.list[l.buddy].name)+(l.used?' 用了':' 沒用'):'－'}</td></tr>`}).join('')}</tbody></table></section>
    <section><h3>實作關紀錄</h3><table><thead><tr><th>關卡</th><th>實作關</th><th>最佳得分</th><th>失誤</th></tr></thead><tbody>${BOXES.map(b=>{const m=(S.mini||{})[b];return `<tr><td>${esc(sname(b))}</td><td>${esc(GD[b]?GD[b].title.replace('實作關：',''):'－')}</td><td>${m?m.score:'未完成'}</td><td>${m?m.miss+' 次':'－'}</td></tr>`}).join('')}</tbody></table></section>
    <section><h3>我答錯、要記住的</h3>${wrong.length?`<table class="stack"><thead><tr><th>題目</th><th>正確答案</th><th>說明</th></tr></thead><tbody>${wrong.slice(0,20).map(w=>`<tr><td>${esc(w.q)}</td><td>${esc(w.a)}</td><td>${esc(w.e)}</td></tr>`).join('')}</tbody></table>`:'<div>目前沒有答錯的題目，或錯題後來都答對了。</div>'}</section>
    <section><h3>我想記住的一件事</h3><div>${esc(fill(ST.think))}</div><textarea id="wsNote" placeholder="寫下你的想法，或一件想記住的事。例如：照片要住在像冷凍庫一樣的櫃子裡。">${esc(S.note||'')}</textarea><div class="draft">這段文字只存在這台裝置上，不會上傳。</div></section>
    <div class="row"><button class="btn" id="wsCopy">複製學習單文字</button><button class="btn ghost" id="wsMap">回任務地圖</button><span id="wsMsg" class="draft">可以截圖這張學習單交給老師。</span></div>
   </div>`;
   show('sheet');
-  $('wsNote').oninput=e=>{S.note=e.target.value;save()};
+  $('wsNote').oninput=e=>{S.note=e.target.value;save()};$('wsName').oninput=e=>{S.name=e.target.value;save()};
   $('wsMap').onclick=()=>{SFX.click();openMap()};
-  $('wsCopy').onclick=async()=>{const lines=['檔案國家隊 學習單',`日期：${new Date().toLocaleDateString('zh-TW')}`,`我想知道的問題：${it?it.q:'－'}（要找的檔案：${it?it.a:'－'}）`,
+  $('wsCopy').onclick=async()=>{const lines=['檔案國家隊 學習單',`姓名：${S.name||''}`,`日期：${new Date().toLocaleDateString('zh-TW')}`,`我的搭檔：${S.buddy?bname(S.buddy)+'（'+buddy().skill+'）':'－'}`,`我想知道的問題：${it?it.q:'－'}（要找的檔案：${it?it.a:'－'}）`,
      p?`入隊測驗：${p.score}/${DATA.placement.length}，${rating(p.score).title}，建議從${sname(S.rec)}開始`:'入隊測驗：未完成',
      `${ST.name}：失蹤的檔案「${it?it.a:'－'}」，線索 ${clueCount()}/4`,...byOrder().filter(gotClue).map(b=>`・${ST.clues[b].card}：${fill(ST.clues[b].fact)}`),S.solved?`真相：${fill(ST.truth)}`:'還沒破案',
      ...ids.map(id=>{const st=S.stages[id];return `${sname(id)}：${st&&st.clear?'合格，最佳 '+st.best+' 分':st?'未過關':'未挑戰'}`}),
