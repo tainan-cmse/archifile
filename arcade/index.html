@@ -292,9 +292,6 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
 .note ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
 .note b{color:var(--yellow);font-weight:700}
 .note .draftnote{margin:10px 0 0;color:#d9d0f0}
-.note details{margin-top:12px;border-top:2px dashed #5b4a8c;padding-top:10px}
-.note summary{cursor:pointer;color:var(--yellow);font-weight:700;min-height:32px}
-.note details ul{margin-top:8px;color:#e9e2ff;font-size:15px}
 @media(max-width:640px){.dlg .txt{font-size:18px}.opt{font-size:17px}.scnhud{font-size:12px}.qscene{min-height:116px}.qscene .bubble{font-size:14px}.ws table{font-size:14px}.note{font-size:15px;padding:12px 14px}}
 
 /* 首頁檔案館場景 */
@@ -306,7 +303,7 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
 #v-title .lineup canvas{filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
 
 /* 一點點像素感（ewen：字太清楚了，加 3% 像素感）：標籤和按鈕用像素字，內文保留清楚字體但加硬邊陰影 */
-.dlg .who,.opt .k,.btn,.sys button,.node .lab,.bubble,.stagewrap .prog,.qcard .src,.scnhud,.tagline,.card .kick,.bcard .bn,.ws h3,.note summary,.mq small,.logo span,#v-title .tiny{font-family:var(--px);font-weight:400;-webkit-font-smoothing:none;letter-spacing:.04em}
+.dlg .who,.opt .k,.btn,.sys button,.node .lab,.bubble,.stagewrap .prog,.qcard .src,.scnhud,.tagline,.card .kick,.bcard .bn,.ws h3,.mq small,.logo span,#v-title .tiny{font-family:var(--px);font-weight:400;-webkit-font-smoothing:none;letter-spacing:.04em}
 .dlg .who{font-size:18px}.opt .k{font-size:18px}.btn{font-size:18px}.mapbar .btn,.sys button{font-size:17px}.node .lab{font-size:18px}.bubble{font-size:17px}
 .stagewrap .prog{font-size:16px}.qcard .src{font-size:15px}.tagline{font-size:19px}.card .kick{font-size:16px}.bcard .bn{font-size:20px}.ws h3{font-size:20px}
 .mq small{font-size:13px}.logo span{font-size:clamp(17px,3vw,21px)}.scnhud{font-size:15px}
@@ -412,17 +409,9 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
     <li><b>每一箱：</b>先答 5 題問答，再玩一關實作關。每一關可以用一次搭檔隊長的技能。</li>
     <li><b>操作：</b>直接點答案；用鍵盤的話，1～4 或 A～D 作答，Enter 下一步。</li>
     <li><b>進度：</b>只存在這台裝置的瀏覽器裡。</li>
-    <li><b>天氣：</b>畫面角落會顯示今天的日期、時間和天氣。第一次會問能不能用位置，不想給就顯示臺北的天氣。</li>
+    <li><b>天氣：</b>畫面角落會顯示今天的日期、時間和天氣。第一次會問能不能用位置，不想給就顯示臺北的天氣。位置只用來查天氣，不會存起來。</li>
   </ul>
   <p class="draftnote">這是試玩版，題目還是草稿，展板定稿後會換成正式題目。</p>
-  <details>
-    <summary>給工作人員</summary>
-    <ul>
-      <li>文字都可以直接改：題庫 questions.js（每題的 pic 是題目上方的小圖）、劇情 story.js、實作關 minigames.js、搭檔 buddies.js、場景和天氣 scenes.js。</li>
-      <li>連線對戰只能在網站上開，預覽頁裡連不上。配對用 PeerJS 的免費公用伺服器，有些學校或展場網路會擋住，這時可以改用手機網路或同機輪流。連線時只把兩人的作答進度傳給對方。</li>
-      <li>天氣資料來自 Open-Meteo。位置只用來查天氣，不會存起來，也不會傳到別的地方；不允許定位或查不到時，用臺北（國家檔案館所在地）。</li>
-    </ul>
-  </details>
 </section>
 
 <script src="lib/qrcode.js"></script>
