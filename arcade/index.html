@@ -324,6 +324,15 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
 /* 再多 5% 像素感：對話框內文也用像素字 */
 .dlg .txt{font-family:var(--px);font-weight:400;-webkit-font-smoothing:none;font-size:21px;line-height:1.7;letter-spacing:.03em;text-shadow:none}
 @media(max-width:640px){.dlg .txt{font-size:18px}.map canvas.scnbg{border:0}#v-end>div:first-of-type{font-size:26px!important}}
+/* 關卡卡片：手機上不重疊、標題好斷行、整張可以捲到底 */
+.sheet{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;place-items:start center}
+.sheet>.card{max-height:none;margin:auto 0;overflow:visible}
+#niB{flex:0 0 auto;line-height:0}
+.card h2{text-wrap:balance;line-height:1.25}
+#nodeCard .kick{line-height:1.5}
+@media(max-width:640px){.sheet{padding:10px}.card{padding:12px;gap:8px}#niB canvas{width:64px!important;height:64px!important}.card h2{font-size:22px}#nodeCard .kick{font-size:14px;letter-spacing:.02em}#nodeCard p,#nodeCard>div{font-size:16px;line-height:1.6}}
+/* 窄手機（約 375px）：題目場景的對話泡泡不要被小圖蓋住 */
+@media(max-width:420px){.qscene .boss{z-index:3}.qscene .boss canvas{width:72px!important;height:72px!important}.qscene .bubble{max-width:28vw;font-size:13px;line-height:1.35;padding:3px 6px}.qscene .pics{max-width:46%;gap:3px}.qscene .pics .sp-i canvas{width:32px!important;height:32px!important}.qscene .pics .sp-a{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
