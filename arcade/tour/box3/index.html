@@ -1,0 +1,377 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>箱三 隊長解說</title><style>html,body{margin:0;padding:0}</style></head><body><title>箱三 隊長解說</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work: 館方逐面校對
+   IDEA 把實體箱三搬到螢幕上，像站在展場箱子前，一面一面看
+   PICTURE 可旋轉的箱三 3D 模型，每面貼上校稿版圖
+   COLOUR 主視覺黃 #ffdb1a、墨黑、紅色標記，暖灰展場底
+   TYPE Noto Sans TC 700 + 500
+   LAYOUT 桌機：左 3D 右校對欄；手機：上 3D 下校對欄 */
+:root{color-scheme:light dark;--bg:light-dark(#efeae0,#1b1916);--pane:light-dark(#ffffff,#24211d);--ink:light-dark(#1f1f1f,#f1ede4);--mut:light-dark(#6b665d,#a9a294);--line:light-dark(#ddd6c8,#3a352e);--y:#ffdb1a;--red:#d71f1f;--ok:#1f8a4c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans TC",system-ui,sans-serif;overflow:hidden}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:100%}
+.stage{position:relative;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.top{position:absolute;left:0;right:0;top:0;padding:14px max(16px,env(safe-area-inset-left,0px)) 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;pointer-events:none}
+.top>*{pointer-events:auto}
+.tag{background:var(--y);color:#1f1f1f;font-weight:700;font-size:20px;padding:4px 12px;line-height:1.3}
+.seg{display:flex;background:var(--pane);border:1px solid var(--line)}
+.seg button,.btn{font:500 14px "Noto Sans TC",sans-serif;border:0;background:none;color:var(--ink);padding:8px 12px;min-height:40px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:#1f1f1f;color:#fff}
+.btn{background:var(--pane);border:1px solid var(--line)}
+.btn:hover,.seg button:hover{outline:2px solid var(--y);outline-offset:-2px}
+.hint{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:12px;font-size:13px;color:var(--mut);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:3px 8px}
+.load{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:var(--mut)}
+aside{background:var(--pane);border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.head{padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.head h1{font-size:20px;margin:0;line-height:1.3}
+.head p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.who{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px}
+.who input{flex:1;font:16px "Noto Sans TC",sans-serif;padding:6px 8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.scroll{overflow-y:auto;flex:1}
+#det{padding:16px 18px;border-bottom:6px solid var(--bg)}
+#det[hidden]{display:none}
+.code{display:inline-block;background:var(--y);color:#1f1f1f;font-weight:700;padding:0 8px;margin-right:8px}
+#det h2{font-size:17px;margin:0 0 4px;line-height:1.4}
+.meta{color:var(--mut);font-size:13px}
+.guess{color:var(--red);font-size:13px;margin-top:4px}
+.big{display:block;width:100%;margin:10px 0;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+.pick{display:flex;gap:8px;margin:8px 0}
+.pick label{flex:1;display:flex;gap:6px;align-items:center;justify-content:center;border:1px solid var(--line);padding:8px;cursor:pointer;font-weight:500;min-height:44px}
+.pick input{width:18px;height:18px;margin:0}
+.pick label:has(input:checked).o{background:var(--ok);color:#fff;border-color:var(--ok)}
+.pick label:has(input:checked).f{background:var(--red);color:#fff;border-color:var(--red)}
+textarea{width:100%;min-height:84px;font:16px/1.5 "Noto Sans TC",sans-serif;padding:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.st{font-size:12px;color:var(--mut);margin-top:4px;min-height:18px}
+.list{list-style:none;margin:0;padding:6px 0}
+.list li button{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;font:14px "Noto Sans TC",sans-serif;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:9px 18px;cursor:pointer}
+.list li button:hover,.list li button[aria-current=true]{background:color-mix(in srgb,var(--y) 28%,transparent)}
+.list .c{font-weight:700}
+.list .pg{color:var(--mut);font-size:12px;display:block}
+.chip{font-size:12px;padding:1px 8px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.chip.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip.fix{background:var(--red);border-color:var(--red);color:#fff}
+.foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.foot .sum{flex:1;font-size:13px;color:var(--mut)}
+#zoom{position:fixed;inset:0;background:rgba(10,10,10,.92);display:grid;place-items:center;z-index:9;cursor:zoom-out;padding:16px}
+#zoom img{max-width:100%;max-height:100%}
+@media(max-width:760px){.app{grid-template-columns:1fr;grid-template-rows:52% 48%}aside{border-left:0;border-top:1px solid var(--line)}.top{gap:6px;padding-top:10px}.tag{font-size:15px;padding:3px 8px}.seg button,.btn{padding:4px 8px;font-size:12px;min-height:32px}.hint,.head p{display:none}.head{padding:10px 16px 8px}.head h1{font-size:16px}.who{margin-top:6px}}
+</style>
+<style id="tour">
+:root{color-scheme:light;--bg:#e8dcc4}
+body{background:#e8dcc4;background-image:radial-gradient(rgba(27,23,20,.10) 1px,transparent 1.4px);background-size:6px 6px}
+.app{grid-template-columns:1fr!important;grid-template-rows:1fr!important}
+aside,.top,.hint,#zoom{display:none!important}
+#cv{image-rendering:pixelated;image-rendering:crisp-edges}
+.load{color:#1b1714;font:700 16px system-ui,sans-serif;letter-spacing:.04em}
+</style>
+
+<div class="app">
+ <div class="stage">
+  <canvas id="cv" aria-label="箱三 3D 模型"></canvas>
+  <div class="load" id="load">箱子組裝中…</div>
+  <div class="top">
+   <span class="tag">箱三 修護｜3D 校稿</span>
+   <button class="btn" id="drw" aria-pressed="true">抽屜：開</button>
+   <button class="btn" id="home">重設視角</button>
+   <button class="btn" id="lbl" aria-pressed="true">編號</button>
+  </div>
+  <div class="hint">拖曳旋轉・滾輪或雙指縮放・點圖版看校稿</div>
+ </div>
+ <aside>
+  <div class="head">
+   <h1>箱三 修護｜檔案後勤神救援</h1>
+   <p>點模型上的圖版或下方清單，逐面勾選「內容無誤」或「需修改」。頁碼對應〈箱三_修護_館方校稿版.pdf〉（22 頁）。</p>
+   <label class="who">校對人 <input id="who" placeholder="請填姓名" autocomplete="name"></label>
+  </div>
+  <div class="scroll">
+   <section id="det" hidden>
+    <h2><span class="code" id="dc"></span><span id="dt"></span></h2>
+    <div class="meta" id="dm"></div>
+    <div class="guess" id="dg"></div>
+    <img class="big" id="di" alt="">
+    <div class="pick">
+     <label class="o"><input type="radio" name="st" value="ok">內容無誤</label>
+     <label class="f"><input type="radio" name="st" value="fix">需修改</label>
+    </div>
+    <textarea id="memo" placeholder="修改意見（例：第二段「除塵」改為…）"></textarea>
+    <div class="st" id="sv"></div>
+   </section>
+   <ul class="list" id="list"></ul>
+  </div>
+  <div class="foot"><span class="sum" id="sum"></span><button class="btn" id="send" hidden>送出意見</button><button class="btn" id="copy">複製全部意見</button></div>
+ </aside>
+</div>
+<div id="zoom" hidden><img alt=""></div>
+
+<script src="../../lib/three.min.js"></script>
+<script src="../../lib/OrbitControls.js"></script>
+<script>
+{
+const BOX='箱三',DBP='box3rev/',LS='b33d';
+/* d:1=在抽屜內 */
+const ITEMS=[
+ {id:'x30',c:'3-0',t:'前言立牌｜檔案後勤神救援',s:'70 × 40 cm｜PVC',pg:'p.3'},
+ {id:'x31',c:'3-1',t:'先診後治，精準救援｜以膠卷的檢查與維護為例',s:'70 × 45 cm',pg:'p.4'},
+ {id:'tz',c:'3-1',t:'附件｜膠卷有多寬？（梯形立牌兩面）',s:'依印刷檔',pg:'p.5',g:'正反兩面在模型裡分放在兩個捲輪下方方便看；立牌尺寸為推測。'},
+ {id:'strip',c:'3-1',t:'附件｜膠卷條（膠片材質）',s:'依印刷檔',pg:'p.6',g:'裝在右側捲片機兩個捲輪之間。'},
+ {id:'tools',c:'3-2／3-4',t:'修護工具標籤（小標籤）',s:'小標籤',pg:'p.7',g:'模型的工具櫃內部用現場照片示意，標籤內容請看右側圖與校稿 PDF。'},
+ {id:'h33c',c:'3-3',t:'修護師的百寶袋｜封面封底',s:'A5 對開（29.7 × 21 cm）',pg:'p.8',d:1},
+ {id:'h33i',c:'3-3',t:'修護師的百寶袋｜內頁 28 頁',s:'A5（14.8 × 21 cm）',pg:'p.9–12',d:1,g:'內頁在百寶袋裡，模型只擺封面；右側為第 1 頁，全部 28 頁請看校稿 PDF。'},
+ {id:'b35',c:'3-5',t:'紙質類檔案修護程序｜底板',s:'約 69.8 × 43 cm',pg:'p.13（修正後完整版面 p.20）'},
+ {id:'s1',c:'3-5 ①',t:'透明推片 第 1 層｜暫時加固、移除附加物',s:'約 33.5 × 42 cm｜透明片',pg:'p.14（修正對照 p.19–20）',g:'推片由上到下為第 1～5 層，點選的那一層會抬起來。'},
+ {id:'s2',c:'3-5 ②',t:'透明推片 第 2 層｜乾式清潔、固色',s:'約 33.5 × 42 cm｜透明片',pg:'p.15（修正對照 p.19–20）',g:'推片由上到下為第 1～5 層，點選的那一層會抬起來。'},
+ {id:'s3',c:'3-5 ③',t:'透明推片 第 3 層｜濕式清潔、加濕攤平',s:'約 33.5 × 42 cm｜透明片',pg:'p.16（修正對照 p.19–20）',g:'推片由上到下為第 1～5 層，點選的那一層會抬起來。'},
+ {id:'s4',c:'3-5 ④',t:'透明推片 第 4 層｜嵌折、隔補',s:'約 33.5 × 42 cm｜透明片',pg:'p.17（修正對照 p.19–20）',g:'推片由上到下為第 1～5 層，點選的那一層會抬起來。'},
+ {id:'s5',c:'3-5 ⑤',t:'透明推片 第 5 層｜小托、方裁',s:'約 33.5 × 42 cm｜透明片',pg:'p.18（修正對照 p.19–20）',g:'推片由上到下為第 1～5 層，點選的那一層會抬起來。'},
+ {id:'x36',c:'3-6',t:'圖解三眼綴訂法｜動動手綴訂！',s:'50 × 30 cm｜PVC',pg:'p.21',d:1,g:'放在抽屜內，擺法依現場照片。'},
+ {id:'a36',c:'3-6',t:'附件｜綴訂練習用：憲法封面、紙紋',s:'A4 × 2',pg:'p.22',d:1,g:'三眼綴訂體驗組在抽屜內：3D 列印練習板＋練習本（憲法封面）＋線、針。'}
+];
+const IMG={tz:'tz',s1:'s1',s2:'s2',s3:'s3',s4:'s4',s5:'s5'};
+const BY=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+let R={};try{R=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){}
+let db=null,cur=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+try{$('#who').value=localStorage.getItem(LS+'who')||''}catch(e){}
+$('#who').addEventListener('input',e=>{try{localStorage.setItem(LS+'who',e.target.value)}catch(_){}});
+function chip(id){const r=R[id];return r&&r.st==='ok'?'<span class="chip ok">無誤</span>':r&&r.st==='fix'?'<span class="chip fix">需修改</span>':'<span class="chip">未看</span>'}
+function renderList(){
+ $('#list').innerHTML=ITEMS.map(i=>`<li><button data-id="${i.id}" ${cur===i.id?'aria-current="true"':''}><span class="c">${esc(i.c)}</span><span>${esc(i.t)}<span class="pg">${esc(i.pg)}｜${esc(i.s)}</span></span>${chip(i.id)}</button></li>`).join('');
+ const n=ITEMS.filter(i=>R[i.id]&&R[i.id].st).length,f=ITEMS.filter(i=>R[i.id]&&R[i.id].st==='fix').length;
+ $('#sum').textContent=`已看 ${n} / ${ITEMS.length} 項，需修改 ${f} 項`;
+}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)select(b.dataset.id,true)});
+function showDet(){
+ const i=BY[cur];if(!i)return;$('#det').hidden=false;
+ $('#dc').textContent=i.c;$('#dt').textContent=i.t;$('#dm').textContent=`校稿 PDF ${i.pg}｜完成尺寸 ${i.s}`;$('#dg').textContent=i.g||'';
+ $('#di').src='tx/'+(IMG[i.id]||i.id)+'.jpg';$('#di').alt=i.c+' '+i.t;
+ const r=R[i.id]||{};document.querySelectorAll('input[name=st]').forEach(x=>x.checked=x.value===r.st);
+ $('#memo').value=r.memo||'';$('#sv').textContent=r.who?`上次：${r.who}${r.at?'，'+new Date(r.at).toLocaleString('zh-TW'):''}`:'';
+}
+let tmr=null;
+function save(){
+ if(!cur)return;const st=(document.querySelector('input[name=st]:checked')||{}).value||'';
+ const r={st,memo:$('#memo').value,who:$('#who').value.trim(),at:Date.now()};R[cur]=r;
+ try{localStorage.setItem(LS,JSON.stringify(R))}catch(e){}
+ renderList();
+ if(!db){$('#sv').textContent='已存在這台裝置（離線模式）';return}
+ const id=cur;clearTimeout(tmr);tmr=setTimeout(()=>{db.doc(DBP+id).set(r).then(()=>{$('#sv').textContent='已存檔，館方與製作團隊都看得到'}).catch(()=>{$('#sv').textContent='存檔失敗：可能只有檢視權限，意見先存在這台裝置'})},500);
+}
+document.querySelectorAll('input[name=st]').forEach(x=>x.addEventListener('change',save));
+$('#memo').addEventListener('input',save);
+$('#di').addEventListener('click',()=>{$('#zoom img').src=$('#di').src;$('#zoom').hidden=false});
+$('#zoom').addEventListener('click',()=>{$('#zoom').hidden=true});
+$('#copy').addEventListener('click',()=>{
+ const L=['箱三 修護｜3D 校稿意見'+($('#who').value?'（'+$('#who').value+'）':'')];
+ ITEMS.forEach(i=>{const r=R[i.id];if(r&&r.st)L.push(`${i.c} ${i.t}（${i.pg}）：${r.st==='ok'?'內容無誤':'需修改'}${r.memo?'｜'+r.memo:''}`)});
+ const t=L.join('\n');
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('#copy').textContent='已複製'},()=>{$('#copy').textContent='無法複製'}).finally(()=>setTimeout(()=>{$('#copy').textContent='複製全部意見'},1600));
+});
+renderList();
+
+/* ---------- 3D ---------- */
+const cv=$('#cv');
+const PXW=(()=>{const m=/[?&]px=(\d+)/.exec(location.search);return m?+m[1]:360})();
+const rd=new THREE.WebGLRenderer({canvas:cv,antialias:false,alpha:true});
+rd.outputEncoding=THREE.sRGBEncoding;rd.shadowMap.enabled=true;rd.shadowMap.type=THREE.PCFSoftShadowMap;
+const sc=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(34,1,1,3000);
+const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.minDistance=30;ctl.maxDistance=480;ctl.maxPolarAngle=Math.PI*.52;
+const HOME={p:new THREE.Vector3(150,130,280),t:new THREE.Vector3(12,50,0)};
+cam.position.copy(HOME.p);ctl.target.copy(HOME.t);
+sc.add(new THREE.HemisphereLight(0xfff8ee,0x8a7a66,.85));
+const sun=new THREE.DirectionalLight(0xffffff,.7);sun.position.set(80,220,160);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-160,right:160,top:160,bottom:-60,near:10,far:600});sc.add(sun);
+const gnd=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.ShadowMaterial({opacity:.18}));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;sc.add(gnd);
+
+const mgr=new THREE.LoadingManager();
+mgr.onProgress=(u,a,b)=>{$('#load').textContent=`箱子組裝中… ${a} / ${b}`};
+mgr.onLoad=()=>{$('#load').hidden=true};
+const TL=new THREE.TextureLoader(mgr);
+const tex=n=>{const t=TL.load('tx/'+n);t.encoding=THREE.sRGBEncoding;t.anisotropy=rd.capabilities.getMaxAnisotropy();return t};
+
+function woodTex(seed,base){
+ const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,512,512);
+ let s=seed;const r=()=>(s=s*16807%2147483647)/2147483647;
+ for(let i=0;i<140;i++){g.strokeStyle=`rgba(${90+r()*40|0},${45+r()*30|0},15,${.05+r()*.12})`;g.lineWidth=1+r()*3;g.beginPath();let y=r()*512;g.moveTo(0,y);for(let x=0;x<=512;x+=32){y+=(r()-.5)*6;g.lineTo(x,y)}g.stroke()}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;return t}
+const WOOD=new THREE.MeshStandardMaterial({map:woodTex(7,'#b97a3c'),roughness:.7});
+const WOOD2=new THREE.MeshStandardMaterial({map:woodTex(11,'#a86b32'),roughness:.7});
+const DARK=new THREE.MeshStandardMaterial({color:0x3a2a1c,roughness:.6});
+const PICK=[],LBL=[];
+function box(w,h,d,x,y,z,m,parent){const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m||WOOD);b.position.set(x,y,z);b.castShadow=b.receiveShadow=true;(parent||sc).add(b);return b}
+function label(text){
+ const c=document.createElement('canvas');c.width=320;c.height=112;const g=c.getContext('2d');
+ let fs=64;g.font=`700 ${fs}px "Noto Sans TC",sans-serif`;while(g.measureText(text).width>280&&fs>30){fs-=4;g.font=`700 ${fs}px "Noto Sans TC",sans-serif`}
+ const w=Math.min(318,g.measureText(text).width+36);
+ g.fillStyle='#ffdb1a';g.fillRect(0,0,w,104);g.fillStyle='#1f1f1f';g.textBaseline='middle';g.fillText(text,18,54);
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;const gm=new THREE.PlaneGeometry(10,3.5);gm.translate(5,-1.75,0);
+ const s=new THREE.Mesh(gm,new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));s.renderOrder=3;LBL.push(s);return s}
+function panel(id,w,h,parent,x,y,z,ry,file,lab){
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex((f=>f.includes('.')?f:f+'.jpg')(file||IMG[id]||id)),toneMapped:false}));
+ m.position.set(x,y,z);m.rotation.y=ry||0;m.userData.id=id;parent.add(m);PICK.push(m);
+ if(lab!==false){const s=label(lab||BY[id].c);if(h<10){s.scale.set(.6,.6,1);s.position.set(-w/2,h/2+2.3,.08)}else s.position.set(-w/2+.6,h/2-.6,.08);m.add(s)}
+ return m}
+function flat(id,w,h,parent,x,y,z,rz,file,lab){const m=panel(id,w,h,parent,x,y,z,0,file,lab);m.rotation.x=-Math.PI/2;m.rotation.z=rz||0;return m}
+const HL=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1,1)),new THREE.LineBasicMaterial({color:0xd71f1f}));HL.visible=false;sc.add(HL);
+/* 主箱：x −37～37，z −24～24，y 0–26；抽屜 y 1–18（ewen 12-10「這邊要大一點」：加高、拉出 40） */
+box(74,26,48,0,13,0);
+const drawer=new THREE.Group();sc.add(drawer);
+box(68,1,42,0,1.5,0,WOOD2,drawer);box(1,15,42,-33.5,8.5,0,WOOD2,drawer);box(1,15,42,33.5,8.5,0,WOOD2,drawer);box(68,15,1,0,8.5,-20.5,WOOD2,drawer);
+box(72,17,1.6,0,9.5,24.8,WOOD,drawer);box(14,2,1.6,0,10,26.4,WOOD2,drawer);
+/* 抽屜擺法依 ewen 12-11 全景照：左＝百寶袋（封面朝上）、中＝練習板＋憲法練習本、右後＝3-6 圖解＋放大鏡 */
+flat('x36',50,30,drawer,9,2.1,-4,0);
+flat('h33c',14.8,21,drawer,-25.5,2.7,5,.08,'h33f');
+/* 三眼綴訂體驗組（ewen 12-10「裡面有放三眼綴訂的體驗」）：3D 列印練習板 23.5×17×3＋練習本（憲法封面）＋線軸、針 */
+{const PL=new THREE.MeshStandardMaterial({color:0xd9d6cf,roughness:.7});
+ /* 練習板直放（17 × 23.5），練習本置中壓在板上；直排書右側裝訂，三孔與板孔對齊 */
+ box(17,3,23.5,-3,3.6,6,PL,drawer);
+ [-6.5,0,6.5].forEach(dz=>{const h=new THREE.Mesh(new THREE.CircleGeometry(.4,16),new THREE.MeshBasicMaterial({color:0x0a0a0a}));h.rotation.x=-Math.PI/2;h.position.set(3.1,6.74,6+dz);drawer.add(h)});
+ box(14.8,1.6,20,-1.6,5.9,6,new THREE.MeshStandardMaterial({color:0xf3ecdc,roughness:.9}),drawer);
+ const c=flat('a36',14.8,20,drawer,-1.6,6.72,6,Math.PI,'cover36',false);
+ const SP=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.4,3,20),new THREE.MeshStandardMaterial({color:0xf5f1e6,roughness:.6}));SP.position.set(26,3.6,15);drawer.add(SP);
+ const nd=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,6,6),new THREE.MeshStandardMaterial({color:0xcccccc,metalness:.8}));nd.rotation.z=Math.PI/2;nd.rotation.y=.4;nd.position.set(22,2.4,13);drawer.add(nd);
+ {const MG=new THREE.Group();MG.position.set(18,2.6,2);MG.rotation.y=.5;drawer.add(MG);const BK=new THREE.MeshStandardMaterial({color:0x1d1d1d,roughness:.5});const r=new THREE.Mesh(new THREE.TorusGeometry(2.4,.3,10,32),BK);r.rotation.x=-Math.PI/2;r.position.y=.3;MG.add(r);const l=new THREE.Mesh(new THREE.CircleGeometry(2.2,32),new THREE.MeshPhysicalMaterial({color:0xddeeff,transparent:true,opacity:.35,roughness:.05}));l.rotation.x=-Math.PI/2;l.position.y=.32;MG.add(l);const hd=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,7,12),BK);hd.rotation.z=Math.PI/2;hd.position.set(5.8,.4,0);MG.add(hd)}
+ const s=label('3-6 體驗');s.scale.set(.6,.6,1);s.position.set(7.4,-12.3,.08);s.rotation.z=Math.PI;c.add(s)}
+/* 鎖扣 */
+box(5,6,.8,0,22,24.4,new THREE.MeshStandardMaterial({color:0xb8b8b8,metalness:.8,roughness:.35}));
+/* 頂面：底板＋透明推片＋壓克力上蓋 */
+box(74,.6,48,0,26.3,0,WOOD2);
+panel('b35',69.8,43,sc,0,26.65,0,0).rotation.x=-Math.PI/2;
+const SL=[];
+for(let k=1;k<=5;k++){const m=panel('s'+k,33.5,42,sc,-17.4+(k-1)*.9,26.7+(6-k)*.12,0,0,'s'+k+'.png',false);m.rotation.x=-Math.PI/2;m.material.transparent=true;m.material.depthWrite=false;m.renderOrder=2+(6-k);m.userData.y0=m.position.y;SL.push(m)}
+{const s=label('3-5 推片');s.scale.set(.8,.8,1);s.position.set(1.5,26.9,-19.5);s.rotation.x=-Math.PI/2;sc.add(s)}
+const ACR=new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.12,roughness:.05,depthWrite:false});
+/* 主箱頂面不加壓克力蓋：推片要直接用手推（現場照片） */
+[[-36.4,0,1.2,4.6,48],[36.4,0,1.2,4.6,48]].forEach(([x,z,w,h,d])=>box(w,h,d,x,28.9,z));box(74,4.6,1.2,0,28.9,23.4);
+/* 上蓋（立起，背面鉸鏈）＋ 3-1 */
+/* 上蓋是淺木框（深約 10）：以後緣鉸鏈掀開，立在主箱後緣，內面朝前；3-1 嵌在框內 */
+box(74,48,1.5,0,55.5,-33.25);box(1.5,48,10,-36.25,55.5,-29);box(1.5,48,10,36.25,55.5,-29);box(74,1.5,10,0,78.75,-29);box(74,1.5,10,0,32.25,-29);
+{const MET=new THREE.MeshStandardMaterial({color:0xb9b9b9,metalness:.8,roughness:.35});[-24,24].forEach(x=>box(8,.25,2.6,x,31.6,-24.2,MET))}
+panel('x31',70,45,sc,0,55.5,-32.4);
+/* 推片收納槽：箱頂後緣左半，木條隔出細槽（現場照片） */
+for(let i=0;i<5;i++)box(35,4.2,.5,-17.4,28.7,-23.4+i*.9,i%2?WOOD:WOOD2);
+/* 箱側提把 */
+[-1,1].forEach(sd=>box(1.6,2.4,10,sd*37.8,19,0,WOOD2));
+/* 3-0 立牌 */
+{const g=new THREE.Group();g.position.set(0,79.5,-31.5);sc.add(g);const b=new THREE.Group();b.position.y=21;b.rotation.x=-.05;g.add(b);
+ box(70.6,40.6,.6,0,0,-.35,new THREE.MeshStandardMaterial({color:0xf4f1ea}),b);panel('x30',70,40,b,0,0,.02);
+ box(14,1.6,6,-24,.8,0,WOOD2,g);box(14,1.6,6,24,.8,0,WOOD2,g)}
+/* 左側工具櫃（3-2／3-4） */
+/* 依現場照片：寬約 22、高與上蓋同高（約 47），貼在上蓋左側，底在箱頂高度 */
+{const g=new THREE.Group();g.position.set(-50.6,55,-17.5);sc.add(g);
+ box(26,47,1,0,0,-4,WOOD,g);box(1,47,9,-12.5,0,0,WOOD,g);box(1,47,9,12.5,0,0,WOOD,g);box(26,1,9,0,23,0,WOOD,g);box(26,1,9,0,-23,0,WOOD,g);
+ panel('tools',24,45,g,0,0,-3.4,0,'toolph');
+ [6.6,-9.2].forEach(y=>box(24,.6,8,0,y,0,WOOD2,g));
+ /* 沒有木門（ewen 12-10）：正面是鎖螺絲的壓克力板 */
+ {const f=box(25,46,.3,0,0,4.4,ACR,g);f.castShadow=false;f.raycast=()=>{};const SC=new THREE.MeshStandardMaterial({color:0xc9b27a,metalness:.8,roughness:.3});[[-11.3,21.3],[11.3,21.3],[-11.3,-21.3],[11.3,-21.3],[-11.3,-6],[11.3,-6]].forEach(([x,y])=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,.3,12),SC);c.rotation.x=Math.PI/2;c.position.set(x,y,4.6);g.add(c)})}}
+/* 右側：滑軌側拉盒（壓克力蓋）＋捲片機 */
+/* 依現場照片：右側壓克力盒寬約 38、高約 7.5，頂面與箱頂齊平；捲片機木條在盒子後方，與上蓋底同高 */
+/* ewen 12-10：右側小盒裝在滑軌上，從主箱右側拉出（工具照片待 ewen 重拍後更換） */
+const TRY=new THREE.Group();sc.add(TRY);
+/* 依 ewen 12-10 補拍：寬約 33、深約 45，內分三格（後：小麥澱粉・甲基纖維素；中：各式刷具；前：噴壺・針錐・沙包紙鎮・抹刀骨刀） */
+box(33,1,45,54,19.75,0,WOOD,TRY);box(33,7.5,1,54,23,-22,WOOD,TRY);box(33,7.5,1,54,23,22,WOOD,TRY);box(1,7.5,45,70,23,0,WOOD,TRY);box(1,7.5,45,38,23,0,WOOD,TRY);
+{const f=new THREE.Mesh(new THREE.PlaneGeometry(31,43),new THREE.MeshStandardMaterial({map:tex('tray.jpg'),roughness:.8}));f.rotation.x=-Math.PI/2;f.position.set(54,20.3,0);f.receiveShadow=true;TRY.add(f)}
+{const a=box(32,.4,44,54,26.9,0,ACR,TRY);a.castShadow=false;a.raycast=()=>{}}
+{const RM=new THREE.MeshStandardMaterial({color:0xaab0b4,metalness:.85,roughness:.3});[-22.8,22.8].forEach(z=>{box(33,1.6,.5,54,22.5,z,RM,TRY);box(38,1.8,.4,19,22.5,z+(z<0?-.45:.45),RM)})}
+/* 捲片機木條：側拉盒變深後移到主箱後方，固定在上蓋右側 */
+box(52,1.5,10,63,31.9,-29);{const br=box(1.2,10,1.2,44,27,-29,WOOD2);br.rotation.z=-.6}
+const REEL=new THREE.MeshStandardMaterial({color:0x050404,roughness:.9});
+function reel(x){const g=new THREE.Group();g.position.set(x,48,-30.5);sc.add(g);
+ const sh=new THREE.Shape();sh.absarc(0,0,9,0,Math.PI*2,false);
+ [[0,0,1.4],...[0,1,2,3,4,5].map(i=>[Math.cos(i*Math.PI/3)*5,Math.sin(i*Math.PI/3)*5,2.1])].forEach(([hx,hy,r])=>{const h=new THREE.Path();h.absarc(hx,hy,r,0,Math.PI*2,true);sh.holes.push(h)});
+ const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:1.2,bevelEnabled:false,curveSegments:32}),REEL);m.position.z=-.6;m.castShadow=true;g.add(m);
+ const ax=new THREE.Mesh(new THREE.CylinderGeometry(.8,.8,6,12),new THREE.MeshStandardMaterial({color:0x777777,metalness:.6}));ax.rotation.x=Math.PI/2;ax.position.z=-2.5;g.add(ax);
+ /* 梯形木座：捲輪坐在上面，立牌貼在木座正面（ewen 12-11 照片） */
+ {const t=new THREE.Shape();t.moveTo(-7.5,-15.4);t.lineTo(7.5,-15.4);t.lineTo(2.2,0);t.lineTo(-2.2,0);t.lineTo(-7.5,-15.4);const st=new THREE.Mesh(new THREE.ExtrudeGeometry(t,{depth:2,bevelEnabled:false}),WOOD2);st.position.z=-3;st.castShadow=true;g.add(st)}
+ const hd=box(11,1.6,1.6,-3,1.5,1.4,WOOD2,g);hd.rotation.z=.35;return g}
+reel(54);reel(77);
+/* 梯形立牌兩面（各放在一個捲輪下） */
+function trap(file,x,lab){const m=new THREE.Mesh(new THREE.PlaneGeometry(13,10.7),new THREE.MeshBasicMaterial({map:tex(file),transparent:true,toneMapped:false}));m.position.set(x,38.1,-30.95);m.renderOrder=3;m.userData.id='tz';sc.add(m);PICK.push(m);
+ if(lab){const s=label('3-1 附件');s.scale.set(.6,.6,1);s.position.set(-6.5,7.7,.08);m.add(s)}
+ const bk=new THREE.Mesh(new THREE.PlaneGeometry(13,10.7),new THREE.MeshStandardMaterial({color:0xe9dcc3,side:THREE.BackSide}));m.add(bk)}
+trap('tz1.png',54,true);trap('tz2.png',77,false);
+/* 膠卷條：兩捲輪上緣之間 */
+{const t=tex('strip.jpg');const m=new THREE.Mesh(new THREE.PlaneGeometry(23,1.8),new THREE.MeshBasicMaterial({map:t,toneMapped:false,side:THREE.DoubleSide}));m.position.set(65.5,57.2,-30.5);m.userData.id='strip';sc.add(m);PICK.push(m);
+ const s=label('3-1 膠卷條');s.scale.set(.6,.6,1);s.position.set(-12,4.4,.08);m.add(s)}
+
+/* 狀態 */
+let DOPEN=1,A={d:1};
+function isShown(o){for(;o;o=o.parent)if(!o.visible)return false;return true}
+function setDrw(o){DOPEN=o;$('#drw').setAttribute('aria-pressed',!!o);$('#drw').textContent='抽屜：'+(o?'開':'關')}
+$('#drw').addEventListener('click',()=>setDrw(DOPEN?0:1));
+setDrw(1);
+const ez=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+$('#home').addEventListener('click',()=>{fly(HOME.p.clone(),HOME.t.clone())});
+let LON=true;$('#lbl').addEventListener('click',e=>{LON=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',LON)});
+const _q=new THREE.Quaternion(),_v=new THREE.Vector3(),_n=new THREE.Vector3();
+function lblVis(){LBL.forEach(s=>{const p=s.parent;if(!LON){s.visible=false;return}if(!p||p===sc){s.visible=true;return}p.getWorldQuaternion(_q);p.getWorldPosition(_v);_n.set(0,0,1).applyQuaternion(_q);s.visible=_n.dot(_v.sub(cam.position).negate())>0})}
+
+let F=null;
+function fly(p,t){F={p0:cam.position.clone(),t0:ctl.target.clone(),p,t,k:0}}
+function select(id,focus){
+ cur=id;renderList();showDet();
+ const i=BY[id];let ch=false;
+ if(i.d&&!DOPEN){setDrw(1);ch=true}
+ if(!focus)return;
+ setTimeout(()=>{if(cur===id&&window.innerWidth<=760)document.querySelector('.scroll').scrollTop=0},0);
+ setTimeout(()=>{const m=PICK.find(x=>x.userData.id===id&&isShown(x));if(!m)return;
+  sc.updateMatrixWorld(true);const c=new THREE.Vector3();m.getWorldPosition(c);
+  const q=new THREE.Quaternion();m.getWorldQuaternion(q);const nrm=new THREE.Vector3(0,0,1).applyQuaternion(q);
+  const sz=m.geometry.parameters,W=Math.max(sz.width,26),H=Math.max(sz.height,16),tf=Math.tan(cam.fov*Math.PI/360);const d=Math.max(H/(2*tf),W/(2*tf*cam.aspect))*1.3+8;
+  const off=nrm.clone().multiplyScalar(d);if(Math.abs(nrm.y)>.7){off.multiplyScalar(.8);off.z+=d*.6}else off.y+=4;fly(c.clone().add(off),c)},ch?700:0);
+}
+/* 點選 */
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2();let down=null;
+const vis=()=>PICK.filter(isShown);
+cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];cv.style.cursor='grabbing'});
+cv.addEventListener('pointerup',e=>{cv.style.cursor='grab';if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+ const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);
+ const hit=ray.intersectObjects(vis(),false)[0];if(hit)select(hit.object.userData.id,false)});
+cv.addEventListener('pointermove',e=>{if(e.buttons)return;const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);
+ const h=ray.intersectObjects(vis(),false)[0];cv.style.cursor=h?'pointer':'grab'});
+
+function size(){const r=cv.parentElement.getBoundingClientRect();rd.setPixelRatio(PXW?Math.min(1,Math.max(.2,PXW/Math.max(1,r.width))):Math.min(devicePixelRatio,2));rd.setSize(r.width,r.height,false);cam.aspect=r.width/Math.max(1,r.height);cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(cv.parentElement);size();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last=performance.now();
+function tick(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;const sp=reduce?1:dt*1.6;
+ A.d+=Math.sign(DOPEN-A.d)*Math.min(Math.abs(DOPEN-A.d),sp);drawer.position.z=40*ez(A.d);TRY.position.x=-33.6*(1-ez(A.d));
+ const sk=SL.findIndex(m=>m.userData.id===cur);SL.forEach((m,k)=>{const ty=m.userData.y0+(k===sk?3.5:0),to=sk<0?1:k<sk?.1:k>sk?.3:1;m.position.y+=(ty-m.position.y)*Math.min(1,dt*6);m.material.opacity+=(to-m.material.opacity)*Math.min(1,dt*6)});
+ if(F){F.k=Math.min(1,F.k+(reduce?1:dt*1.4));const e=ez(F.k);cam.position.lerpVectors(F.p0,F.p,e);ctl.target.lerpVectors(F.t0,F.t,e);if(F.k>=1)F=null}
+ const ms=cur?PICK.filter(x=>x.userData.id===cur&&isShown(x)):[];
+ HLS.forEach((h,k)=>{const m=ms[k];if(!m){h.visible=false;return}h.visible=true;m.updateMatrixWorld();h.matrix.copy(m.matrixWorld);const p=m.geometry.parameters;h.matrix.multiply(new THREE.Matrix4().makeScale(p.width,p.height,1).setPosition(0,0,.3))});
+ ctl.update();lblVis();rd.render(sc,cam);requestAnimationFrame(tick)}
+const HLS=[HL,HL.clone(),HL.clone()];HLS.forEach(h=>{h.matrixAutoUpdate=false;sc.add(h)});
+requestAnimationFrame(tick);
+
+/* ---------- 隊長解說：和遊戲頁面溝通 ---------- */
+const T_CALL={setDrw:typeof setDrw==='function'?setDrw:null,setSd:typeof setSd==='function'?setSd:null,setLay:typeof setLay==='function'?setLay:null,setState:typeof setState==='function'?setState:null,setVer:typeof setVer==='function'?setVer:null};
+let T_tm=[];
+function tClear(){T_tm.forEach(clearTimeout);T_tm=[]}
+function tAct(a){
+ if(a.call&&T_CALL[a.call])T_CALL[a.call](a.arg);
+ if(a.click){const e=document.querySelector(a.click);if(e)e.click()}
+ if(a.sel)select(a.sel,a.focus!==false);
+ if(a.home)fly(HOME.p.clone(),HOME.t.clone());
+ if(a.cam)fly(new THREE.Vector3(...a.cam[0]),new THREE.Vector3(...a.cam[1]));
+}
+addEventListener('message',e=>{if(e.source!==parent)return;const m=e.data||{};
+ if(m.t==='go'){tClear();(m.pre||[]).forEach(tAct);if(m.id)setTimeout(()=>select(m.id,true),m.pre&&m.pre.length?60:0);else fly(HOME.p.clone(),HOME.t.clone());}
+ if(m.t==='play'){tClear();(m.acts||[]).forEach(a=>T_tm.push(setTimeout(()=>tAct(a),a.at||0)))}
+ if(m.t==='home'){tClear();cur=null;fly(HOME.p.clone(),HOME.t.clone())}
+});
+cv.addEventListener('pointerup',()=>{const was=cur;setTimeout(()=>{if(cur&&parent!==window)parent.postMessage({t:'pick',id:cur},'*')},0)});
+mgr.onLoad=()=>{$('#load').hidden=true;if(parent!==window)parent.postMessage({t:'loaded'},'*')};
+if(parent!==window)parent.postMessage({t:'ready'},'*');
+
+}
+</script>
+</body></html>

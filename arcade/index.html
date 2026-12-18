@@ -331,6 +331,33 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
 /* 窄手機（約 375px）：題目場景的對話泡泡不要被小圖蓋住 */
 @media(max-width:420px){.qscene .boss{z-index:3}.qscene .boss canvas{width:72px!important;height:72px!important}.qscene .bubble{max-width:28vw;font-size:13px;line-height:1.35;padding:3px 6px}.qscene .pics{max-width:46%;gap:3px}.qscene .pics .sp-i canvas{width:32px!important;height:32px!important}.qscene .pics .sp-a{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* ---------- 隊長帶你看箱子 ---------- */
+#v-tour{gap:8px;padding:10px 12px 12px}
+.tbar{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+.tbar .btn{min-height:40px;padding:2px 10px;font-size:16px;flex:0 0 auto;box-shadow:3px 3px 0 var(--ink)}
+.tst{display:flex;gap:6px;overflow-x:auto;flex:1;padding:2px 4px 6px 2px;scrollbar-width:thin}
+.tst button{flex:0 0 auto;font-family:var(--px);font-size:15px;background:var(--paper2);border:3px solid var(--ink);padding:2px 8px;min-height:36px;color:var(--ink);cursor:pointer}
+.tst button[aria-current=true]{background:var(--yellow);box-shadow:3px 3px 0 var(--ink)}
+.tframe{position:relative;flex:1 1 auto;min-height:170px;border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:#e8dcc4;overflow:hidden}
+.tframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;color-scheme:light}
+.tcap{position:absolute;left:2px;bottom:0;pointer-events:none}
+.tcap canvas{width:76px;height:76px;display:block}
+.thint{position:absolute;right:6px;bottom:6px;font-family:var(--px);font-size:13px;background:rgba(248,244,232,.92);border:2px solid var(--ink);padding:1px 6px;pointer-events:none;color:var(--ink)}
+.ttag{position:absolute;left:6px;top:6px;right:6px;width:max-content;max-width:calc(100% - 12px);font-family:var(--px);font-size:15px;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);padding:1px 6px;pointer-events:none}
+.tdlg{min-height:0;padding:18px 14px 10px;cursor:pointer;flex:0 0 auto;margin-top:6px}
+.ttabs{display:flex;gap:6px;margin:0 0 6px;flex-wrap:wrap}
+.ttabs button{font-family:var(--px);font-size:15px;border:2px solid var(--ink);background:var(--paper2);padding:0 8px;min-height:32px;color:var(--ink);cursor:pointer}
+.ttabs button[aria-pressed=true]{background:var(--ink);color:var(--yellow)}
+.tdlg .txt{min-height:3.4em;white-space:pre-line}
+.topt{display:flex;flex-wrap:wrap;gap:8px}
+.topt:not(:empty){margin-top:8px}
+.topt .btn{min-height:40px;font-size:16px;padding:2px 12px;box-shadow:3px 3px 0 var(--ink)}
+.tnav{display:flex;gap:8px;flex:0 0 auto}
+.tnav .btn{min-height:42px;font-size:16px;padding:2px 8px;flex:1;box-shadow:3px 3px 0 var(--ink)}
+#tZoom{position:absolute;inset:0;z-index:5;background:rgba(23,18,31,.94);display:flex;align-items:center;justify-content:center;padding:8px;cursor:zoom-out}
+#tZoom[hidden]{display:none}
+#tZoom img{max-width:100%;max-height:100%;border:3px solid var(--paper2);background:#fff}
+@media(max-width:640px){.tcap canvas{width:54px;height:54px}.thint{display:none}.tst button{font-size:14px;min-height:34px;padding:2px 6px}.tbar .btn{font-size:15px}.tnav .btn{font-size:15px;padding:2px 4px}.tdlg .txt{font-size:17px;line-height:1.6}.tframe{min-height:150px}.ttabs button{font-size:14px;min-height:30px}}
 </style>
 </head>
 <body>
@@ -396,6 +423,12 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
     <section class="view" id="v-over" hidden></section>
     <section class="view" id="v-end" hidden></section>
     <section class="view" id="v-sheet" hidden></section>
+    <section class="view" id="v-tour" hidden>
+      <div class="tbar"><button class="btn ghost" id="tExit">◀ 地圖</button><div class="tst" id="tStops" role="group" aria-label="解說站"></div></div>
+      <div class="tframe" id="tFrame"><iframe id="tIf" title="箱子 3D 模型"></iframe><span class="ttag" id="tTag"></span><span class="thint" id="tHint"></span><div class="tcap" id="tCap"></div><div id="tZoom" hidden><img alt=""></div></div>
+      <div class="dlg tdlg" id="tDlg"><span class="who" id="tWho"></span><div class="ttabs" id="tTabs"></div><div class="txt" id="tTxt"></div><div class="topt" id="tOpts"></div><span class="more blink" id="tMore">▼</span></div>
+      <div class="tnav"><button class="btn ghost" id="tPrev">◀ 上一站</button><button class="btn ghost" id="tPic">看圖版</button><button class="btn" id="tNext" data-primary>下一站 ▶</button></div>
+    </section>
   </main></div>
   <div class="panel">
     <div class="joy" aria-label="答題按鈕"><button class="ab" data-k="0">A</button><button class="ab" data-k="1">B</button><button class="ab" data-k="2">C</button><button class="ab" data-k="3">D</button></div>
@@ -420,6 +453,7 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
 <script src="minigames.js"></script>
 <script src="buddies.js"></script>
 <script src="scenes.js"></script>
+<script src="tours.js"></script>
 <script>
 (()=>{
 const DATA=window.QUIZ_DATA, $=id=>document.getElementById(id);
@@ -950,10 +984,10 @@ function nodeInfo(id){
    ${id!=='final'?`<div class="clue ${gotClue(id)?'':'no'}" style="animation:none"><span></span><div><div class="ck">這一關的線索</div><div class="cn">${gotClue(id)?esc(ST.clues[id].card):'過關後拿到'}</div></div>${gotClue(id)?`<div class="cf">${esc(fill(ST.clues[id].fact))}</div>`:''}</div>`:''}
    ${st?`<div>最佳成績：${st.best} 分 ・ <span class="stars" style="font-size:20px">${stars(st.stars||0)}</span></div>`:''}
    ${s.games.length?`<div><div class="kick">原箱小遊戲（現有網站，另開分頁）</div><ul>${s.games.map(g=>`<li><a href="${esc(g.u)}" target="_blank" rel="noopener">${esc(g.t)}</a></li>`).join('')}</ul></div>`:''}
-   <div class="row"><button class="btn red" id="niGo" data-primary data-lead ${lock?'disabled data-lock="1"':''}>${lock?'四箱都合格才能挑戰':'開始挑戰 ▶'}</button><button class="btn ghost" id="niX">關閉</button></div>`;
+   <div class="row"><button class="btn red" id="niGo" data-primary data-lead ${lock?'disabled data-lock="1"':''}>${lock?'四箱都合格才能挑戰':'開始挑戰 ▶'}</button>${TOUR&&TOUR[id]?'<button class="btn" id="niTour">隊長帶你看箱子</button>':''}<button class="btn ghost" id="niX">關閉</button></div>`;
   $('niB').appendChild(sprite(id,96));
   $('nodeSheet').hidden=false;
-  $('niGo').onclick=()=>{$('nodeSheet').hidden=true;leadStart(id)};gate();$('niX').onclick=()=>{SFX.click();$('nodeSheet').hidden=true};
+  $('niGo').onclick=()=>{$('nodeSheet').hidden=true;leadStart(id)};if($('niTour'))$('niTour').onclick=()=>{SFX.click();$('nodeSheet').hidden=true;openTour(id)};gate();$('niX').onclick=()=>{SFX.click();$('nodeSheet').hidden=true};
 }
 $('nodeSheet').onclick=e=>{if(e.target.id==='nodeSheet')$('nodeSheet').hidden=true};
 $('bSheet').onclick=()=>{SFX.click();worksheet()};
@@ -1266,6 +1300,51 @@ function worksheet(){
      '我答錯、要記住的：',...wrong.map(w=>`・${w.q} → ${w.a}`),`我想記住的一件事：${S.note||''}`);
     try{await navigator.clipboard.writeText(lines.join('\n'));$('wsMsg').textContent='已複製，可以貼給老師。'}catch(e){$('wsMsg').textContent='這裡無法複製，請直接截圖這張學習單。'}};
 }
+
+/* ---------- 隊長帶你看箱子（文字在 tours.js，3D 在 tour/boxN/） ---------- */
+const TOUR=window.TOUR_DATA||null;
+let TV={box:null,k:0,tab:0,ready:false,q:null,tm:null};
+function tPost(m){const w=$('tIf').contentWindow;if(TV.ready&&w)w.postMessage(m,'*');else TV.q=m}
+function tStop(){return TOUR[TV.box].stops[TV.k]}
+function tType(text){const el=$('tTxt');TV.full=text;clearInterval(TV.tm);el.textContent='';let i=0;$('tMore').hidden=true;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=text;$('tMore').hidden=false;return}
+  TV.tm=setInterval(()=>{i++;el.textContent=text.slice(0,i);if(i%2)SFX.blip();if(i>=text.length){clearInterval(TV.tm);TV.tm=null;$('tMore').hidden=false}},30)}
+function openTour(id){if(!TOUR||!TOUR[id])return;const T=TOUR[id];
+  if(TV.box!==id){TV={box:id,k:0,tab:0,ready:false,q:null,tm:null};$('tIf').src=T.src}
+  $('tWho').textContent=STG[id].boss;$('tCap').innerHTML='';$('tCap').appendChild(sprite(id,96));$('tHint').textContent=TOUR.hint;
+  $('tStops').innerHTML=T.stops.map((s,k)=>`<button data-k="${k}" title="${esc(s.n)}">${esc(s.c)}</button>`).join('');
+  show('tour');tGo(TV.k,0,true)}
+function tGo(k,tab,hello){const T=TOUR[TV.box];TV.k=(k+T.stops.length)%T.stops.length;const s=tStop();
+  $('tStops').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===TV.k));
+  const cb=$('tStops').children[TV.k];if(cb&&cb.scrollIntoView)cb.scrollIntoView({block:'nearest',inline:'center'});
+  $('tTag').textContent=s.c+' '+s.n+(s.tag?'（'+s.tag+'才有）':'');$('tZoom').hidden=true;
+  tPost({t:'go',id:s.id});tTab(tab||0,hello)}
+function tTab(t,hello){const s=tStop();TV.tab=t;
+  $('tTabs').innerHTML=TOUR.tabs.map((n,i)=>`<button data-t="${i}" aria-pressed="${i===t}">${esc(n)}</button>`).join('');
+  $('tOpts').innerHTML='';
+  if(t===0)tType((hello&&TV.k===0?TOUR[TV.box].hello+'\n':'')+s.what);
+  if(t===1){tType(s.how);tDemo();$('tOpts').innerHTML='<button class="btn ghost" id="tAgain">再示範一次</button>';$('tAgain').onclick=e=>{e.stopPropagation();SFX.click();tDemo()}}
+  if(t===2){tType('到現場玩過了嗎？回家或回教室，可以在線上繼續玩：');
+    $('tOpts').innerHTML=(s.go||[]).map((g,i)=>g.play?`<button class="btn red" data-play="${esc(g.play)}">闖${esc(sname(g.play))}關卡 ▶</button>`:`<a class="btn" href="${esc(g.u)}" target="_blank" rel="noopener">${esc(g.t)} ↗</a>`).join('');
+    $('tOpts').querySelectorAll('[data-play]').forEach(b=>b.onclick=e=>{e.stopPropagation();SFX.click();const id=b.dataset.play;clearInterval(TV.tm);openMap();leadStart(id)});
+    $('tOpts').querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation())}
+  $('tNext').textContent=t<2?'下一步 ▶':'下一站 ▶'}
+function tDemo(){const s=tStop();tPost({t:'go',id:s.id});setTimeout(()=>tPost({t:'play',acts:s.acts||[]}),700)}
+function tNext(){if(TV.tm){clearInterval(TV.tm);TV.tm=null;$('tTxt').textContent=TV.full;$('tMore').hidden=false;return}
+  SFX.click();if(TV.tab<2)tTab(TV.tab+1);else tGo(TV.k+1,0)}
+$('tDlg').addEventListener('click',e=>{if(e.target.closest('button,a'))return;tNext()});
+$('tTabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;e.stopPropagation();SFX.click();tTab(+b.dataset.t)});
+$('tStops').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;SFX.click();tGo(+b.dataset.k,0)});
+$('tNext').onclick=()=>tNext();
+$('tPrev').onclick=()=>{SFX.click();if(TV.tab>0)tTab(TV.tab-1);else tGo(TV.k-1,0)};
+$('tPic').onclick=()=>{SFX.click();const s=tStop();const z=$('tZoom');z.querySelector('img').src=TOUR[TV.box].src.replace('index.html','tx/'+s.pic);z.querySelector('img').alt=s.c+' '+s.n;z.hidden=false};
+$('tZoom').onclick=()=>{$('tZoom').hidden=true};
+$('tExit').onclick=()=>{SFX.click();clearInterval(TV.tm);tPost({t:'home'});openMap()};
+addEventListener('message',e=>{if(!$('tIf')||e.source!==$('tIf').contentWindow)return;const m=e.data||{};
+  if(m.t==='ready'){TV.ready=true;if(TV.q){const q=TV.q;TV.q=null;tPost(q)}}
+  if(m.t==='pick'&&cur==='tour'){const T=TOUR[TV.box];const k=T.stops.findIndex(s=>s.id===m.id||(s.also||[]).includes(m.id));if(k>=0&&k!==TV.k){SFX.click();tGo(k,0)}}});
+document.addEventListener('keydown',e=>{if(cur!=='tour'||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+  if(e.key==='ArrowRight'){e.preventDefault();tNext()}else if(e.key==='ArrowLeft'){e.preventDefault();$('tPrev').click()}else if(e.key==='Escape'){if(!$('tZoom').hidden)$('tZoom').hidden=true;else $('tExit').click()}});
 
 /* ---------- boot ---------- */
 title();

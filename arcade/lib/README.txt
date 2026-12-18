@@ -7,3 +7,7 @@ peerjs.min.js — PeerJS 1.5.5（https://peerjs.com，npm 套件 peerjs，dist/p
 qrcode.js — qrcode-generator 1.4.4（https://github.com/kazuhikoarase/qrcode-generator）
   MIT License, Copyright (c) 2009 Kazuhiko Arase
   用途：在房間畫面產生加入用的 QR 碼。
+
+three.min.js、OrbitControls.js — three.js r128（https://threejs.org，npm 套件 three@0.128.0，build/three.min.js 與 examples/js/controls/OrbitControls.js）
+  MIT License, Copyright © 2010-2021 three.js authors
+  用途：「隊長帶你看箱子」裡的四箱 3D 模型，可以拖曳轉動。
