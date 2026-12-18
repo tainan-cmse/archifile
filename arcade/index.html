@@ -130,6 +130,10 @@ canvas.pp{image-rendering:pixelated;display:block}
 .node .pass{position:absolute;top:18px;left:6px;border:3px solid var(--red);color:var(--red);background:#fffd;padding:0 4px;font-size:15px;transform:rotate(-14deg)}
 .node.lock{filter:grayscale(1) opacity(.55)}
 .node .me{position:absolute;top:-36px}
+.tourbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:8px 0 14px;position:relative;z-index:3;padding:6px 8px;background:var(--yellow);border:3px solid var(--ink)}
+.tourbar .tl{font-family:var(--px);font-size:17px;color:var(--ink);margin-right:4px}
+.tourbar .btn{font-size:16px;min-height:42px;padding:4px 12px}
+@media (max-width:640px){.tourbar{margin-bottom:56px}}
 .mapbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
 .mapbar .btn{font-size:15px;min-height:44px;padding:4px 12px}
 .sheet{position:absolute;inset:0;background:rgba(23,18,31,.6);display:grid;place-items:center;padding:14px;z-index:20}
@@ -356,7 +360,7 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
 .tnav .btn{min-height:42px;font-size:16px;padding:2px 8px;flex:1;box-shadow:3px 3px 0 var(--ink)}
 #tZoom{position:absolute;inset:0;z-index:5;background:rgba(23,18,31,.94);display:flex;align-items:center;justify-content:center;padding:8px;cursor:zoom-out}
 #tZoom[hidden]{display:none}
-.tframe.nogl #tZoom{background:transparent;cursor:default;z-index:1}.tframe.nogl .ttag,.tframe.nogl .tcap{z-index:6}
+.tframe.nogl #tZoom{background:transparent;cursor:default;z-index:1}.twhy{position:absolute;right:6px;bottom:6px;left:110px;z-index:7;display:flex;align-items:center;gap:6px;padding:3px 4px 3px 8px;background:var(--ink);color:#fff;font-size:13px;line-height:1.3}.twhy[hidden]{display:none}.twhy span{flex:1;min-width:0;overflow-wrap:anywhere}@media(max-width:640px){.twhy{left:66px;font-size:12px}}.twhy button{flex:none;font-family:var(--px);font-size:14px;min-height:30px;padding:2px 8px;background:var(--yellow);color:var(--ink);border:2px solid #fff;cursor:pointer;white-space:nowrap}.tframe.nogl .ttag,.tframe.nogl .tcap{z-index:6}
 #tZoom img{max-width:100%;max-height:100%;border:3px solid var(--paper2);background:#fff}
 @media(max-width:640px){.tcap canvas{width:54px;height:54px}.thint{display:none}.tst button{font-size:14px;min-height:34px;padding:2px 6px}.tbar .btn{font-size:15px}.tnav .btn{font-size:15px;padding:2px 4px}.tdlg .txt{font-size:17px;line-height:1.6}.tframe{min-height:150px}.ttabs button{font-size:14px;min-height:30px}}
 </style>
@@ -389,6 +393,7 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
     <section class="view" id="v-map" hidden>
       <div class="hud"><span>任務地圖 ・ 失蹤檔案 <b id="mPartner">－</b> ・ 線索 <b id="mClues">0/4</b> ・ 搭檔 <b id="mBuddy">－</b></span><span class="stamps" id="mStamps"></span><span>總分 <b id="mScore">0</b></span></div>
       <div class="netbar" id="netBar" hidden></div>
+      <div class="tourbar" id="tourBar"><span class="tl">隊長帶你看箱子</span><button class="btn" data-tour="box1">箱一</button><button class="btn" data-tour="box2">箱二</button><button class="btn" data-tour="box3">箱三</button><button class="btn" data-tour="box4">箱四</button></div>
       <div class="map" id="map"><svg id="mapPath" aria-hidden="true"></svg></div>
       <div class="mapbar">
         <button class="btn ghost" id="bCase">案件簿</button>
@@ -426,7 +431,7 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
     <section class="view" id="v-sheet" hidden></section>
     <section class="view" id="v-tour" hidden>
       <div class="tbar"><button class="btn ghost" id="tExit">◀ 地圖</button><div class="tst" id="tStops" role="group" aria-label="解說站"></div></div>
-      <div class="tframe" id="tFrame"><iframe id="tIf" title="箱子 3D 模型"></iframe><span class="ttag" id="tTag"></span><span class="thint" id="tHint"></span><div class="tcap" id="tCap"></div><div id="tZoom" hidden><img alt=""></div></div>
+      <div class="tframe" id="tFrame"><iframe id="tIf" title="箱子 3D 模型"></iframe><span class="ttag" id="tTag"></span><span class="thint" id="tHint"></span><div class="tcap" id="tCap"></div><div id="tZoom" hidden><img alt=""></div><div class="twhy" id="tWhy" hidden><span></span><button type="button" id="tRe">再試 3D</button></div></div>
       <div class="dlg tdlg" id="tDlg"><span class="who" id="tWho"></span><div class="ttabs" id="tTabs"></div><div class="txt" id="tTxt"></div><div class="topt" id="tOpts"></div><span class="more blink" id="tMore">▼</span></div>
       <div class="tnav"><button class="btn ghost" id="tPrev">◀ 上一站</button><button class="btn ghost" id="tPic">看圖版</button><button class="btn" id="tNext" data-primary>下一站 ▶</button></div>
     </section>
@@ -454,7 +459,7 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
 <script src="minigames.js"></script>
 <script src="buddies.js"></script>
 <script src="scenes.js"></script>
-<script src="tours.js"></script>
+<script src="tours.js?v=3"></script>
 <script>
 (()=>{
 const DATA=window.QUIZ_DATA, $=id=>document.getElementById(id);
@@ -1305,13 +1310,16 @@ function worksheet(){
 /* ---------- 隊長帶你看箱子（文字在 tours.js，3D 在 tour/boxN/） ---------- */
 const TOUR=window.TOUR_DATA||null;
 let TV={box:null,k:0,tab:0,ready:false,q:null,tm:null};
+const TVER='3';/* 換了 tour/ 的檔案就把這個數字加一，手機才不會用到舊的快取 */
+const tFall=(auto,why)=>{TV.nogl=true;TV.auto=auto;$('tFrame').classList.add('nogl');const w=$('tWhy');w.querySelector('span').textContent='3D 沒開成'+(why?'：'+why:'')+'，先看圖版圖';w.hidden=false;tPicShow()};
+const tLoad=src=>{clearTimeout(TV.lt);TV.ready=false;TV.loaded=false;TV.nogl=false;TV.auto=false;$('tFrame').classList.remove('nogl');$('tWhy').hidden=true;$('tZoom').hidden=true;$('tIf').src=src;TV.lt=setTimeout(()=>{if(!TV.loaded&&!TV.nogl)tFall(true,'載入太久')},12000)};
 function tPost(m){const w=$('tIf').contentWindow;if(TV.ready&&w)w.postMessage(m,'*');else TV.q=m}
 function tStop(){return TOUR[TV.box].stops[TV.k]}
 function tType(text){const el=$('tTxt');TV.full=text;clearInterval(TV.tm);el.textContent='';let i=0;$('tMore').hidden=true;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=text;$('tMore').hidden=false;return}
   TV.tm=setInterval(()=>{i++;el.textContent=text.slice(0,i);if(i%2)SFX.blip();if(i>=text.length){clearInterval(TV.tm);TV.tm=null;$('tMore').hidden=false}},30)}
 function openTour(id){if(!TOUR||!TOUR[id])return;const T=TOUR[id];
-  if(TV.box!==id){TV={box:id,k:0,tab:0,ready:false,q:null,tm:null};$('tIf').src=T.src}
+  if(TV.box!==id){clearTimeout(TV.lt);TV={box:id,k:0,tab:0,ready:false,q:null,tm:null};tLoad(T.src+'?v='+TVER)}
   $('tWho').textContent=STG[id].boss;$('tCap').innerHTML='';$('tCap').appendChild(sprite(id,96));$('tHint').textContent=TOUR.hint;
   $('tStops').innerHTML=T.stops.map((s,k)=>`<button data-k="${k}" title="${esc(s.n)}">${esc(s.c)}</button>`).join('');
   show('tour');tGo(TV.k,0,true)}
@@ -1340,15 +1348,18 @@ $('tNext').onclick=()=>tNext();
 $('tPrev').onclick=()=>{SFX.click();if(TV.tab>0)tTab(TV.tab-1);else tGo(TV.k-1,0)};
 const tPicShow=()=>{const s=tStop();const z=$('tZoom');z.querySelector('img').src=TOUR[TV.box].src.replace('index.html','tx/'+s.pic);z.querySelector('img').alt=s.c+' '+s.n;z.hidden=false};
 $('tPic').onclick=()=>{SFX.click();tPicShow()};
+$('tRe').onclick=e=>{e.stopPropagation();SFX.click();const k=TV.k;tLoad(TOUR[TV.box].src+'?v='+TVER+'&r='+Date.now());TV.q={t:'go',id:TOUR[TV.box].stops[k].id}};
 $('tZoom').onclick=()=>{if(!TV.nogl)$('tZoom').hidden=true};
 $('tExit').onclick=()=>{SFX.click();clearInterval(TV.tm);tPost({t:'home'});openMap()};
 addEventListener('message',e=>{if(!$('tIf')||e.source!==$('tIf').contentWindow)return;const m=e.data||{};
-  if(m.t==='nogl'){TV.nogl=true;$('tFrame').classList.add('nogl');tPicShow()}
+  if(m.t==='nogl'||m.t==='fail'){clearTimeout(TV.lt);tFall(false,String(m.why||'').slice(0,80))}
+  if(m.t==='loaded'){TV.loaded=true;clearTimeout(TV.lt);if(TV.auto){TV.nogl=false;TV.auto=false;$('tFrame').classList.remove('nogl');$('tZoom').hidden=true;$('tWhy').hidden=true}}
   if(m.t==='ready'){TV.ready=true;if(TV.q){const q=TV.q;TV.q=null;tPost(q)}}
   if(m.t==='pick'&&cur==='tour'){const T=TOUR[TV.box];const k=T.stops.findIndex(s=>s.id===m.id||(s.also||[]).includes(m.id));if(k>=0&&k!==TV.k){SFX.click();tGo(k,0)}}});
 document.addEventListener('keydown',e=>{if(cur!=='tour'||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
   if(e.key==='ArrowRight'){e.preventDefault();tNext()}else if(e.key==='ArrowLeft'){e.preventDefault();$('tPrev').click()}else if(e.key==='Escape'){if(!$('tZoom').hidden&&!TV.nogl)$('tZoom').hidden=true;else $('tExit').click()}});
 
+document.querySelectorAll('#tourBar [data-tour]').forEach(b=>b.onclick=()=>{SFX.click();openTour(b.dataset.tour)});
 /* ---------- boot ---------- */
 title();
 })();

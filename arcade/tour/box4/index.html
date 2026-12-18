@@ -111,12 +111,12 @@ aside,.top,.hint,#zoom{display:none!important}
 </div>
 <div id="zoom" hidden><img alt=""></div>
 
-<script src="../../lib/three.min.js"></script>
-<script src="../../lib/OrbitControls.js"></script>
+<script src="../../lib/three.min.js?v=3"></script>
+<script src="../../lib/OrbitControls.js?v=3"></script>
 <script>/* 沒有 WebGL 的裝置：改顯示提示，並通知外層改用圖版圖 */
-(function(){var ok=false;try{var c=document.createElement('canvas');ok=!!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){}
-window.addEventListener('error',function(e){var l=document.getElementById('load');if(l&&!window.NOGL&&!l.hidden)l.textContent='箱子載入失敗，請重新整理（'+(e.message||'')+'）'});
-if(!ok){window.NOGL=1;document.addEventListener('DOMContentLoaded',function(){var l=document.getElementById('load');if(l)l.textContent='這台裝置看不到 3D，請看圖版圖'});if(parent!==window)parent.postMessage({t:'nogl'},'*')}})();</script>
+(function(){var ok=false,why='';try{var c=document.createElement('canvas');c.addEventListener('webglcontextcreationerror',function(e){why=e.statusMessage||''},false);if(!window.WebGLRenderingContext)why='瀏覽器沒有 WebGL';else ok=!!(c.getContext('webgl')||c.getContext('experimental-webgl')||c.getContext('webgl2'));if(!ok&&!why)why='WebGL 被關閉或無法啟動'}catch(e){why=e.message||'WebGL 錯誤'}
+window.addEventListener('error',function(e){var l=document.getElementById('load');if(l&&!window.NOGL&&!l.hidden){l.textContent='箱子載入失敗，請看圖版圖（'+(e.message||'')+'）';if(parent!==window)parent.postMessage({t:'fail',why:String(e.message||'').slice(0,80)},'*')}});
+if(!ok){window.NOGL=1;document.addEventListener('DOMContentLoaded',function(){var l=document.getElementById('load');if(l)l.textContent='這台裝置看不到 3D，請看圖版圖'});if(parent!==window)parent.postMessage({t:'nogl',why:why},'*')}})();</script>
 <script>
 {
 const BOX='箱四',DBP='box4rev/',LS='b43d';
