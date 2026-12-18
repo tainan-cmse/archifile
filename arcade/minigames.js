@@ -13,10 +13,11 @@ window.GAME_DATA = {
     title: '實作關：檔案分類大作戰',
     how: '這些檔案剛徵集進來，還散在桌上！把每一份放進對的類別。手機：先點檔案，再點類別。電腦：直接拖過去。',
     bins: [
-      { k: 'paper', name: '紙質檔案' },
-      { k: 'photo', name: '攝影檔案' },
-      { k: 'av',    name: '影音檔案' },
-      { k: 'seal',  name: '印信' }
+      { k: 'paper', name: '紙質類' },
+      { k: 'photo', name: '攝影類' },
+      { k: 'av',    name: '錄影音類' },
+      { k: 'disk',  name: '電子媒體類' },
+      { k: 'seal',  name: '特殊材質類' }
     ],
     items: [
       { t: '公文',     bin: 'paper', ic: 'doc' },
@@ -27,9 +28,11 @@ window.GAME_DATA = {
       { t: '底片',     bin: 'photo', ic: 'photo' },
       { t: '錄音帶',   bin: 'av',    ic: 'tape' },
       { t: '新聞錄影帶', bin: 'av',  ic: 'tape' },
-      { t: '機關大印', bin: 'seal',  ic: 'seal' }
+      { t: '光碟片',   bin: 'disk',  ic: 'disk' },
+      { t: '磁片',     bin: 'disk',  ic: 'disk' },
+      { t: '印信', bin: 'seal',  ic: 'seal' }
     ],
-    done: '分好了！不管是紙、照片、聲音還是大印，都是國家檔案的一員。',
+    done: '分好了！紙質類、攝影類、錄影音類、電子媒體類、特殊材質類，五種都是國家檔案的一員。',
     miss: '放錯囉，再想想它是用什麼做的。'
   },
 

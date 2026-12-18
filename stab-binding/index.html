@@ -194,7 +194,7 @@ ol.steps li.done .n{background:var(--ink);color:var(--paper-2)}
       </div>
       <div class="facts">
         <div><b>孔位</b> 在裝訂邊等距離鑽出 3 個裝訂孔。</div>
-        <div><b>線長</b> 量出 3 倍長度的棉線。</div><div><b>口訣</b> 中上、左下、右上、中下。</div>
+        <div><b>線長</b> 取第 1 孔到第 3 孔距離的 6 倍長，作為縫線。</div><div><b>口訣</b> 中上、左下、右上、中下。</div>
       </div>
       <div class="links"><button class="linkbtn" id="replayIntro">回到封面</button><a class="homelink" href="../">更多檔案箱遊戲</a><span>國家發展委員會檔案管理局 · 國家檔案館</span></div>
     </aside>
@@ -211,7 +211,7 @@ const NAME = {left:'左孔', mid:'中孔', right:'右孔'};
 const SIDE = {front:'封面', back:'封底'};
 const TOOLNAME = {needle:'針線', scissors:'剪刀', awl:'錐子'};
 const STEPS = [
-  '等距離鑽出 3 個裝訂孔，量出 3 倍長度的棉線',
+  '等距離鑽出 3 個裝訂孔，量出 6 倍長度的棉線',
   '從中間孔洞的下方開始穿針：中上、左下、右上、中下',
   '穿完針後，將檔案翻面',
   '縫線兩端與裝訂線垂直拉開，於裝訂線上打兩次結',
@@ -329,7 +329,7 @@ function doFlip(after, plain){
 function render(){
   const back = st.view === 'back';
   $('mirror').setAttribute('transform', back ? `translate(${W} 0) scale(-1 1)` : '');
-  $('cover').setAttribute('fill', back ? '#e2d6bd' : '#f5f3ee');
+  $('cover').setAttribute('fill', back ? '#f3da78' : '#f5f3ee');
   $('coverFrame').setAttribute('display', back ? 'none' : 'inline');
   const tag = $('sideTag'); tag.textContent = SIDE[st.view]; tag.className = 'side-tag' + (back ? ' back' : '');
   const lx = x => back ? W - x : x;

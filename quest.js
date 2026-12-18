@@ -8,7 +8,7 @@
     { k: 'school', q: '我的學校是怎麼成立的？',       a: '設校公文',         t: '紙質', kw: ['（學校名）', '設校', '校舍興建'],             ic: 'doc' },
     { k: 'quake',  q: '921 地震後，家鄉怎麼重建？',   a: '災後重建照片',     t: '攝影', kw: ['九二一', '震災', '災後重建'],                 ic: 'photo' },
     { k: 'road',   q: '每天走的高速公路怎麼蓋起來？', a: '十大建設藍晒圖',   t: '紙質', kw: ['十大建設', '中山高速公路', '工程計畫'],       ic: 'blue' },
-    { k: 'news',   q: '1987 年解嚴那天，新聞怎麼報？', a: '新聞錄影帶',       t: '電子媒體', kw: ['解除戒嚴', '1987', '新聞'],               ic: 'tape' }
+    { k: 'news',   q: '1987 年解嚴那天，新聞怎麼報？', a: '新聞錄影帶',       t: '錄影音', kw: ['解除戒嚴', '1987', '新聞'],               ic: 'tape' }
   ];
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }

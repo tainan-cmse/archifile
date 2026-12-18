@@ -116,7 +116,7 @@ footer{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:
   <p class="lead">一張清代的「契尾」送進修護室：生鏽、積灰、發黃、破洞、皺巴巴。<b>換你用手指把它修好！</b></p>
   <div class="chips"><span>5 步</span><span>約 3 分鐘</span><span>不計分</span><span>有音效</span></div>
   <button class="btn big go" id="startBtn">開始修護 ▶</button>
-  <p class="small">想看修護師真正的 13 道工序？<a href="https://tainan-cmse.github.io/archifile/paper-repair/">玩完整版</a></p>
+  <p class="small">想看修護師真正的 12 道工序？<a href="https://tainan-cmse.github.io/archifile/paper-repair/">玩完整版</a></p>
 </section>
 
 <!-- 遊戲 -->
@@ -296,7 +296,7 @@ footer{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:
 
   <div class="links">
     <a class="btn y" href="https://tainan-cmse.github.io/archifile/beta/stab-binding-quick/">下一站：三眼綴訂快速版 ▶</a>
-    <a class="btn" href="https://tainan-cmse.github.io/archifile/paper-repair/">看完整 13 道工序</a>
+    <a class="btn" href="https://tainan-cmse.github.io/archifile/paper-repair/">看完整 12 道工序</a>
     <button class="btn" id="againBtn">再玩一次</button>
     <a class="btn" href="https://tainan-cmse.github.io/archifile/#box3">回任務首頁</a>
   </div>
@@ -320,23 +320,23 @@ const IC = {
 };
 const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 
-// 5 個關鍵動作（對應原版 13 道工序中的 3、4、6、8＋9、7）
+// 5 個關鍵動作（對應原版 12 道工序中的 2、3＋4、6、7、8＋9）
 const STEPS = [
  {key:'tweezers', badge:'拔除章', name:'移除附加物', tool:'鑷子',
   do:'用手指把<b>生鏽迴紋針</b>和<b>老膠帶</b>拖出紙外', hint:'按住迴紋針（上方黃圈），往外拉遠一點再放開！',
-  fact:'鏽和老膠帶會一直傷害紙張，修護第一件事就是小心拿掉。'},
- {key:'brush', badge:'除塵章', name:'乾式清潔', tool:'毛刷・橡皮屑',
-  do:'在<b>黃圈</b>裡來回刷，把灰塵和蟲屎刷乾淨', hint:'手指按在黃圈裡，左右快速來回滑！',
-  fact:'修護師用軟毛刷和橡皮屑，輕輕把表面的灰塵和髒污帶走。'},
- {key:'spray', badge:'清洗章', name:'濕式清潔', tool:'噴壺',
+  fact:'鏽和老膠帶會一直傷害紙張，要用鑷子、手術刀小心拿掉。'},
+ {key:'brush', badge:'除塵章', name:'清除排遺＋乾式清潔', tool:'毛刷・橡皮擦粉末',
+  do:'在<b>黃圈</b>裡來回刷，把昆蟲排遺和灰塵清乾淨', hint:'手指按在黃圈裡，左右快速來回滑！',
+  fact:'修護師先小心清除昆蟲屍體及排遺，再用毛刷及橡皮擦粉末，輕輕去除紙張表面的灰塵與髒污。'},
+ {key:'spray', badge:'清洗章', name:'濕式清潔', tool:'噴壺・純水',
   do:'<b>按住</b>紙面噴水，讓發黃的紙變亮', hint:'手指按著紙面不要放，看看顏色慢慢變亮！',
-  fact:'用清水把紙裡的酸和污漬洗出來，泛黃的紙就會亮起來。'},
- {key:'mend', badge:'修補章', name:'嵌折＋隱補', tool:'典具帖・補紙',
+  fact:'以純水淋洗紙張，溶出紙張中的部分酸性物質及水溶性髒污，減緩紙張劣化。'},
+ {key:'weight', badge:'攤平章', name:'加濕攤平', tool:'毛刷',
+  do:'<b>按住</b>皺褶不放，把它慢慢展平', hint:'找到亮亮的皺褶，按住 1 秒鐘！',
+  fact:'讓紙張適度吸濕軟化，再以毛刷慢慢展平皺褶。'},
+ {key:'mend', badge:'修補章', name:'嵌折＋隱補', tool:'楮皮紙・補紙',
   do:'手指<b>沿著裂痕</b>畫過去，再<b>點缺口</b>補紙', hint:'先沿著黃色虛線慢慢畫，再點一下破洞！',
-  fact:'裂痕用薄薄的典具帖黏回去，破洞補上顏色相近的補紙。'},
- {key:'weight', badge:'壓平章', name:'加濕攤平', tool:'吸水紙・紙鎮',
-  do:'<b>按住</b>皺褶不放，用紙鎮把它壓平', hint:'找到亮亮的皺褶，按住 1 秒鐘！',
-  fact:'紙吸一點濕氣變軟，再用吸水紙和紙鎮壓著，皺褶就慢慢平了。'}
+  fact:'從檔案背面，用楮皮紙細條和小麥澱粉糊貼住裂痕，再用顏色、厚度相近的補紙填補缺口。'}
 ];
 
 // ---------- 音效（WebAudio 合成，不需下載音檔） ----------
@@ -547,7 +547,7 @@ function finale(){
   badgesHTML($('badges2'), 5, -1);
   $('recList').innerHTML = `<b>紙質檔案修護紀錄（快速版）</b><ul>
    <li>移除生鏽迴紋針、老膠帶</li><li>清除灰塵、髒污、昆蟲排遺</li><li>清洗泛黃與水漬</li><li>嵌折 2 處裂痕、隱補 4 個缺口</li><li>攤平 2 處皺褶</li></ul>
-   <p class="small" style="margin-top:6px">花了 ${Math.floor(secs/60)} 分 ${secs%60} 秒。真正的修護師還會做暫時加固、固色、小托、方裁、裝冊等工序，<a href="${'https://tainan-cmse.github.io/archifile/'}paper-repair/">到完整版看看</a>。</p>`;
+   <p class="small" style="margin-top:6px">花了 ${Math.floor(secs/60)} 分 ${secs%60} 秒。真正的修護師還會做檢視登錄、固色、小托、方裁、修護紀錄等工序，<a href="${'https://tainan-cmse.github.io/archifile/'}paper-repair/">到完整版看看</a>。</p>`;
  }, 1400);
 }
 
