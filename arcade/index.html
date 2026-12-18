@@ -296,6 +296,11 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
 .note ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
 .note b{color:var(--yellow);font-weight:700}
 .note .draftnote{margin:10px 0 0;color:#d9d0f0}
+.credit{max-width:780px;margin:18px auto 24px;padding:18px 20px 14px;background:#171615;border-radius:8px;color:#d9d6cf;font:500 14px/1.6 var(--tx)}
+.credit .logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 44px}
+.credit img{height:40px;width:auto;max-width:100%}
+.credit p{margin:12px 0 0;text-align:right}
+@media(max-width:640px){.credit img{height:30px}.credit p{text-align:center}}
 @media(max-width:640px){.dlg .txt{font-size:18px}.opt{font-size:17px}.scnhud{font-size:12px}.qscene{min-height:116px}.qscene .bubble{font-size:14px}.ws table{font-size:14px}.note{font-size:15px;padding:12px 14px}}
 
 /* 首頁檔案館場景 */
@@ -452,6 +457,10 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
   </ul>
   <p class="draftnote">這是試玩版，題目還是草稿，展板定稿後會換成正式題目。</p>
 </section>
+<footer class="credit">
+  <div class="logos"><img src="img/logo-naa.png" alt="國家發展委員會檔案管理局" width="478" height="48"><img src="img/logo-nar.png" alt="國家檔案館" width="255" height="48"></div>
+  <p>執行：cmse.tainan</p>
+</footer>
 
 <script src="lib/qrcode.js"></script>
 <script src="questions.js?v=2"></script>
