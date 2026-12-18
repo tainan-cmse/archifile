@@ -113,6 +113,10 @@ aside,.top,.hint,#zoom{display:none!important}
 
 <script src="../../lib/three.min.js"></script>
 <script src="../../lib/OrbitControls.js"></script>
+<script>/* 沒有 WebGL 的裝置：改顯示提示，並通知外層改用圖版圖 */
+(function(){var ok=false;try{var c=document.createElement('canvas');ok=!!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){}
+window.addEventListener('error',function(e){var l=document.getElementById('load');if(l&&!window.NOGL&&!l.hidden)l.textContent='箱子載入失敗，請重新整理（'+(e.message||'')+'）'});
+if(!ok){window.NOGL=1;document.addEventListener('DOMContentLoaded',function(){var l=document.getElementById('load');if(l)l.textContent='這台裝置看不到 3D，請看圖版圖'});if(parent!==window)parent.postMessage({t:'nogl'},'*')}})();</script>
 <script>
 {
 const BOX='箱四',DBP='box4rev/',LS='b43d';
@@ -194,6 +198,7 @@ Object.assign(sun.shadow.camera,{left:-170,right:170,top:170,bottom:-60,near:10,
 const gnd=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.ShadowMaterial({opacity:.18}));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;sc.add(gnd);
 
 const mgr=new THREE.LoadingManager();
+mgr.onError=u=>{console.warn('tex fail',u)};
 mgr.onProgress=(u,a,b)=>{$('#load').textContent=`箱子組裝中… ${a} / ${b}`};
 mgr.onLoad=()=>{$('#load').hidden=true};
 const TL=new THREE.TextureLoader(mgr);
