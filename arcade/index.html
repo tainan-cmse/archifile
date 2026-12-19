@@ -1230,7 +1230,7 @@ function recordPlay(clear){if(NET()&&G.live){G.live=false;if(!clear)send('done',
   if(clear){st.clear=true}if(clear&&G.final>st.best){st.best=G.final}if(stv>st.stars)st.stars=stv;st.last={ok:G.ok,n:G.pool.length,log:G.log,buddy:S.buddy,used:!!G.used,duo:G.duo||null};save();statStage(clear);return stv}
 
 /* ---------- 匿名遊玩統計：每完成一關送出一列到 Google 試算表（不送姓名、不送學習單文字） ---------- */
-const STAT_URL='';   // Apps Script 網頁應用程式網址（…/exec）；空白就不送
+const STAT_URL='https://script.google.com/macros/s/AKfycbzXKHWiuK1FrNTLfpsaLjBsFTkIdNaR7UeltSQAQB4sm8qmi3DY0RN0AE7j1woypicTdA/exec';   // Apps Script 網頁應用程式網址（…/exec）；空白就不送
 const STAT_VER='arcade-20261219';
 const rid=()=>Math.random().toString(36).slice(2,8);
 function devType(){const u=navigator.userAgent||'';if(/iPad|Tablet/i.test(u)||(/Android/i.test(u)&&!/Mobile/i.test(u))||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return '平板';if(/Mobi|iPhone|Android/i.test(u))return '手機';return '電腦'}
