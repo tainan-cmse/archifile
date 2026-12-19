@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>檔案國家隊 問答大挑戰（試玩版）</title>
-<meta name="claude:search" content="像素風街機問答遊戲的試玩版，主題是國家檔案的徵集、保存、修護與應用。學生先和導覽員對話、做入隊測驗，再依建議從某一箱開始，在任務地圖上闖關答題，最後得到一張可截圖的學習單。外觀像一台復古街機機台，有檔案國家隊四位隊長當關主、表情會變化、計時條、生命值和音效。">
+<title>檔案國家隊 問答大挑戰</title>
+<meta name="claude:search" content="像素風街機問答遊戲，主題是國家檔案的徵集、保存、修護與應用。學生先和導覽員對話、做入隊測驗，再依建議從某一箱開始，在任務地圖上闖關答題，最後得到一張可截圖的學習單。外觀像一台復古街機機台，有檔案國家隊四位隊長當關主、表情會變化、計時條、生命值和音效。">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vp-tw/cjk-web-fonts-fusion-pixel-font@0.0.1/dist/12px/proportional/zh_hant/Fusion-Pixel-12px-Proportional-Traditional-Chinese.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;900&display=swap">
 <style>
@@ -187,7 +187,7 @@ canvas.pp{image-rendering:pixelated;display:block}
 .ws th,.ws td{border:2px solid var(--ink);padding:4px 8px;text-align:left;vertical-align:top}
 .ws th{background:#f1ead6;font-weight:500}
 .ws .ok{color:var(--green)}.ws .ng{color:var(--red)}
-.ws textarea{width:100%;min-height:80px;font:16px/1.6 "Noto Sans TC",sans-serif;border:2px solid var(--ink);padding:8px}
+.ws textarea{width:100%;min-height:80px;font:500 16px/1.6 var(--tx);color:var(--ink);-webkit-text-fill-color:var(--ink);border:2px solid var(--ink);padding:8px;-webkit-user-select:text;user-select:text;position:relative;z-index:31}
 .bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .bcard{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;text-align:left;padding:8px 10px;background:var(--paper2);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:15px;line-height:1.45;color:var(--ink)}
 .bcard .spr{grid-row:span 3}.bcard .bn{font-size:18px}.bcard .bs{background:var(--yellow);border:2px solid var(--ink);padding:0 6px;justify-self:start;font-size:14px}.bcard .bd{font-size:14px;color:var(--muted)}
@@ -195,7 +195,9 @@ canvas.pp{image-rendering:pixelated;display:block}
 @media(max-width:560px){.bgrid{grid-template-columns:1fr}}
 .item{display:inline-flex;align-items:center;gap:8px;text-align:left}.item .spr{flex:none}
 .hint{white-space:pre-line;margin-top:10px;background:#fff8c8;border:2px dashed var(--ink);padding:6px 10px;font-size:16px;line-height:1.5}
-.ws input{font:16px "Noto Sans TC",sans-serif;border:0;border-bottom:2px solid var(--ink);padding:2px 4px;min-width:10em;background:transparent}
+.ws input{font:500 16px/1.5 var(--tx);color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1;border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:2px 4px;min-width:10em;background:transparent;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;position:relative;z-index:31;pointer-events:auto}
+.ws input::placeholder,.ws textarea::placeholder{color:#8a8172;-webkit-text-fill-color:#8a8172;opacity:1}
+.ws input:focus{outline:3px solid var(--yellow);outline-offset:1px}
 .ws .meta{display:flex;flex-wrap:wrap;gap:4px 20px;color:var(--muted);font-size:14px}
 .draft{font-size:12px;color:var(--muted)}
 .clue{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;text-align:left;background:#fffbe6;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:10px 14px;max-width:640px;width:100%;animation:slam .5s steps(4)}
@@ -372,7 +374,7 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
 </head>
 <body>
 <div class="cab">
-  <header class="mq"><h1>檔案國家隊 問答大挑戰</h1><small>ARCHIVE QUIZ ARCADE ・ 試玩版</small></header>
+  <header class="mq"><h1>檔案國家隊 問答大挑戰</h1><small>ARCHIVE QUIZ ARCADE</small></header>
   <div class="bezel"><main class="screen" id="screen">
 
     <section class="view" id="v-title">
@@ -384,7 +386,7 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
         <button class="btn" id="bStart" data-primary>投幣開始 ▶</button>
         <button class="btn ghost" id="bResume" hidden>繼續上次進度</button>
       </div>
-      <p class="tiny">CREDIT 03 ・ 試玩版題目為草稿，將依各箱展板定稿替換</p>
+      <p class="tiny">CREDIT 03 ・ 題目來自檔案體驗箱四箱展板</p>
     </section>
 
     <section class="view" id="v-chat" hidden>
@@ -405,7 +407,7 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
         <button class="btn ghost" id="bSheet">我的學習單</button>
         <button class="btn ghost" id="bBuddy">換搭檔</button>
         <button class="btn ghost" id="bRechat">重新聊天・測驗</button>
-        <button class="btn ghost" id="bUnlock">試玩用：開放總決賽</button>
+        <button class="btn ghost" id="bUnlock">直接開放總決賽</button>
       </div>
       <div class="sheet" id="nodeSheet" hidden><div class="card" id="nodeCard"></div></div>
     </section>
@@ -453,10 +455,10 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
     <li><b>每一箱：</b>先答 5 題問答，再玩一關實作關。每一關可以用一次搭檔隊長的技能。</li>
     <li><b>操作：</b>直接點答案；用鍵盤的話，1～4 或 A～D 作答，Enter 下一步。</li>
     <li><b>進度：</b>只存在這台裝置的瀏覽器裡。</li>
+    <li><b>匿名統計：</b>每完成一關，會把分數和答錯的題目匿名送出，用來改進這個活動；不會收集姓名或學習單上寫的字。</li>
     <li><b>天氣：</b>畫面角落會顯示今天的日期、時間和天氣。第一次會問能不能用位置，不想給就顯示臺北的天氣。位置只用來查天氣，不會存起來。</li>
   </ul>
-  <p class="draftnote">這是試玩版，題目還是草稿，展板定稿後會換成正式題目。</p>
-</section>
+  </section>
 <footer class="credit">
   <div class="logos"><img src="img/logo-naa.png" alt="國家發展委員會檔案管理局" width="478" height="48"><img src="img/logo-nar.png" alt="國家檔案館" width="255" height="48"></div>
   <p>執行：cmse.tainan</p>
@@ -903,6 +905,7 @@ async function intro(){
     if(await choose(['我來開房間（我是 1P）','加入朋友的房間（我是 2P）']))return guestJoin(true);
     S.me=0;save();await talk(g,G,['好！你是 1P。等你選好搭檔、做完入隊測驗，我會給你一組房號，請朋友用自己的手機加入。兩個人會同時答一樣的題目，比比看誰分數高！'])}
   else setMode(md?'duo':'solo');
+  S.sid=rid();save();
   let me2=null;if(md===1){me2=p2(120);st.insertBefore(me2,g);setExpr(me2,'happy',1200);await talk(g,G,['兩位國手，歡迎！你們會輪流答題，各自有分數、生命和搭檔。實作關要兩個人一起合作。'])}
   await line(g,G,'先問你一件事：你平常會好奇「以前」的事嗎？');
   let a=await choose(['會！我超好奇','還好，看情況','以前的事跟我有什麼關係？']);
@@ -995,7 +998,7 @@ function nodeInfo(id){
   const c=$('nodeCard');
   c.innerHTML=`<div class="row" style="flex-wrap:nowrap;align-items:center"><span id="niB"></span><div><div class="kick">${esc(sname(id))} ・ 關主 ${esc(s.boss)}</div><h2>${esc(s.title)}</h2></div></div>
    <p style="margin:0">${esc(s.about)}</p>
-   <div>${id==='final'?'題目：四箱混合 10 題，每題 15 秒':`問答：從 ${s.questions.length} 題草稿中抽 ${GD[id]?GD.quizCount:8} 題，每題 20 秒${GD[id]?`<br>實作關：${esc(GD[id].title.replace('實作關：',''))}`:''}`} ・ 失誤 3 次就要接關</div>
+   <div>${id==='final'?'題目：四箱混合 10 題，每題 15 秒':`問答：從 ${s.questions.length} 題中抽 ${GD[id]?GD.quizCount:8} 題，每題 20 秒${GD[id]?`<br>實作關：${esc(GD[id].title.replace('實作關：',''))}`:''}`} ・ 失誤 3 次就要接關</div>
    ${id!=='final'?`<div class="clue ${gotClue(id)?'':'no'}" style="animation:none"><span></span><div><div class="ck">這一關的線索</div><div class="cn">${gotClue(id)?esc(ST.clues[id].card):'過關後拿到'}</div></div>${gotClue(id)?`<div class="cf">${esc(fill(ST.clues[id].fact))}</div>`:''}</div>`:''}
    ${st?`<div>最佳成績：${st.best} 分 ・ <span class="stars" style="font-size:20px">${stars(st.stars||0)}</span></div>`:''}
    ${s.games.length?`<div><div class="kick">原箱小遊戲（現有網站，另開分頁）</div><ul>${s.games.map(g=>`<li><a href="${esc(g.u)}" target="_blank" rel="noopener">${esc(g.t)}</a></li>`).join('')}</ul></div>`:''}
@@ -1072,7 +1075,7 @@ function ask(){
   const q=G.pool[G.i];hud();$('qFb').hidden=true;$('qHint').hidden=true;
   if(G.P){$('qStage').textContent=`${sname(G.id)} ・ ${pl(G.cur)} 的回合`;$('qBud').innerHTML='';$('qBud').appendChild(sprite(curBK(),40));if(G.i===0||G.P[1-G.cur].out===false)flash(`${pl(G.cur)} 答題`,G.cur?'#8a4fd6':'#3a8fd6')}
   if(G.n===0&&G.guard&&buddy()&&buddy().ready){$('qHint').hidden=false;$('qHint').textContent=(G.P?pl(G.cur)+'：':'')+buddy().ready}
-  $('qSrc').textContent=`${q.box&&G.id==='final'?sname(q.box)+' ・ ':''}展板 ${q.src||''} ・ 草稿題`;
+  $('qSrc').textContent=`${q.box&&G.id==='final'?sname(q.box)+' ・ ':''}展板 ${q.src||''}`;
   $('qText').textContent=q.q;qPic(q);
   G.ord=shuffle(q.o.map((t,j)=>({t,ok:j===0})),G.seed!=null?rng(G.seed+G.i*7919+1):undefined);oppLine();
   $('qOpts').innerHTML=G.ord.map((o,i)=>`<button class="opt"><span class="k">${'ABCD'[i]}</span><span>${esc(o.t)}</span></button>`).join('');
@@ -1224,7 +1227,24 @@ function recordPlay(clear){if(NET()&&G.live){G.live=false;if(!clear)send('done',
     if(N.pendingGo&&N.role==='guest'&&clear){const m=N.pendingGo;setTimeout(()=>runGo(m),3000)}}
   const st=S.stages[G.id]||(S.stages[G.id]={best:0,stars:0,clear:false,plays:0});st.plays++;
   if(G.P){swapOut();G.ok=G.P[0].ok+G.P[1].ok}const rate=G.ok/G.pool.length;const stv=!clear?0:rate===1?3:rate>=.75?2:1;
-  if(clear){st.clear=true}if(clear&&G.final>st.best){st.best=G.final}if(stv>st.stars)st.stars=stv;st.last={ok:G.ok,n:G.pool.length,log:G.log,buddy:S.buddy,used:!!G.used,duo:G.duo||null};save();return stv}
+  if(clear){st.clear=true}if(clear&&G.final>st.best){st.best=G.final}if(stv>st.stars)st.stars=stv;st.last={ok:G.ok,n:G.pool.length,log:G.log,buddy:S.buddy,used:!!G.used,duo:G.duo||null};save();statStage(clear);return stv}
+
+/* ---------- 匿名遊玩統計：每完成一關送出一列到 Google 試算表（不送姓名、不送學習單文字） ---------- */
+const STAT_URL='';   // Apps Script 網頁應用程式網址（…/exec）；空白就不送
+const STAT_VER='arcade-20261219';
+const rid=()=>Math.random().toString(36).slice(2,8);
+function devType(){const u=navigator.userAgent||'';if(/iPad|Tablet/i.test(u)||(/Android/i.test(u)&&!/Mobile/i.test(u))||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return '平板';if(/Mobi|iPhone|Android/i.test(u))return '手機';return '電腦'}
+function statStage(clear){try{
+  if(!STAT_URL||!G||!G.id||G.statSent)return;G.statSent=true;if(!S.sid){S.sid=rid();save()}
+  const qk=l=>{const b=l.box||G.id,i=(STG[b]&&STG[b].questions||[]).findIndex(q=>q.q===l.q);return {s:sname(b),i:i+1,q:String(l.q||'').slice(0,120)}};
+  const log=G.log||[],bud=TWO()&&S.players?(NET()?[S.buddy]:S.players.map(p=>p.buddy)):[S.buddy];
+  sendStat({v:STAT_VER,sid:S.sid,mode:NET()?'雙人連線':DUO()?'雙人輪流':'單人',stage:sname(G.id),result:clear?'過關':'未過關',
+    ok:G.ok|0,n:G.pool?G.pool.length:0,score:clear?(G.final|0):(G.score|0),mini:G.mini?(G.mini.score|0):'',
+    buddy:bud.filter(Boolean).map(bname).join('、'),used:G.used?'有':'沒有',dev:devType(),
+    asked:log.map(qk),wrong:log.filter(l=>!l.ok).map(qk)})}catch(e){}}
+function sendStat(row){try{const body=JSON.stringify(row);
+  if(navigator.sendBeacon&&navigator.sendBeacon(STAT_URL,new Blob([body],{type:'text/plain;charset=utf-8'})))return;
+  fetch(STAT_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body}).catch(()=>{})}catch(e){}}
 
 /* ---------- stage clear ---------- */
 async function stageClear(){
@@ -1286,8 +1306,8 @@ function worksheet(){
   const wrong=Object.values(S.wrong);
   const v=$('v-sheet');
   v.innerHTML=`<div class="ws" id="ws">
-   <div><div class="draft">檔案體驗箱 線上學習單 ・ 試玩版（題目為草稿）</div><h2>檔案國家隊 學習單${TWO()?(NET()?'（連線雙人）':'（雙人）'):''}</h2>
-   <div class="meta">${TWO()?[0,1].map(k=>`<label>${k?'2P':'1P'} 姓名：<input id="wsName${k}" maxlength="20" value="${esc(S.players[k].name||'')}" placeholder="班級和姓名"></label>`).join(''):`<label>姓名：<input id="wsName" maxlength="20" value="${esc(S.name||'')}" placeholder="寫上班級和姓名"></label>`}<span>日期：${new Date().toLocaleDateString('zh-TW')}</span><span>入隊測驗：${p?p.date:'未完成'}</span></div></div>
+   <div><div class="draft">檔案體驗箱 線上學習單</div><h2>檔案國家隊 學習單${TWO()?(NET()?'（連線雙人）':'（雙人）'):''}</h2>
+   <div class="meta">${TWO()?[0,1].map(k=>`<label>${k?'2P':'1P'} 姓名：<input type="text" id="wsName${k}" name="wsName${k}" maxlength="20" autocomplete="off" enterkeyhint="done" value="${esc(S.players[k].name||'')}" placeholder="班級和姓名"></label>`).join(''):`<label>姓名：<input type="text" id="wsName" name="wsName" maxlength="20" autocomplete="off" enterkeyhint="done" value="${esc(S.name||'')}" placeholder="寫上班級和姓名"></label>`}<span>日期：${new Date().toLocaleDateString('zh-TW')}</span><span>入隊測驗：${p?p.date:'未完成'}</span></div></div>
    <section><h3>我想知道的問題</h3><div>${it?`${esc(it.q)}<br>我要找的檔案：<b>${esc(it.a)}</b>（${esc(it.t)}類檔案）`:'還沒選，回任務地圖按「重新聊天・測驗」。'}</div></section>
    ${TWO()?`<section><h3>我們的搭檔</h3><div>${[0,1].map(k=>{const b=S.players[k].buddy;return b?`${esc(pl(k))}：${esc(bname(b))}　技能「${esc(BD.list[b].skill)}」：${esc(BD.list[b].desc)}`:`${esc(pl(k))}：還沒選搭檔。`}).join('<br>')}</div></section>`:`<section><h3>我的搭檔</h3><div>${S.buddy?`${esc(bname(S.buddy))}　技能「${esc(buddy().skill)}」：${esc(buddy().desc)}`:'還沒選搭檔。'}</div></section>`}
    <section><h3>${esc(ST.name)}</h3><div>失蹤的檔案：<b>${it?esc(it.a):'－'}</b>　線索 ${clueCount()} / 4</div>
@@ -1303,7 +1323,9 @@ function worksheet(){
    <div class="row"><button class="btn" id="wsCopy">複製學習單文字</button><button class="btn ghost" id="wsMap">回任務地圖</button><span id="wsMsg" class="draft">可以截圖這張學習單交給老師。</span></div>
   </div>`;
   show('sheet');
-  $('wsNote').oninput=e=>{S.note=e.target.value;save()};if(TWO())[0,1].forEach(k=>$('wsName'+k).oninput=e=>{S.players[k].name=e.target.value;save();if(NET())send('name',{k,name:e.target.value})});else $('wsName').oninput=e=>{S.name=e.target.value;save()};
+  const keep=(el,fn)=>{if(!el)return;['input','change','compositionend','blur'].forEach(t=>el.addEventListener(t,()=>fn(el.value)))};
+  keep($('wsNote'),v=>{S.note=v;save()});
+  if(TWO())[0,1].forEach(k=>keep($('wsName'+k),v=>{if(S.players[k].name===v)return;S.players[k].name=v;save();if(NET())send('name',{k,name:v})}));else keep($('wsName'),v=>{S.name=v;save()});
   $('wsMap').onclick=()=>{SFX.click();openMap()};
   $('wsCopy').onclick=async()=>{const lines=TWO()?['檔案國家隊 學習單（雙人）',...[0,1].map(k=>`${k?'2P':'1P'}：${S.players[k].name||''}，搭檔 ${S.players[k].buddy?bname(S.players[k].buddy)+'（'+BD.list[S.players[k].buddy].skill+'）':'－'}`),`日期：${new Date().toLocaleDateString('zh-TW')}`,
      ...ids.map(id=>{const D=S.stages[id]&&S.stages[id].last&&S.stages[id].last.duo;return D?`${sname(id)}：${D[0].name} ${D[0].final} 分（答對 ${D[0].ok}/${D[0].n}），${D[1].name} ${D[1].final} 分（答對 ${D[1].ok}/${D[1].n}）`:''}).filter(Boolean)]:['檔案國家隊 學習單',`姓名：${S.name||''}`];
