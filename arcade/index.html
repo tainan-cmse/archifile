@@ -470,7 +470,7 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
 <script src="minigames.js"></script>
 <script src="buddies.js"></script>
 <script src="scenes.js"></script>
-<script src="tours.js?v=3"></script>
+<script src="tours.js?v=4"></script>
 <script>
 (()=>{
 const DATA=window.QUIZ_DATA, $=id=>document.getElementById(id);
@@ -1319,12 +1319,13 @@ function worksheet(){
    <section><h3>四箱闖關紀錄</h3><table><thead><tr><th>關卡</th><th>結果</th><th>最佳分數</th><th>最近一次答對</th><th>搭檔技能</th></tr></thead><tbody>${ids.map(id=>{const st=S.stages[id],l=st&&st.last;return `<tr><td>${esc(sname(id))}</td><td>${st&&st.clear?'合格 '+'★'.repeat(st.stars):st?'未過關':'未挑戰'}</td><td>${st?st.best:'－'}</td><td>${l?l.ok+' / '+l.n:'－'}</td><td>${l&&l.buddy?esc(BD.list[l.buddy].name)+(l.used?' 用了':' 沒用'):'－'}</td></tr>`}).join('')}</tbody></table></section>
    <section><h3>實作關紀錄</h3><table><thead><tr><th>關卡</th><th>實作關</th><th>最佳得分</th><th>失誤</th></tr></thead><tbody>${BOXES.map(b=>{const m=(S.mini||{})[b];return `<tr><td>${esc(sname(b))}</td><td>${esc(GD[b]?GD[b].title.replace('實作關：',''):'－')}</td><td>${m?m.score:'未完成'}</td><td>${m?m.miss+' 次':'－'}</td></tr>`}).join('')}</tbody></table></section>
    <section><h3>我答錯、要記住的</h3>${wrong.length?`<table class="stack"><thead><tr><th>題目</th><th>正確答案</th><th>說明</th></tr></thead><tbody>${wrong.slice(0,20).map(w=>`<tr><td>${esc(w.q)}</td><td>${esc(w.a)}</td><td>${esc(w.e)}</td></tr>`).join('')}</tbody></table>`:'<div>目前沒有答錯的題目，或錯題後來都答對了。</div>'}</section>
+   <section><h3>家裡也有老文件嗎？</h3><div>你家有什麼可能值得保存的老東西？（可以不寫）</div><textarea id="wsOld" placeholder="例如：阿公的老照片、以前的房屋契約、爸媽的畢業證書。">${esc(S.old||'')}</textarea><div class="draft">這段文字只存在這台裝置上，不會上傳。</div></section>
    <section><h3>我想記住的一件事</h3><div>${esc(fill(ST.think))}</div><textarea id="wsNote" placeholder="寫下你的想法，或一件想記住的事。例如：照片要住在像冷凍庫一樣的櫃子裡。">${esc(S.note||'')}</textarea><div class="draft">這段文字只存在這台裝置上，不會上傳。</div></section>
    <div class="row"><button class="btn" id="wsCopy">複製學習單文字</button><button class="btn ghost" id="wsMap">回任務地圖</button><span id="wsMsg" class="draft">可以截圖這張學習單交給老師。</span></div>
   </div>`;
   show('sheet');
   const keep=(el,fn)=>{if(!el)return;['input','change','compositionend','blur'].forEach(t=>el.addEventListener(t,()=>fn(el.value)))};
-  keep($('wsNote'),v=>{S.note=v;save()});
+  keep($('wsNote'),v=>{S.note=v;save()});keep($('wsOld'),v=>{S.old=v;save()});
   if(TWO())[0,1].forEach(k=>keep($('wsName'+k),v=>{if(S.players[k].name===v)return;S.players[k].name=v;save();if(NET())send('name',{k,name:v})}));else keep($('wsName'),v=>{S.name=v;save()});
   $('wsMap').onclick=()=>{SFX.click();openMap()};
   $('wsCopy').onclick=async()=>{const lines=TWO()?['檔案國家隊 學習單（雙人）',...[0,1].map(k=>`${k?'2P':'1P'}：${S.players[k].name||''}，搭檔 ${S.players[k].buddy?bname(S.players[k].buddy)+'（'+BD.list[S.players[k].buddy].skill+'）':'－'}`),`日期：${new Date().toLocaleDateString('zh-TW')}`,
@@ -1364,7 +1365,7 @@ function tTab(t,hello){const s=tStop();TV.tab=t;
   $('tOpts').innerHTML='';
   if(t===0)tType((hello&&TV.k===0?TOUR[TV.box].hello+'\n':'')+s.what);
   if(t===1){tType(s.how);tDemo();$('tOpts').innerHTML='<button class="btn ghost" id="tAgain">再示範一次</button>';$('tAgain').onclick=e=>{e.stopPropagation();SFX.click();tDemo()}}
-  if(t===2){tType('到現場玩過了嗎？回家或回教室，可以在線上繼續玩：');
+  if(t===2){tType(s.goTxt||'到現場玩過了嗎？回家或回教室，可以在線上繼續玩：');
     $('tOpts').innerHTML=(s.go||[]).map((g,i)=>g.play?`<button class="btn red" data-play="${esc(g.play)}">闖${esc(sname(g.play))}關卡 ▶</button>`:`<a class="btn" href="${esc(g.u)}" target="_blank" rel="noopener">${esc(g.t)} ↗</a>`).join('');
     $('tOpts').querySelectorAll('[data-play]').forEach(b=>b.onclick=e=>{e.stopPropagation();SFX.click();const id=b.dataset.play;clearInterval(TV.tm);openMap();leadStart(id)});
     $('tOpts').querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation())}
