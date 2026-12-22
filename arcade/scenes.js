@@ -1,6 +1,6 @@
 /* 檔案國家隊：場景、題目小圖、日期時間天氣
  * - 每個關卡有自己的像素場景（大廳、收件、庫房、修護室、閱覽室、總決賽）
- * - 天色跟著裝置時間，天氣跟著玩家所在地（Open-Meteo，免金鑰）；不允許定位就用臺北（國家檔案館所在地）
+ * - 天色跟著裝置時間，天氣跟著玩家所在地（Open-Meteo，免金鑰）；不允許定位就用新北市林口（國家檔案館所在地）
  * - 題目小圖：questions.js 每題的 pic 欄位；沒寫 pic 時依說明文字的關鍵字自動配圖
  * - 位置只用來向 Open-Meteo 查天氣，不存、不傳到別處
  */
@@ -109,7 +109,7 @@ function render(el,items,size){if(!el)return;el.innerHTML='';const mob=innerWidt
     n.style.animationDelay=(i*.16)+'s';el.appendChild(n)})}
 
 /* ---------- 時間、天氣 ---------- */
-const TAIPEI={lat:25.04,lon:121.53,name:'臺北'};
+const TAIPEI={lat:25.08,lon:121.38,name:'林口'};
 const WX={code:null,temp:null,place:TAIPEI.name,here:false,t:0};
 const GEO_KEY='archiquiz_geo';   // 只記「問過了沒、答應了沒」，不記位置
 let wxBusy=false,asked=false;
@@ -128,7 +128,7 @@ async function weather(friendly,noAsk){if(wxBusy)return;if(WX.t&&Date.now()-WX.t
     let co=null;
     if(perm==='granted'||(perm==null&&st==='ok'))co=await locate();
     else if(noAsk&&perm!=='denied'&&st==null){await useTaipei();WX.soft=true;return}
-    else if(perm!=='denied'&&st==null&&!asked){asked=true;friendly&&friendly('卷卷想看看你那裡今天的天氣，手機會問一次能不能用位置。不想給也沒關係，就看臺北的天氣（國家檔案館在臺北）。');
+    else if(perm!=='denied'&&st==null&&!asked){asked=true;friendly&&friendly('卷卷想看看你那裡今天的天氣，手機會問一次能不能用位置。不想給也沒關係，就看林口的天氣（國家檔案館在新北市林口）。');
       co=await locate();try{localStorage.setItem(GEO_KEY,co?'ok':'no')}catch(e){}}
     WX.soft=false;if(co)await fetchWx(co.latitude,co.longitude,true);else await useTaipei()}
   finally{wxBusy=false}}
