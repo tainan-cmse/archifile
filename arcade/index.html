@@ -352,6 +352,8 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
 /* 窄手機（約 375px）：題目場景的對話泡泡不要被小圖蓋住 */
 @media(max-width:420px){.qscene .boss{z-index:3}.qscene .boss canvas{width:72px!important;height:72px!important}.qscene .bubble{max-width:28vw;font-size:13px;line-height:1.35;padding:3px 6px}.qscene .pics{max-width:46%;gap:3px}.qscene .pics .sp-i canvas{width:32px!important;height:32px!important}.qscene .pics .sp-a{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* 「可以點」的提示只是一亮一暗，不會移動：裝置開了「減少動態效果」也照樣閃，學生才看得出來 */
+@media(prefers-reduced-motion:reduce){.dlg .more .hand{animation:handblink 1s steps(2) infinite!important}.opts:has(>.opt .k:not(:empty))>.opt:not([disabled]):not(.off):not(.ok):not(.ng){animation:optblink 1s steps(2) infinite!important}}
 /* ---------- 隊長帶你看箱子 ---------- */
 #v-tour{gap:8px;padding:10px 12px 12px}
 .tbar{display:flex;gap:8px;align-items:center;flex:0 0 auto}
