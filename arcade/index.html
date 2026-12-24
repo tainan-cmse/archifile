@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>檔案國家隊 問答大挑戰</title>
-<meta name="claude:search" content="像素風街機問答遊戲，主題是國家檔案的徵集、保存、修護與應用。學生先和導覽員對話、做入隊測驗，再依建議從某一箱開始，在任務地圖上闖關答題，最後得到一張可截圖的學習單。外觀像一台復古街機機台，有檔案國家隊四位隊長當關主、表情會變化、計時條、生命值和音效。">
+<meta name="description" content="像素風街機問答遊戲，主題是國家檔案的徵集、保存、修護與應用。學生先和導覽員對話、做入隊測驗，再依建議從某一箱開始，在任務地圖上闖關答題，最後得到一張可截圖的學習單。外觀像一台復古街機機台，有檔案國家隊四位隊長當關主、表情會變化、計時條、生命值和音效。">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vp-tw/cjk-web-fonts-fusion-pixel-font@0.0.1/dist/12px/proportional/zh_hant/Fusion-Pixel-12px-Proportional-Traditional-Chinese.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;900&display=swap">
 <style>
@@ -648,7 +648,7 @@ function updateVs(){const v=$('vs');if(!v||cur!=='clear'||!NET()||!G.duo)return;
   else if(o){rows.push(['結果',`${epl(OPP())} 這一關沒有完成`]);if(id==='final')fin()}
   else rows.push(['結果',live2()?`${epl(OPP())} 還在挑戰中……`:`${epl(OPP())} 不在線上，這一關只記你的成績`]);
   v.innerHTML=rows.map(r=>`<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}
-const hot=window.claude?.hot;
+const hot=window.appKit?.hot;
 hot?.snapshot?.(()=>({S}));
 hot?.ready?.(d=>{if(d&&d.S&&!S.place&&!Object.keys(S.stages).length){S=Object.assign(blank(),d.S);save()}});
 
