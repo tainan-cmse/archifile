@@ -17,7 +17,7 @@ window.TOUR_DATA = {
         what: '箱一講「徵集」：檔案或私人文書都要像國手一樣層層海選，才能進國家隊。',
         how: '先讀立牌上的三關：國手海選、專屬代碼、戰略目錄，再往下面玩。',
         go: [{ t: '箱一 檔案國家隊選拔賽', u: 'https://tainan-cmse.github.io/archifile/box1/' }, { play: 'box1' }] },
-      { c: '1-3', n: '首先，我們先來認識檔案', tag: '全息版', id: 'x13', pic: 'x13.jpg',
+      { c: '1-3', n: '讓我們先來認識檔案', tag: '全息版', id: 'x13', pic: 'x13.jpg',
         what: '每份檔案都同時連著「小人物」和「大時代」，土地登記、兵役紀錄都是例子。',
         how: '打開上蓋讀圖版，左邊的三個問題，猜猜答案是哪一種檔案。',
         go: [{ t: '1-1 入隊選拔', u: 'https://tainan-cmse.github.io/archifile/box1-1-1/' }, { t: '1-2 國手與路人', u: 'https://tainan-cmse.github.io/archifile/box1-1-2/' }, { t: '1-3 小人物・大時代', u: 'https://tainan-cmse.github.io/archifile/box1-1-3/' }] },
@@ -125,7 +125,7 @@ window.TOUR_DATA = {
         go: [{ t: '紙張修護師挑戰', u: 'https://tainan-cmse.github.io/archifile/paper-repair/' }, { play: 'box3' }],
         acts: [{ at: 1000, sel: 's1', focus: false }, { at: 2200, sel: 's2', focus: false }, { at: 3400, sel: 's3', focus: false }, { at: 4600, sel: 's4', focus: false }, { at: 5800, sel: 's5', focus: false }] },
       { c: '3-6', n: '三眼綴訂', id: 'x36', also: ['a36'], pic: 'x36.jpg',
-        what: '三眼綴訂是傳統裝訂法：鑽三個孔，用六倍長的棉線穿起來。',
+        what: '三眼綴訂是傳統裝訂法：鑽三個孔，用六倍長的棉線對摺成雙股縫線穿起來。',
         how: '拉開抽屜拿出練習板，照口訣「中上、左下、右上、中下」穿線。',
         go: [{ t: '三眼綴訂穿線挑戰', u: 'https://tainan-cmse.github.io/archifile/stab-binding/' }],
         acts: [{ at: 0, call: 'setDrw', arg: 0 }, { at: 1400, call: 'setDrw', arg: 1 }] }
