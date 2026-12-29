@@ -201,7 +201,7 @@ mgr.onError=u=>{console.warn('tex fail',u)};
 mgr.onProgress=(u,a,b)=>{$('#load').textContent=`箱子組裝中… ${a} / ${b}`};
 mgr.onLoad=()=>{$('#load').hidden=true};
 const TL=new THREE.TextureLoader(mgr);
-const tex=n=>{const t=TL.load('tx/'+n);t.encoding=THREE.sRGBEncoding;t.anisotropy=rd.capabilities.getMaxAnisotropy();return t};
+const tex=n=>{const t=TL.load('tx/'+n+'?v=1229');t.encoding=THREE.sRGBEncoding;t.anisotropy=rd.capabilities.getMaxAnisotropy();return t};
 
 function woodTex(seed,base){
  const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,512,512);
