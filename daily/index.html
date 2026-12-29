@@ -192,6 +192,31 @@ footer a{color:#e9e2ff}
 @media(max-width:420px){.panel button{padding:2px}.panel .l2{display:block}.panel .l2.v{margin-left:0}}
 @media(max-width:420px){.today{grid-template-columns:84px minmax(0,1fr);gap:10px}.today .env{height:100px}.today h2{font-size:19px;text-wrap:balance}.today .btn{white-space:nowrap}.team figcaption{font-size:13px;white-space:nowrap}.item{gap:6px;padding:6px 8px}.item .btn{padding:4px 8px;min-height:40px}.today .btn{padding:6px 10px}}
 @media(max-width:380px){.team canvas{width:56px;height:56px}}
+
+/* 檔案故事播放器（箱一 NFC 音卡的 21 支影片），徵集隊長站在前面解說 */
+.tv{position:relative;margin-top:14px;background:#2a1d45;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:8px 8px 10px}
+.tvhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;color:#fff;margin:0 2px 6px}
+.tvhead .px{color:var(--yellow);font-size:var(--pS)}
+.tvhead small{font-size:14px;color:#e9e3f5}
+.tvhead .tvtime{margin-left:auto}
+.tvscr{position:relative;background:#000;border:3px solid #000;aspect-ratio:16/9;overflow:visible}
+.tvscr video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.tvscr video::cue{font-family:"Noto Sans TC",sans-serif;font-size:18px;line-height:1.4;background:rgba(14,10,22,.78);color:#fff}
+.tvbig{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--red);color:#fff;border:4px solid #000;box-shadow:4px 4px 0 #000;font-size:30px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0 0 0 6px}
+.tvbig[hidden]{display:none}
+.tvcap{position:absolute;right:-14px;bottom:-10px;width:112px;height:112px;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.45));pointer-events:none;z-index:2}
+.tvcap.talk{animation:tvbob .36s steps(2) infinite}
+@keyframes tvbob{50%{transform:translateY(-3px)}}
+.tvbar{display:flex;align-items:center;gap:8px;margin-top:10px;padding-right:96px}
+.tvbar button{flex:none;min-width:44px;min-height:40px;padding:0 8px;background:var(--yellow);color:var(--ink);border:3px solid #000;box-shadow:2px 2px 0 #000;font-family:var(--px);font-size:var(--pS);-webkit-font-smoothing:none;cursor:pointer}
+.tvbar button[aria-pressed="false"]{background:#cfc8b8}
+.tvprog{flex:1;min-width:40px;height:18px;background:#0e0a16;border:3px solid #000;position:relative;cursor:pointer}
+.tvprog b{position:absolute;left:0;top:0;bottom:0;width:0;background:repeating-linear-gradient(90deg,var(--yellow) 0 6px,#e0a82e 6px 8px)}
+.tvtime{flex:none;color:#fff;font:12px/1 var(--px);-webkit-font-smoothing:none;text-align:right}
+.tvscr:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;border:0}
+.solemn .tv,.tv.quiet{background:#3a3a40}
+.tv.quiet .tvbig{background:#5a5a62}
+@media(max-width:560px){.tvcap{width:84px;height:84px;right:-12px;bottom:-8px}.tvbar{padding-right:68px;gap:6px}.tvbar button{min-width:40px;padding:0 6px}.tvscr video::cue{font-size:14px}.tvbig{width:64px;height:64px;font-size:26px}}
 </style>
 </head>
 <body>
@@ -249,7 +274,7 @@ footer a{color:#e9e2ff}
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="ovbox" id="ovBox"></div></div>
 <div class="zoom" id="zoom" hidden><img id="zoomImg" alt=""></div>
 
-<script src="files.js"></script>
+<script src="files.js?v=1230v"></script>
 <script src="../collect.js"></script>
 <script>
 (()=>{
@@ -431,7 +456,7 @@ function itemIcon(k,who){const cv=document.createElement('canvas');cv.width=cv.h
 
 /* ---------- 畫面 ---------- */
 let cur='home';
-function show(v,noScroll){cur=v;if(v!=='card'&&musHold){musHold=false;setTimeout(musStart,400)}document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);document.querySelectorAll('[data-go]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.go===v));if(v==='lib'||v==='home'||v==='room')b4[v]();if(!noScroll)window.scrollTo({top:$('screen').getBoundingClientRect().top+scrollY-10})}
+function show(v,noScroll){if(v!=='card'){const x=document.querySelector('#v-card video');if(x&&!x.paused)x.pause()}cur=v;if(v!=='card'&&musHold){musHold=false;setTimeout(musStart,400)}document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);document.querySelectorAll('[data-go]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.go===v));if(v==='lib'||v==='home'||v==='room')b4[v]();if(!noScroll)window.scrollTo({top:$('screen').getBoundingClientRect().top+scrollY-10})}
 function hud(){const n=Object.keys(S.got).length;
   $('hud').innerHTML=`<span>${esc(TODAY.replace(/-/g,'.'))}${HD?' ・ '+esc(HD.name):''}</span><span>借閱章 <b>${nSt()}</b> 格</span><span>檔案庫 <b>${n}</b>/${F.length}</span>${streak()>1?`<span>連續 <b>${streak()}</b> 天</span>`:''}`}
 function catTag(c){const C=CATS[c];return `<span class="tag" style="background:${C.col};color:${C.ink}">${esc(C.name)}</span>`}
@@ -506,6 +531,21 @@ setInterval(()=>{if(cur==='home')tick();if(!PREVIEW&&tpeToday()!==TODAY&&documen
 
 /* ---------- 打開一份檔案 ---------- */
 function rng(seed){let x=seed|0||1;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return((x>>>0)%1e6)/1e6}}
+const VID=window.DAILY_VIDEO||{};
+function tvWire(id,quiet){const vd=$('vid');if(!vd)return;
+  const cap=sprite('box1',innerWidth<=560?84:112,quiet?'calm':'idle');cap.classList.add('tvcap');vd.closest('.tv').appendChild(cap);
+  const big=$('tvBig'),pl=$('tvPlay'),pr=$('tvProg'),tm=$('tvTime'),cc=$('tvCc'),fs=$('tvFs');
+  const fmt=x=>{x=Math.max(0,Math.round(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+  const upd=()=>{const d=vd.duration||VID[id].d||0;pr.firstChild.style.width=(d?Math.min(1,vd.currentTime/d)*100:0)+'%';tm.textContent=fmt(vd.currentTime)+' / '+fmt(d)};
+  const toggle=()=>{if(vd.paused){ac();const p=vd.play();if(p&&p.catch)p.catch(()=>{})}else vd.pause()};
+  big.onclick=toggle;pl.onclick=toggle;vd.onclick=toggle;
+  vd.onplay=()=>{big.hidden=true;pl.textContent='❚❚';pl.setAttribute('aria-label','暫停');musHold=true;musStop();setExpr(cap,'talk');if(!quiet)cap.classList.add('talk')};
+  vd.onpause=()=>{pl.textContent='▶';pl.setAttribute('aria-label','播放');setExpr(cap,quiet?'calm':'idle');cap.classList.remove('talk');if(!quiet&&cur==='card'){musHold=false;setTimeout(musStart,300)}};
+  vd.onended=()=>{big.hidden=false;if(!quiet)setExpr(cap,'happy',1600)};
+  vd.ontimeupdate=upd;vd.onloadedmetadata=upd;upd();
+  pr.onclick=e=>{const r=pr.getBoundingClientRect(),d=vd.duration;if(d)vd.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*d};
+  if(cc)cc.onclick=()=>{const tr=vd.textTracks&&vd.textTracks[0];if(!tr)return;const on=tr.mode!=='showing';tr.mode=on?'showing':'hidden';cc.setAttribute('aria-pressed',on?'true':'false')};
+  fs.onclick=()=>{const el=$('tvscr');if(document.fullscreenElement){document.exitFullscreen();return}if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});else if(vd.webkitEnterFullscreen)vd.webkitEnterFullscreen()}}
 function openCard(id,mode){const from=cur==='card'?'home':cur;const f=BYID[id],t=String(id).padStart(2,'0'),solemnFile=f.cat==='pol'||SOLEMN;if(solemnFile){musHold=true;musStop()}
   const v=$('v-card');const host=solemnFile?'calm':'talk';
   const o=f.q.o.map((x,i)=>({x,ok:i===0}));const R=rng(dnum(TODAY)*31+id*7);for(let i=o.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
@@ -518,11 +558,16 @@ function openCard(id,mode){const from=cur==='card'?'home':cur;const f=BYID[id],t
    <div class="stage" style="margin-top:14px"><canvas class="spr" id="cardHost" width="112" height="112" aria-hidden="true"></canvas>
      <div class="bub"><span class="who">${ROLE[HOST]}</span><div>${solemnFile?'這份檔案，我們慢慢看。':'先看三句導讀。'}</div></div></div>
    <div class="lead" id="lead">${f.lead.map((l,i)=>`<div data-n="${i+1}">${esc(l)}</div>`).join('')}</div>
+   ${VID[id]?`<div class="tv${solemnFile?' quiet':''}"><div class="tvhead"><span class="px">檔案故事</span><small>${esc(VID[id].t)}</small><span class="tvtime" id="tvTime"></span></div>
+     <div class="tvscr" id="tvscr"><video id="vid" preload="none" playsinline poster="video/d${t}.jpg"><source src="video/d${t}.mp4" type="video/mp4">${VID[id].vtt?`<track kind="subtitles" srclang="zh-Hant" label="中文字幕" src="video/d${t}.vtt" default>`:''}</video>
+       <button class="tvbig" id="tvBig" aria-label="播放檔案故事">▶</button></div>
+     <div class="tvbar"><button id="tvPlay" aria-label="播放">▶</button><div class="tvprog" id="tvProg" role="slider" aria-label="播放進度"><b></b></div>${VID[id].vtt?'<button id="tvCc" aria-pressed="true">字幕</button>':''}<button id="tvFs" aria-label="全螢幕">全螢幕</button></div></div>`:''}
    <details class="orig"><summary>看卡片原文（案名・檔號・來源・說明）</summary><dl>
      <dt>案名</dt><dd>${esc(f.name)}</dd><dt>檔號</dt><dd>${esc(f.no)}</dd><dt>來源</dt><dd>${esc(f.src)}</dd><dt>說明</dt><dd>${esc(f.desc)}</dd></dl></details>
    ${mode==='review'?`<div class="done"><span class="tag" style="background:#bff0c8">${S.got[id]?md(S.got[id])+' 收進檔案庫':''}</span></div>`:
    `<div class="q"><div class="qt">${esc(f.q.t)}</div><div class="opts" id="opts">${o.map((x,i)=>`<button class="opt" data-ok="${x.ok?1:0}"><span class="k">${'ABC'[i]}</span><span>${esc(x.x)}</span></button>`).join('')}</div><div class="qmsg" id="qmsg" aria-live="polite"></div></div>`}`;
   show('card');
+  tvWire(id,solemnFile);
   const hc=$('cardHost');adopt(hc,HOST,host);if(!solemnFile)setTimeout(()=>{if(hc._expr==='talk')setExpr(hc,'idle')},2000);
   $('back').onclick=()=>{SFX.back();show(from)};
   $('ph').onclick=()=>{SFX.zoom();$('zoomImg').src=`img/c${t}.jpg`;$('zoomImg').alt=f.title;$('zoom').hidden=false};
