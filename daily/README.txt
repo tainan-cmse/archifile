@@ -27,5 +27,5 @@
 - 位置：https://tainan-cmse.github.io/archifile/arcade/ 看板下方（ewen 12-30 決定直接放正式版，試玩複本已刪）。
 - 入口條程式：daily/badge.js（只讀每日一檔的進度，不寫入）。顯示今天日期、今天蓋章了沒、最近 7 天的章、再幾格解鎖配件；228 當天是灰色安靜版。
 - arcade/index.html 在 </body> 前載入 ../daily/files.js 和 ../daily/badge.js。拿掉這兩行，入口條就消失。
-- 首頁角落的小月曆、小鬧鐘、天氣小臉：arcade/hud.js（接在 scenes.js 後面，scenes.js 沒改）。網址加 ?wx=rain（clear/part/cloud/fog/rain/snow/storm）可以預覽各種天氣。
+- 首頁角落的日期、時間、天氣維持原本樣子（12-30 試過小月曆小鬧鐘，ewen 決定改回）；arcade/hud.js 只在用裝置位置查天氣時，於溫度後面補「所在地」。
 - 預覽某一天的入口條：網址後面加 ?d=2027-01-10（讀預覽用的進度，和每日一檔頁的 ?d= 共用）。
