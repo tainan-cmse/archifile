@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日一檔｜檔案國家隊 像素版（試玩）</title>
+<meta name="description" content="每天開放一份真的國家檔案：看三句導讀、答一題，就能收進自己的檔案庫，並在借閱章卡上蓋一格章。集章可以幫檔案國家隊四位隊長解鎖像素配件。">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vp-tw/cjk-web-fonts-fusion-pixel-font@0.0.1/dist/12px/proportional/zh_hant/Fusion-Pixel-12px-Proportional-Traditional-Chinese.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500&display=swap">
+<style>
+:root{color-scheme:light;
+  --ink:#17121f;--night:#2a1d45;--night2:#3b2a5e;--paper:#efe9d8;--paper2:#f8f4e8;--yellow:#f4e64b;--red:#d2392b;--blue:#3a8fd6;--green:#3f9f5f;--purple:#8a4fd6;--gold:#e0a92a;--muted:#6b6257;
+  --px:"Fusion Pixel 12px Proportional Traditional Chinese","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --tx:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--night);background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.5px),radial-gradient(rgba(244,230,75,.12) 1px,transparent 1.5px);background-size:23px 23px,37px 37px;background-position:0 0,11px 17px;
+  color:var(--ink);font:16px/1.6 var(--px);overflow-x:clip;padding:12px 10px 28px;-webkit-font-smoothing:none}
+body.solemn{background:#3a3a40;background-image:none}
+p,li,dd,.lead div{text-wrap:pretty}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.cab{max-width:760px;margin:0 auto;background:var(--ink);border-radius:18px 18px 8px 8px;padding:10px 10px 14px;box-shadow:0 0 0 4px #000,0 0 0 8px var(--night2),0 18px 0 8px #000}
+.solemn .cab{box-shadow:0 0 0 4px #000,0 0 0 8px #55555c,0 18px 0 8px #000}
+/* marquee */
+.mq{background:var(--yellow);border:4px solid #000;border-radius:10px 10px 4px 4px;padding:8px 14px 6px;position:relative;overflow:hidden;text-align:center}
+.mq::before,.mq::after{content:"";position:absolute;left:0;right:0;height:6px;background:radial-gradient(circle,#fff 2px,var(--red) 2.5px) 0 0/16px 6px;animation:lights 1s steps(2) infinite}
+.mq::before{top:0}.mq::after{bottom:0;animation-delay:.5s}
+@keyframes lights{50%{filter:hue-rotate(90deg) brightness(1.4)}}
+.mq h1{margin:2px 0 0;font-size:clamp(28px,6vw,42px);line-height:1.1;color:var(--red);text-shadow:3px 3px 0 #000,-1px -1px 0 #000;letter-spacing:.08em;font-weight:400}
+.mq small{display:block;font-size:12px;letter-spacing:.3em;color:#000}
+.solemn .mq{background:#e8e6e0}.solemn .mq::before,.solemn .mq::after{display:none}.solemn .mq h1{color:#3a3a40;text-shadow:none}
+/* screen */
+.bezel{margin-top:10px;background:#000;border-radius:14px;padding:10px}
+.screen{position:relative;min-height:520px;background:var(--paper);background-image:radial-gradient(rgba(27,23,20,.10) 1px,transparent 1.4px);background-size:6px 6px;border-radius:10px;overflow:hidden;padding:0 14px 18px}
+.solemn .screen{background-color:#eeece8}
+.hud{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;margin:0 -14px 14px;padding:8px 14px;font-size:14px}
+.hud b{color:var(--yellow);font-weight:400}
+.view[hidden]{display:none}
+.prev{background:#2f6fb0;color:#fff;margin:-14px -14px 12px;padding:6px 14px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.prev button{background:#fff;color:var(--ink);border:2px solid var(--ink);padding:0 8px;min-height:32px}
+/* common */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:6px 18px;background:var(--yellow);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-size:17px;text-decoration:none;color:var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.red{background:var(--red);color:#fff}.btn.ghost{background:var(--paper2)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+canvas.spr{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+.bob{animation:bob 1.6s steps(2) infinite}@keyframes bob{50%{transform:translateY(-4px)}}
+.solemn .bob{animation:none}
+.panelbox{background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px 14px;margin-top:14px}
+.sec{font-size:18px;margin:0 0 8px;font-weight:400;display:flex;align-items:center;gap:8px}
+.sec small{font-size:13px;color:var(--muted)}
+.muted{color:var(--muted);font-size:13px}
+/* host + bubble */
+.stage{display:flex;align-items:flex-end;gap:10px;margin-top:4px}
+.stage canvas{width:112px;height:112px;flex:none}
+.bub{position:relative;flex:1;background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:10px 12px;font-size:16px;line-height:1.6;margin-bottom:18px}
+.bub::before{content:"";position:absolute;left:-12px;bottom:14px;border:6px solid transparent;border-right-color:var(--ink);border-right-width:9px}
+.bub .who{display:inline-block;background:var(--yellow);border:2px solid var(--ink);padding:0 6px;font-size:13px;margin-bottom:4px}
+.ribbon{background:var(--red);color:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:6px 12px;font-size:15px;margin:0 0 10px}
+.ribbon.otd{background:var(--blue)}
+.ribbon.quiet{background:#5b5b63}
+.ribbon a{color:#fff}
+/* today envelope */
+.today{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
+.env{position:relative;height:140px;background:#d8b87a;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:grid;place-items:center;overflow:hidden}
+.env::before{content:"";position:absolute;left:0;right:0;top:0;height:56px;background:#c9a56a;clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:0}
+.env b{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;background:var(--red);border:3px solid var(--ink);color:#fff;display:grid;place-items:center;font-weight:400;font-size:15px;margin-top:20px}
+.env img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.env .ok{position:absolute;right:4px;bottom:4px;z-index:2;background:#fff;border:3px solid var(--red);color:var(--red);padding:0 4px;font-size:13px;transform:rotate(-10deg)}
+.today h2{margin:0 0 2px;font-size:21px;font-weight:400;line-height:1.35}
+.tag{display:inline-block;border:2px solid var(--ink);padding:0 6px;font-size:12px;line-height:1.6;margin-right:4px}
+/* stamp card */
+.scard{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:470px}
+.slot{position:relative;aspect-ratio:1;border:2px dashed #b9ad95;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#b9ad95;background:#fffdf6}
+.slot.on{border:3px solid var(--red);color:var(--red);background:#fff;transform:rotate(-8deg)}
+.slot.on i{font-style:normal;font-size:11px;line-height:1.1;text-align:center}
+.slot.ms{border-color:var(--gold);border-style:solid}
+.slot .gift{position:absolute;right:-6px;top:-8px;width:26px;height:26px}
+.slot.new{animation:stampin .6s steps(4)}
+@keyframes stampin{0%{transform:scale(2.2) rotate(-20deg);opacity:0}60%{transform:scale(.9) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
+.goal{margin-top:10px;font-size:15px}
+.goal b{color:var(--red);font-weight:400}
+/* card view */
+.cardhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:4px 0 8px}
+.cardhead h2{flex-basis:100%;margin:2px 0 0;font-size:24px;font-weight:400;line-height:1.3}
+.photo{display:block;width:100%;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:6px;cursor:zoom-in}
+.photo img{display:block;width:100%;max-height:58svh;object-fit:contain;background:#f3efe4}
+.cap{font-size:13px;color:var(--muted);margin-top:8px}
+.lead{margin-top:14px;display:grid;gap:8px}
+.lead div{background:#fff;border:3px solid var(--ink);padding:8px 12px 8px 40px;position:relative;font-family:var(--tx);font-size:16px;line-height:1.75;animation:li .4s steps(3) both}
+.lead div::before{content:attr(data-n);position:absolute;left:8px;top:8px;width:22px;height:22px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--px);font-size:13px}
+.lead div:nth-child(2){animation-delay:.15s}.lead div:nth-child(3){animation-delay:.3s}
+.lead div.flash{animation:fl 1s steps(2) 3;background:#fffbd0}
+@keyframes li{from{opacity:0;transform:translateY(6px)}}
+@keyframes fl{50%{background:var(--yellow)}}
+details.orig{margin-top:10px;background:var(--paper2);border:3px solid var(--ink);padding:6px 12px}
+details.orig summary{cursor:pointer;min-height:36px;display:flex;align-items:center}
+details.orig dl{margin:6px 0 4px;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 8px;font-family:var(--tx);font-size:14px;line-height:1.7}
+details.orig dt{color:var(--muted)}details.orig dd{margin:0;overflow-wrap:anywhere}
+.q{margin-top:16px;background:var(--ink);color:#fff;border:3px solid var(--ink);padding:10px 12px}
+.q .qt{font-size:18px;line-height:1.5}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:50px;padding:8px 12px;background:var(--paper2);border:3px solid var(--ink);box-shadow:3px 3px 0 #000;font-size:17px;line-height:1.45;color:var(--ink)}
+.opt:hover{background:#fffbd0}
+.opt .k{flex:none;width:30px;height:30px;display:grid;place-items:center;color:#fff;border:2px solid var(--ink);font-size:15px}
+.opt:nth-child(1) .k{background:var(--red)}.opt:nth-child(2) .k{background:var(--blue)}.opt:nth-child(3) .k{background:var(--green)}
+.opt.ok{background:#bff0c8}.opt.ng{background:#ffc1b8;opacity:.75}
+.opt[disabled]{pointer-events:none}
+.qmsg{margin-top:10px;min-height:1.6em;color:var(--yellow);font-size:15px}
+.done{margin-top:16px;text-align:center}
+/* reward overlay */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(23,18,31,.82);display:grid;place-items:center;padding:16px}
+.ov[hidden]{display:none}
+.ovbox{max-width:440px;width:100%;background:var(--paper);border:4px solid var(--ink);box-shadow:8px 8px 0 #000;padding:18px 16px 16px;text-align:center;animation:pop .45s steps(4)}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+.ovbox h3{margin:0 0 8px;font-size:24px;font-weight:400;color:var(--red)}
+.solemn .ovbox h3{color:var(--ink)}
+.bigstamp{display:inline-grid;place-items:center;width:120px;height:120px;border:6px solid var(--red);border-radius:50%;color:var(--red);font-size:20px;line-height:1.2;transform:rotate(-12deg);background:#fff;margin:6px 0 10px;animation:stampin .7s steps(4)}
+.solemn .bigstamp{border-color:#5b5b63;color:#5b5b63;animation:none}
+.ovteam{display:flex;justify-content:center;gap:4px;margin:6px 0 4px}
+.ovteam canvas{width:76px;height:76px}
+.zoom{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.9);overflow:auto;cursor:zoom-out;display:grid;place-items:center;padding:10px}
+.zoom[hidden]{display:none}
+.zoom img{max-width:100%;height:auto;image-rendering:auto}
+/* library */
+.libsum{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.meter{flex:1;min-width:140px;height:16px;background:#e5dcc4;border:2px solid var(--ink)}
+.meter b{display:block;height:100%;background:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:4px;background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:4px;font-size:13px;line-height:1.35;text-align:left;min-height:150px}
+.tile .im{position:relative;aspect-ratio:160/188;background:#e9e2cf;display:grid;place-items:center;overflow:hidden}
+.tile .im img{width:100%;height:100%;object-fit:cover}
+.tile .im .qm{font-size:34px;color:#b9ad95}
+.tile.miss .im img{filter:grayscale(1) brightness(.6) blur(2px)}
+.tile .no{position:absolute;left:4px;top:4px;background:var(--ink);color:#fff;font-size:11px;padding:0 4px;z-index:1}
+.tile .lab{min-height:2.7em}
+.tile .st{font-size:12px;color:var(--muted)}
+.tile.miss .st{color:var(--red)}
+.tile[disabled]{cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+/* dressing room */
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:end}
+.team figure{margin:0;text-align:center}
+.team canvas{width:100%;max-width:128px;height:auto;aspect-ratio:1;margin:0 auto}
+.team figcaption{font-size:14px}
+.team figcaption small{display:block;color:var(--muted);font-size:12px}
+.items{display:grid;gap:8px;margin-top:12px}
+.item{display:flex;align-items:center;gap:10px;background:var(--paper2);border:3px solid var(--ink);padding:6px 10px;min-height:54px}
+.item canvas{width:40px;height:40px;flex:none}
+.item .nm{flex:1;line-height:1.4}
+.item .nm small{display:block;color:var(--muted);font-size:12px}
+.sw{min-width:76px;min-height:40px;border:3px solid var(--ink);background:#fff;font-size:15px}
+.sw[aria-pressed="true"]{background:var(--green);color:#fff}
+.sw[disabled]{background:#ddd;color:#777}
+/* nav panel */
+.panel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;padding:10px;background:linear-gradient(#3b2a5e,#241838);border:3px solid #000;border-radius:8px}
+.solemn .panel{background:#44444a}
+.panel button{min-height:52px;background:#0e0a16;color:var(--yellow);border:2px solid var(--yellow);font-size:15px;line-height:1.3;padding:4px}
+.panel button[aria-current="page"]{background:var(--yellow);color:var(--ink)}
+.note{max-width:760px;margin:14px auto 0;color:#e9e2ff;font-size:13px;line-height:1.8;padding:0 6px;text-shadow:1px 1px 0 rgba(0,0,0,.55)}
+.note b{color:var(--yellow);font-weight:400}
+.note a{color:var(--yellow)}
+footer{max-width:760px;margin:10px auto 0;display:flex;flex-wrap:wrap;gap:6px 16px;color:#e9e2ff;font-size:13px;padding:0 6px}
+footer a{color:#e9e2ff}
+@media(max-width:560px){
+  .today{grid-template-columns:96px minmax(0,1fr)}.env{height:118px}
+  .stage canvas{width:92px;height:92px}
+  .panel button{font-size:14px}
+  .cardhead h2{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="cab">
+  <header class="mq"><small>檔案國家隊・像素版</small><h1>每日一檔</h1></header>
+  <div class="bezel"><main class="screen" id="screen">
+    <div class="hud" id="hud"></div>
+    <div id="prevBar" class="prev" hidden></div>
+
+    <section class="view" id="v-home">
+      <div id="homeRibbon"></div>
+      <div class="stage"><canvas class="spr" id="hostCv" width="112" height="112" aria-hidden="true"></canvas>
+        <div class="bub"><span class="who" id="hostName"></span><div id="hostSay"></div></div></div>
+      <div class="panelbox today" id="todayBox"></div>
+      <div class="panelbox">
+        <h2 class="sec">借閱章卡 <small id="cardNo"></small></h2>
+        <div class="scard" id="scard"></div>
+        <div class="goal" id="goal"></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-card" hidden></section>
+
+    <section class="view" id="v-lib" hidden>
+      <div class="panelbox" style="margin-top:0">
+        <h2 class="sec">我的檔案庫</h2>
+        <div class="libsum"><span id="libN"></span><div class="meter"><b id="libBar"></b></div><span id="libTk"></span></div>
+        <p class="muted" style="margin:8px 0 0">每天收一份。錯過的檔案會在 21 天後再輪到，也可以用補領券先補收。</p>
+      </div>
+      <div id="libGroups"></div>
+    </section>
+
+    <section class="view" id="v-room" hidden>
+      <div class="panelbox" style="margin-top:0">
+        <h2 class="sec">隊長換裝室</h2>
+        <div class="team" id="team"></div>
+        <div class="items" id="items"></div>
+        <p class="muted" style="margin:10px 0 0">蓋滿 3、7、14 格章就能解鎖配件。漏掉一天不會歸零，章只會越蓋越多。</p>
+      </div>
+    </section>
+  </main></div>
+  <nav class="panel" aria-label="切換畫面">
+    <button data-go="home">今日一檔</button>
+    <button data-go="lib">我的檔案庫</button>
+    <button data-go="room">隊長換裝室</button>
+    <button id="sndBtn" aria-pressed="true">聲音：開</button>
+  </nav>
+</div>
+
+<p class="note">這裡的檔案都是真的國家檔案，取自<b>檔案體驗箱箱一「抽屜圖錄卡」</b>，案名、檔號、來源和說明照卡片原文。<br>
+進度只存在這台裝置的瀏覽器裡，不用帳號；清除瀏覽器資料或換裝置，進度會重新開始。</p>
+<footer><a href="../arcade/">去玩像素版問答大挑戰</a><a href="../">檔案國家隊線上任務首頁</a></footer>
+
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="ovbox" id="ovBox"></div></div>
+<div class="zoom" id="zoom" hidden><img id="zoomImg" alt=""></div>
+
+<script src="files.js"></script>
+<script src="../collect.js"></script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const F=window.DAILY_FILES, CATS=window.DAILY_CATS, ORDER=window.DAILY_ORDER, EPOCH=window.DAILY_EPOCH, OTD=window.DAILY_ONTHISDAY||{}, HOL=window.DAILY_HOLIDAYS||[];
+const BYID=Object.fromEntries(F.map(f=>[f.id,f]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CAPS=['box1','box2','box3','box4'];
+const ROLE={box1:'徵集隊長',box2:'保存隊長',box3:'修護隊長',box4:'應用隊長'};
+const TOOLNAME={box1:'放大鏡',box2:'溫濕度計',box3:'修護毛刷',box4:'平板電腦'};
+const MS=[{n:3,k:'badge',name:'隊徽',sub:'四位隊長胸前的金色隊徽'},{n:7,k:'cap',name:'國家隊帽',sub:'黃色隊帽'},{n:14,k:'tool',name:'隊長專屬道具',sub:'放大鏡、溫濕度計、修護毛刷、平板電腦'}];
+const LOOKNAME={party:'元旦派對帽',lunar:'新春毛帽',balloon:'兒童節氣球',medal:'國際檔案日獎章',pomelo:'中秋柚子帽'};
+
+/* ---------- 日期（一律用臺北時間） ---------- */
+const qs=new URLSearchParams(location.search);
+const PD=qs.get('d');const PREVIEW=!!(PD&&/^\d{4}-\d{2}-\d{2}$/.test(PD));
+function tpeToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+const TODAY=PREVIEW?PD:tpeToday();
+const dnum=s=>{const [y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
+const dstr=n=>new Date(n*864e5).toISOString().slice(0,10);
+const mod=(a,b)=>((a%b)+b)%b;
+const DI=dnum(TODAY)-dnum(EPOCH);
+function fileOn(ds){const o=OTD[ds.slice(5)];if(o&&BYID[o.id])return o.id;return ORDER[mod(dnum(ds)-dnum(EPOCH),ORDER.length)]}
+function holidayOn(ds){const md=ds.slice(5);return HOL.find(h=>{if(h.from.length===10)return ds>=h.from&&ds<=h.to;return md>=h.from&&md<=h.to})||null}
+const TID=fileOn(TODAY), TF=BYID[TID], HD=holidayOn(TODAY), OT=OTD[TODAY.slice(5)]&&OTD[TODAY.slice(5)].id===TID?OTD[TODAY.slice(5)]:null;
+const SOLEMN=!!(HD&&HD.solemn);
+const HOST=CAPS[mod(DI,4)];
+const md=ds=>{const [,m,d]=ds.split('-');return (+m)+'/'+(+d)};
+
+/* ---------- 進度 ---------- */
+const KEY=PREVIEW?'archidaily_preview_v1':'archidaily_v1';
+if(PREVIEW&&qs.has('reset'))try{localStorage.removeItem(KEY)}catch(e){}
+function blank(){return {first:TODAY,stamps:[],got:{},used:0,wear:{badge:true,cap:true,tool:true,look:true},snd:true}}
+let S;try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'null')||{})}catch(e){S=blank()}
+if(S.first>TODAY)S.first=TODAY;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+save();
+const nSt=()=>S.stamps.length;
+const tickets=()=>Math.max(0,Math.floor(nSt()/7)-S.used);
+const unlocked=k=>{const m=MS.find(x=>x.k===k);return m&&nSt()>=m.n};
+const doneToday=()=>S.stamps.includes(TODAY);
+function streak(){const set=new Set(S.stamps);let d=dnum(TODAY);if(!set.has(TODAY))d--;let n=0;while(set.has(dstr(d))){n++;d--}return n}
+function missed(){const out=[],seen=new Set();for(let d=dnum(S.first);d<dnum(TODAY);d++){const id=fileOn(dstr(d));if(!S.got[id]&&!seen.has(id)){seen.add(id);out.push(id)}}return out}
+function wearList(who){const a=[];if(S.wear.badge&&unlocked('badge'))a.push('badge');
+  const look=HD&&HD.look&&S.wear.look?HD.look:null;
+  if(look&&look!=='medal'&&look!=='balloon')a.push(look);else if(S.wear.cap&&unlocked('cap'))a.push('cap');
+  if(look==='medal'||look==='balloon')a.push(look);
+  if(S.wear.tool&&unlocked('tool'))a.push('tool');
+  if(SOLEMN)return [];return a}
+
+/* ---------- 聲音 ---------- */
+let AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+function tone(f,d,type='square',v=.05,t0=0,f2){const a=ac();if(!a||!S.snd||SOLEMN)return;const t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}
+const SFX={click:()=>tone(660,.05),ok:()=>{tone(784,.09);tone(1047,.12,'square',.05,.09)},ng:()=>tone(196,.18,'square',.04),
+  stamp:()=>{tone(110,.12,'triangle',.12,0,60);tone(1319,.08,'square',.04,.14);tone(1760,.12,'square',.04,.22)},
+  unlock:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.1,'square',.05,i*.1))}};
+
+/* ---------- 像素隊長（照 arcade/index.html 的畫法，外圍多留 2 格放配件） ---------- */
+const O='#1b1714';
+const CH={
+  box1:{hair:'#2a1d18',style:'bob',cloth:'#c8281a',acc:['cheek'],skin:'#f2dcae',pose:'lunge'},
+  box2:{hair:'#2a1d18',style:'messy',cloth:'#c8281a',acc:[],skin:'#f2dcae',pose:'crouch'},
+  box3:{hair:'#2a1d18',style:'sidebun',cloth:'#c8281a',acc:['cheek'],skin:'#f2dcae',pose:'block'},
+  box4:{hair:'#2a1d18',style:'flat',cloth:'#c8281a',acc:['brow'],skin:'#f2dcae',pose:'flex'}};
+const POSE={
+ lunge:{top:7,map:['OO......................','OKO.....................','.OKO....................','..OKO...................','..OKKO..................','...OKRO.................','....ORRROOOOOOOO........','.....ORRRRRRRRRRO.......','.....ORRKKKKKRRRO.......','.....ORRRRRRRRRRO.......','.....OODDDDDDDDOO.......','....ORRRRRRRRRRRRO......','...ORRRO.....ORRRROO....','..ORRRO........ORRRRO...','.ORRRO..........ORRRRO..','OOOOO.............OOOOO.','OOOO...............OOOO.']},
+ crouch:{top:13,map:['.......OOOOOOOOOO.......','.OOO..ORRRRWRRRRRO......','OKKKOORRRRRWRRRRRRO.....','OKKKRRRRRRRWRRRRKKKO....','.OOOORRRRRRWRRRRKKKO....','....ORRRRRRWRRRRROO.....','...ORRRRRRRRRRRRRRRO....','..ORRRRRO...ORRRRRRRRRRO','..ORRRRO......ORRRRRRRRO','..OOOOOO.......OOOOOOKKO','...............OOOOOOOO.']},
+ block:{top:6,map:['...................OO...','..................OKKO..','..................OKKO..','..................OKKO..','..................OKKO..','..................ORRO..','..................ORRO..','.......OOOOOOOOOOORRO...','..OOO.ORRRRWWRRRRRRO....','.OKKKORRRRRWWRRRRRO.....','.OKKKRRRRRRWWRRRRRO.....','..OOOORRRRRWWRRRRRO.....','......ORRRRWWRRRRO......','......OWWWWWWWWWWO......','.....ORRRRRRRRRRRRO.....','....ORRRRO....ORRRRO....','...ORRRRO......ORRRRO...','...ORRRO........ORRRO...','..OOOOO..........OOOOO..']},
+ flex:{top:6,map:['.OOO..............OOO...','OKKKO............OKKKO..','OKKKO............OKKKO..','.OKKO............OKKO...','.OKKKO..........OKKKO...','.OKKKKO........OKKKKO...','..OKKKKO......OKKKKO....','...OKKKOOOOOOOOKKKO.....','....OKKKORRRRRRKKKO.....','.....OOORRRRRRRROO......','.......ORRRRRRRRO.......','.......ORRRRRRRRO.......','.......OWWWWWWWWO.......','......ORRRRRRRRRRO......','.....ORRRRO..ORRRRO.....','....ORRRRO....ORRRRO....','...ORRRRO......ORRRRO...','..OOOOOO........OOOOOO..']}};
+/* 胸口（放隊徽、獎章）的位置，畫面座標 */
+const CHEST={box1:[12,14],box2:[13,15],box3:[14,16],box4:[13,15]};
+const G=28,OX=2,OY=4;
+function drawCap(cv,who,expr='idle',f=0,acc=[]){
+  const c=cv.getContext('2d'),s=cv.width/G,d=CH[who];c.clearRect(0,0,cv.width,cv.height);
+  const R=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect((x+OX)*s,(y+OY)*s,w*s,h*s)};
+  const P=(x,y,w,h,col)=>R(x,y-3,w,h,col);/* 頭和臉往上 3 格（同 arcade） */
+  const has=a=>d.acc.includes(a);
+  if(acc.includes('balloon')){R(21,-4,5,6,O);R(22,-3,3,4,'#3a8fd6');R(22,-3,1,1,'#bfe0ff');R(23,2,1,1,O);for(let y=3;y<14;y++)R(y%2?23:22,y,1,1,'#555')}
+  P(7,4,10,1,O);P(6,5,1,10,O);P(17,5,1,10,O);P(7,15,10,1,O);P(7,5,10,10,d.skin);
+  const H=d.hair;
+  if(d.style==='bob'){P(6,3,12,1,O);P(5,4,14,3,O);P(6,4,12,3,H);P(5,6,2,9,H);P(17,6,2,9,H);P(4,6,1,9,O);P(19,6,1,9,O);P(7,7,2,1,H);P(15,7,2,1,H)}
+  else{P(7,3,10,1,O);P(6,4,12,3,H);P(6,4,1,5,H);P(17,4,1,5,H);P(7,7,2,1,H);P(15,7,1,1,H);
+    if(d.style==='messy'){P(6,2,3,2,O);P(7,3,2,1,H);P(10,1,3,3,O);P(11,2,1,2,H);P(14,2,3,2,O);P(15,3,1,1,H);P(7,5,5,2,H);P(5,5,1,4,O)}
+    if(d.style==='flat'){P(5,3,14,5,O);P(6,4,12,3,H);P(6,7,2,1,H);P(16,7,2,1,H)}
+    if(d.style==='sidebun'){P(2,3,5,5,O);P(3,4,3,3,H);P(4,5,1,1,'#4a3a32')}}
+  const E=(x,y,w,h,col=O)=>P(x,y,w,h,col);
+  if(expr==='happy'){E(8,10,1,1);E(9,9,1,1);E(10,10,1,1);E(13,10,1,1);E(14,9,1,1);E(15,10,1,1);E(10,12,4,2);E(11,13,2,1,'#e86a6a');E(8,12,1,1,'#f28b8b');E(15,12,1,1,'#f28b8b')}
+  else if(expr==='shock'){E(8,8,3,3);E(9,9,1,1,'#fff');E(13,8,3,3);E(14,9,1,1,'#fff');E(11,12,2,2);E(18,6,1,2,'#7fc8ff')}
+  else if(expr==='calm'){E(9,10,2,1);E(13,10,2,1);E(11,13,2,1)}
+  else{if(f===1){E(9,10,2,1);E(13,10,2,1)}else{E(9,9,2,2);E(13,9,2,2);E(9,9,1,1,'#fff');E(13,9,1,1,'#fff')}
+    if(expr==='talk'&&f===2)E(11,12,2,2);else E(11,13,2,1)}
+  if(has('cheek')&&expr!=='happy'){P(8,12,1,1,'#f2a0a0');P(15,12,1,1,'#f2a0a0')}
+  if(has('brow')&&(expr==='idle'||expr==='talk')){P(8,8,3,1,O);P(13,8,3,1,O)}
+  const pz=POSE[d.pose],col={O,R:d.cloth,D:'#8e1a10',K:d.skin,W:'#f8f4e8'};
+  pz.map.forEach((row,j)=>{for(let i=0;i<row.length;i++){const k=row[i];if(k!=='.')R(i,pz.top+j,1,1,col[k])}});
+  /* ---- 配件 ---- */
+  const Y='#f4e64b',GD='#e0a92a';
+  const hat=(main,band,top)=>{R(7,-3,10,1,O);R(6,-2,1,3,O);R(17,-2,1,3,O);R(7,-2,10,3,main);R(4,1,16,1,O);R(5,1,14,1,band);R(5,2,14,1,O);if(top)top()};
+  if(acc.includes('cap'))hat(Y,'#d2392b',()=>{R(11,-2,2,2,'#d2392b');R(11,-2,1,1,'#fff')});
+  if(acc.includes('lunar'))hat('#d2392b','#fff',()=>{R(10,-5,4,3,O);R(11,-4,2,2,Y);for(let x=7;x<17;x+=2)R(x,-1,1,1,'#a01e12')});
+  if(acc.includes('pomelo')){R(8,-4,8,1,O);R(6,-3,2,1,O);R(16,-3,2,1,O);R(5,-2,1,3,O);R(18,-2,1,3,O);R(8,-3,8,1,'#d9e36a');R(6,-2,12,3,'#d9e36a');R(7,-2,2,1,'#f0f4b0');R(4,1,16,1,O);R(5,1,14,1,'#b9c24a');R(11,-4,1,1,'#6b4a2a');R(12,-4,3,1,'#3f9f5f');R(13,-3,2,1,'#3f9f5f')}
+  if(acc.includes('party')){R(11,-4,2,1,'#d2392b');[[11,-3,2],[10,-2,4],[9,-1,6],[8,0,8]].forEach(([x,y,w],i)=>{R(x-1,y,1,1,O);R(x+w,y,1,1,O);R(x,y,w,1,i%2?'#3a8fd6':Y)});R(7,1,10,1,O);R(10,-1,1,1,'#d2392b');R(13,0,1,1,'#3f9f5f');R(12,-2,1,1,'#fff')}
+  const [cx,cy]=CHEST[who];
+  if(acc.includes('badge')){R(cx-1,cy-1,5,5,O);R(cx,cy,3,3,GD);R(cx+1,cy,1,3,Y);R(cx,cy+1,3,1,Y);R(cx+1,cy+1,1,1,'#fff8c0')}
+  if(acc.includes('medal')){R(cx-3,cy-4,1,4,'#3a8fd6');R(cx+5,cy-4,1,4,'#3a8fd6');R(cx-2,cy,1,1,'#3a8fd6');R(cx+4,cy,1,1,'#3a8fd6');R(cx-1,cy+1,5,5,O);R(cx,cy+2,3,3,GD);R(cx+1,cy+2,1,1,'#fff8c0')}
+  if(acc.includes('tool')){
+    if(who==='box1'){R(-2,1,5,5,O);R(-1,2,3,3,'#bfe7ff');R(-1,2,1,1,'#fff');R(2,6,1,1,'#6b4a2a');R(3,7,1,1,'#6b4a2a')}
+    if(who==='box2'){R(-2,6,3,9,O);R(-1,7,1,6,'#fff');R(-1,10,1,3,'#d2392b');R(-2,14,3,3,O);R(-1,15,1,1,'#d2392b')}
+    if(who==='box3'){R(19,2,2,4,'#8a5a2a');R(18,-1,4,3,O);R(19,-1,2,2,'#efe9d8');R(19,1,2,1,'#c9a56a')}
+    if(who==='box4'){R(17,0,7,6,O);R(18,1,5,4,'#7fd3e8');R(18,1,2,1,'#fff');R(20,3,2,1,'#3a8fd6')}}
+}
+const live=new Set();
+function sprite(who,size,expr='idle',acc){const cv=document.createElement('canvas');cv.width=cv.height=size;cv.className='spr';cv._who=who;cv._expr=expr;cv._acc=acc||wearList(who);live.add(cv);drawCap(cv,who,expr,0,cv._acc);return cv}
+function setExpr(cv,expr,ms){cv._expr=expr;drawCap(cv,cv._who,expr,0,cv._acc);clearTimeout(cv._t);if(ms)cv._t=setTimeout(()=>{cv._expr=SOLEMN?'calm':'idle';drawCap(cv,cv._who,cv._expr,0,cv._acc)},ms)}
+let frame=0;setInterval(()=>{frame++;for(const cv of live){if(!cv.isConnected){live.delete(cv);continue}const e=cv._expr;
+  if(e==='talk')drawCap(cv,cv._who,'talk',frame%2?2:0,cv._acc);else if(e==='idle')drawCap(cv,cv._who,'idle',(frame+(cv._seed||(cv._seed=Math.random()*20|0)))%22===0?1:0,cv._acc)}},160);
+function adopt(cv,who,expr){cv._who=who;cv._expr=expr;cv._acc=wearList(who);live.add(cv);drawCap(cv,who,expr,0,cv._acc)}
+/* 配件小圖示（換裝室用） */
+function itemIcon(k,who){const cv=document.createElement('canvas');cv.width=cv.height=56;cv.className='spr';drawCap(cv,who||'box1','idle',0,[k]);return cv}
+
+/* ---------- 畫面 ---------- */
+let cur='home';
+function show(v,noScroll){cur=v;document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);document.querySelectorAll('[data-go]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.go===v));if(v==='lib'||v==='home'||v==='room')b4[v]();if(!noScroll)window.scrollTo({top:$('screen').getBoundingClientRect().top+scrollY-10})}
+function hud(){const n=Object.keys(S.got).length;
+  $('hud').innerHTML=`<span>${esc(TODAY.replace(/-/g,'.'))}${HD?' ・ '+esc(HD.name):''}</span><span>借閱章 <b>${nSt()}</b> 格</span><span>檔案庫 <b>${n}</b>/${F.length}</span>${streak()>1?`<span>連續 <b>${streak()}</b> 天</span>`:''}`}
+function catTag(c){const C=CATS[c];return `<span class="tag" style="background:${C.col};color:${C.ink}">${esc(C.name)}</span>`}
+function nextMs(){return MS.find(m=>nSt()<m.n)}
+
+const b4={home(){
+  hud();const r=$('homeRibbon');r.innerHTML='';
+  if(SOLEMN)r.innerHTML=`<div class="ribbon quiet">${esc(HD.say)}</div>`;
+  else if(HD)r.innerHTML=`<div class="ribbon">${esc(HD.name)}限定：${esc(LOOKNAME[HD.look]||'')}${HD.look?'（換裝室可以關掉）':''}</div>`;
+  if(OT){const y=+TODAY.slice(0,4)-OT.y;r.innerHTML+=`<div class="ribbon otd">${y} 年前的今天｜${esc(OT.t)}</div>`}
+  const cv=$('hostCv');adopt(cv,HOST,SOLEMN?'calm':'talk');setTimeout(()=>{if(cv._expr==='talk')setExpr(cv,'idle')},2400);
+  $('hostName').textContent=ROLE[HOST];
+  const first=nSt()===0&&!doneToday();
+  let say=first?'每天這裡會送來一份真的國家檔案。看三句導讀、答對一題，就能收進你的檔案庫，也能在借閱章卡上蓋一格章。'
+    :doneToday()?(PREVIEW?'今天的檔案收好了。下一份明天送到。':`今天的檔案收好了。下一份在 <span id="cd"></span> 後送到。`)
+    :HD&&!SOLEMN?HD.say:'今天的檔案送到了，一起打開看看。';
+  if(SOLEMN&&!doneToday())say='今天的檔案，請慢慢看。';
+  $('hostSay').innerHTML=say;tick();
+  const got=S.got[TID];
+  $('todayBox').innerHTML=`<div class="env">${doneToday()?`<img src="img/t${String(TID).padStart(2,'0')}.jpg" alt=""><span class="ok">已收</span>`:'<b>今日</b>'}</div>
+   <div><div class="muted">今日一檔 ・ ${md(TODAY)}</div><h2>${doneToday()?esc(TF.title):'一份新的國家檔案'}</h2>
+   <div style="margin:2px 0 10px">${catTag(TF.cat)}${got&&!doneToday()?'<span class="tag">檔案庫裡已經有了</span>':''}</div>
+   <button class="btn ${doneToday()?'ghost':SOLEMN?'':'red'}" id="openToday">${doneToday()?'再看一次':'打開今天的檔案'}</button></div>`;
+  $('openToday').onclick=()=>{SFX.click();openCard(TID,doneToday()?'review':'today')};
+  /* 章卡：每張 14 格 */
+  const n=nSt(),page=n?Math.floor((n-1)/14):0,base=page*14;
+  $('cardNo').textContent=`第 ${page+1} 張・漏掉一天不會歸零`;
+  let h='';for(let i=0;i<14;i++){const k=base+i,on=k<n,m=MS.find(x=>x.n===k+1),tk=!m&&(k+1)%7===0;
+    h+=`<div class="slot${on?' on':''}${m||tk?' ms':''}${on&&k===n-1&&justStamped?' new':''}" title="${m?'第 '+m.n+' 格解鎖'+m.name:tk?'第 '+(k+1)+' 格送一張補領券':''}">${on?`<i>${md(S.stamps[k])}</i>`:k+1}${m||tk?'<canvas class="gift spr" data-k="'+(m?m.k:'tk')+'" width="26" height="26"></canvas>':''}</div>`}
+  $('scard').innerHTML=h;justStamped=false;
+  $('scard').querySelectorAll('canvas.gift').forEach(c=>giftIcon(c,c.dataset.k));
+  const nm=nextMs();let g='';
+  if(nm)g=`再蓋 <b>${nm.n-n}</b> 格，解鎖：${esc(nm.name)}。`;else g=`隊長配件都解鎖了。之後每蓋滿 7 格，送一張補領券。`;
+  const tk=tickets();if(tk)g+=`你有 <b>${tk}</b> 張補領券，可以到「我的檔案庫」補收錯過的檔案。`;
+  $('goal').innerHTML=g;
+},
+lib(){hud();const got=S.got,ms=new Set(missed()),n=Object.keys(got).length;
+  $('libN').textContent=`已收 ${n} / ${F.length} 份`;$('libBar').style.width=(n/F.length*100)+'%';
+  $('libTk').textContent=`補領券 ${tickets()} 張`;
+  let h='';for(const c of Object.keys(CATS)){const L=F.filter(f=>f.cat===c);const k=L.filter(f=>got[f.id]).length;
+    h+=`<div class="panelbox"><h2 class="sec">${catTag(c)} <small>${k} / ${L.length}</small></h2><div class="grid">`;
+    for(const f of L){const t=String(f.id).padStart(2,'0');
+      if(got[f.id])h+=`<button class="tile" data-id="${f.id}"><span class="no">${f.id}</span><span class="im"><img src="img/t${t}.jpg" alt=""></span><span class="lab">${esc(f.title)}</span><span class="st">${md(got[f.id])} 收進來</span></button>`;
+      else if(ms.has(f.id))h+=`<button class="tile miss" data-id="${f.id}" data-miss="1"><span class="no">${f.id}</span><span class="im"><img src="img/t${t}.jpg" alt=""></span><span class="lab">${esc(f.title)}</span><span class="st">${tickets()?'錯過了・可以用補領券':'錯過了・21 天後會再輪到'}</span></button>`;
+      else h+=`<button class="tile" disabled><span class="no">${f.id}</span><span class="im"><span class="qm">？</span></span><span class="lab">還沒輪到</span><span class="st">&nbsp;</span></button>`}
+    h+='</div></div>'}
+  $('libGroups').innerHTML=h;
+  $('libGroups').querySelectorAll('.tile[data-id]').forEach(b=>b.onclick=()=>{SFX.click();const id=+b.dataset.id;
+    if(b.dataset.miss){if(tickets())openCard(id,'makeup');else toast('補領券用完了。每蓋滿 7 格章送一張，這份檔案 21 天後也會再輪到。')}
+    else openCard(id,'review')})},
+room(){hud();const t=$('team');t.innerHTML='';
+  CAPS.forEach(w=>{const f=document.createElement('figure');f.appendChild(sprite(w,112,SOLEMN?'calm':'idle'));f.insertAdjacentHTML('beforeend',`<figcaption>${ROLE[w]}${unlocked('tool')?`<small>${TOOLNAME[w]}</small>`:''}</figcaption>`);t.appendChild(f)});
+  const it=$('items');it.innerHTML='';
+  const rows=MS.map(m=>({k:m.k,name:m.name,sub:m.sub,ok:unlocked(m.k),need:m.n}));
+  if(HD&&HD.look)rows.push({k:'look',name:HD.name+'限定：'+LOOKNAME[HD.look],sub:'只有今天穿得到',ok:true,icon:HD.look});
+  rows.forEach(r=>{const d=document.createElement('div');d.className='item';d.appendChild(itemIcon(r.icon||r.k,r.k==='tool'?'box3':'box1'));
+    d.insertAdjacentHTML('beforeend',`<div class="nm">${esc(r.name)}<small>${r.ok?esc(r.sub):'蓋滿 '+r.need+' 格解鎖（還差 '+(r.need-nSt())+' 格）'}</small></div>`);
+    const b=document.createElement('button');b.className='sw';if(!r.ok||SOLEMN){b.disabled=true;b.textContent=SOLEMN?'今天不換裝':'未解鎖'}else{b.setAttribute('aria-pressed',S.wear[r.k]?'true':'false');b.textContent=S.wear[r.k]?'穿著中':'已脫下';
+      b.onclick=()=>{S.wear[r.k]=!S.wear[r.k];save();SFX.click();b4.room()}}
+    d.appendChild(b);it.appendChild(d)});
+  if(SOLEMN)it.insertAdjacentHTML('afterbegin','<p class="muted" style="margin:0">今天是和平紀念日，隊長們不換裝。</p>')}
+};
+let justStamped=false;
+function giftIcon(cv,k){const c=cv.getContext('2d'),s=2;const P=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x*s,y*s,w*s,h*s)};
+  if(k==='tk'){P(1,3,11,7,O);P(2,4,9,5,'#fff');P(2,4,9,1,'#3a8fd6');P(4,6,5,1,'#999');P(4,7,3,1,'#999')}
+  else{P(1,4,11,8,O);P(2,5,9,6,'#d2392b');P(6,5,1,6,'#f4e64b');P(2,7,9,1,'#f4e64b');P(3,1,3,3,O);P(7,1,3,3,O);P(4,2,1,1,'#f4e64b');P(8,2,1,1,'#f4e64b')}}
+
+function tick(){const el=$('cd');if(!el)return;if(PREVIEW){el.textContent='（預覽模式不倒數）';return}
+  const now=new Date(),tp=new Date(now.toLocaleString('en-US',{timeZone:'Asia/Taipei'}));const left=(24*3600)-(tp.getHours()*3600+tp.getMinutes()*60+tp.getSeconds());
+  const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;el.textContent=`${h} 小時 ${String(m).padStart(2,'0')} 分 ${String(s).padStart(2,'0')} 秒`}
+setInterval(()=>{if(cur==='home')tick();if(!PREVIEW&&tpeToday()!==TODAY&&document.visibilityState==='visible')location.reload()},1000);
+
+/* ---------- 打開一份檔案 ---------- */
+function rng(seed){let x=seed|0||1;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return((x>>>0)%1e6)/1e6}}
+function openCard(id,mode){const from=cur==='card'?'home':cur;const f=BYID[id],t=String(id).padStart(2,'0'),solemnFile=f.cat==='pol'||SOLEMN;
+  const v=$('v-card');const host=solemnFile?'calm':'talk';
+  const o=f.q.o.map((x,i)=>({x,ok:i===0}));const R=rng(dnum(TODAY)*31+id*7);for(let i=o.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
+  v.innerHTML=`<div class="row" style="justify-content:space-between;margin-top:2px"><button class="btn ghost" id="back" style="min-height:40px;font-size:15px">◀ 回去</button>
+     <span class="muted">${mode==='today'?'今日一檔 ・ '+md(TODAY):mode==='makeup'?'用補領券補收':'我的檔案庫'}</span></div>
+   ${OT&&OT.id===id&&mode!=='makeup'?`<div class="ribbon otd" style="margin-top:12px">${+TODAY.slice(0,4)-OT.y} 年前的今天｜${esc(OT.t)}<br><small>依據：${OT.url?`<a href="${esc(OT.url)}" target="_blank" rel="noopener">${esc(OT.src)}</a>`:esc(OT.src)}</small></div>`:''}
+   <div class="cardhead">${catTag(f.cat)}<span class="tag">抽屜卡第 ${id} 張</span><h2>${esc(f.title)}</h2></div>
+   <button class="photo" id="ph" aria-label="放大看這份檔案"><img src="img/c${t}.jpg" alt="${esc(f.title)}：${esc(f.name)}的檔案影像"></button>
+   <div class="cap">復刻卡就在檔案體驗箱箱一的抽屜裡（第 ${id} 張）。點圖可以放大。</div>
+   <div class="stage" style="margin-top:14px"><canvas class="spr" id="cardHost" width="112" height="112" aria-hidden="true"></canvas>
+     <div class="bub"><span class="who">${ROLE[HOST]}</span><div>${solemnFile?'這份檔案，我們慢慢看。':'先看三句導讀。'}</div></div></div>
+   <div class="lead" id="lead">${f.lead.map((l,i)=>`<div data-n="${i+1}">${esc(l)}</div>`).join('')}</div>
+   <details class="orig"><summary>看卡片原文（案名・檔號・來源・說明）</summary><dl>
+     <dt>案名</dt><dd>${esc(f.name)}</dd><dt>檔號</dt><dd>${esc(f.no)}</dd><dt>來源</dt><dd>${esc(f.src)}</dd><dt>說明</dt><dd>${esc(f.desc)}</dd></dl></details>
+   ${mode==='review'?`<div class="done"><span class="tag" style="background:#bff0c8">${S.got[id]?md(S.got[id])+' 收進檔案庫':''}</span></div>`:
+   `<div class="q"><div class="qt">${esc(f.q.t)}</div><div class="opts" id="opts">${o.map((x,i)=>`<button class="opt" data-ok="${x.ok?1:0}"><span class="k">${'ABC'[i]}</span><span>${esc(x.x)}</span></button>`).join('')}</div><div class="qmsg" id="qmsg" aria-live="polite"></div></div>`}`;
+  show('card');
+  const hc=$('cardHost');adopt(hc,HOST,host);if(!solemnFile)setTimeout(()=>{if(hc._expr==='talk')setExpr(hc,'idle')},2000);
+  $('back').onclick=()=>{SFX.click();show(from)};
+  $('ph').onclick=()=>{$('zoomImg').src=`img/c${t}.jpg`;$('zoomImg').alt=f.title;$('zoom').hidden=false};
+  if(mode==='review')return;
+  let tries=0;
+  $('opts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ac();
+    if(b.dataset.ok==='1'){b.classList.add('ok');$('opts').querySelectorAll('.opt').forEach(x=>x.disabled=true);SFX.ok();setExpr(hc,solemnFile?'calm':'happy',1500);
+      $('qmsg').textContent=solemnFile?'答對了。':'答對了。';setTimeout(()=>collect(id,mode,tries),solemnFile?500:700)}
+    else{tries++;b.classList.add('ng');b.disabled=true;SFX.ng();setExpr(hc,solemnFile?'calm':'shock',900);$('qmsg').textContent='再想想。'+f.hint;
+      const m=f.hint.match(/第(一|二|三)句/);if(m){const el=$('lead').children['一二三'.indexOf(m[1])];el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');el.scrollIntoView({block:'center',behavior:'smooth'})}}})}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{SFX.click();show(b.dataset.go)});
+$('zoom').onclick=()=>$('zoom').hidden=true;
+
+/* ---------- 收進檔案庫、蓋章 ---------- */
+function collect(id,mode,tries){const before=new Set(MS.filter(m=>nSt()>=m.n).map(m=>m.k)),tkBefore=Math.floor(nSt()/7);
+  const was=!!S.got[id];if(!was)S.got[id]=TODAY;
+  let stamped=false;if(mode==='today'&&!doneToday()){S.stamps.push(TODAY);S.stamps.sort();stamped=true;justStamped=true}
+  if(mode==='makeup')S.used++;
+  save();hud();
+  const newMs=MS.filter(m=>nSt()>=m.n&&!before.has(m.k));const newTk=Math.floor(nSt()/7)>tkBefore;
+  try{if(window.ARCHI&&!PREVIEW)ARCHI.log('collect',{id,mode,stamps:nSt(),streak:streak(),tries,lib:Object.keys(S.got).length})}catch(e){}
+  const quiet=BYID[id].cat==='pol'||SOLEMN;
+  let h=`<h3 id="ovT">${quiet?'已收進你的檔案庫':'收進檔案庫了'}</h3>
+    <div class="bigstamp">${stamped?'借閱章<br>'+md(TODAY):'補收<br>完成'}</div>
+    <p style="margin:0 0 4px">${esc(BYID[id].title)}${was?'（之前收過，這次複習）':''}</p>
+    <p class="muted" style="margin:0 0 10px">${stamped?`借閱章第 ${nSt()} 格。`:''}${mode==='makeup'?`用掉 1 張補領券，還有 ${tickets()} 張。`:''}</p>`;
+  if(newMs.length){const m=newMs[newMs.length-1];h+=`<p style="margin:8px 0 0;color:var(--red)">解鎖：${esc(m.name)}</p><div class="ovteam" id="ovTeam"></div>`}
+  if(newTk)h+=`<p style="margin:8px 0 0;color:var(--red)">蓋滿 ${nSt()} 格，${newMs.length?'另外':''}送你 1 張補領券。</p>`;
+  if(!newMs.length&&!newTk){const nm=nextMs();if(nm&&!quiet)h+=`<p class="muted" style="margin:0">再蓋 ${nm.n-nSt()} 格，解鎖${esc(nm.name)}。</p>`}
+  h+=`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="ovOk">${mode==='makeup'?'回檔案庫':'好'}</button>${mode!=='makeup'?'<button class="btn ghost" id="ovLib">看我的檔案庫</button>':''}</div>`;
+  $('ovBox').innerHTML=h;$('ov').hidden=false;
+  if(stamped)SFX.stamp();
+  if(newMs.length){setTimeout(()=>SFX.unlock(),500);const t=$('ovTeam');CAPS.forEach(w=>t.appendChild(sprite(w,76,'happy')))}
+  $('ovOk').focus();
+  $('ovOk').onclick=()=>{$('ov').hidden=true;show(mode==='makeup'?'lib':'home')};
+  if($('ovLib'))$('ovLib').onclick=()=>{$('ov').hidden=true;show('lib')}}
+
+function toast(t){const e=document.createElement('div');e.setAttribute('role','status');e.textContent=t;e.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:80;background:#17121f;color:#fff;border:3px solid #f4e64b;padding:8px 14px;max-width:90%;font-size:15px';document.body.appendChild(e);setTimeout(()=>e.remove(),4200)}
+
+/* ---------- 聲音開關 ---------- */
+function sndLabel(){$('sndBtn').textContent='聲音：'+(S.snd?'開':'關');$('sndBtn').setAttribute('aria-pressed',S.snd?'true':'false')}
+$('sndBtn').onclick=()=>{S.snd=!S.snd;save();sndLabel();if(S.snd)SFX.click()};sndLabel();
+if(SOLEMN){document.body.classList.add('solemn');$('sndBtn').disabled=true;$('sndBtn').textContent='今天不放音效'}
+
+/* ---------- 預覽模式（網址加 ?d=2027-02-28） ---------- */
+if(PREVIEW){const b=$('prevBar');b.hidden=false;const go=n=>{const u=new URL(location.href);u.searchParams.set('d',dstr(dnum(TODAY)+n));u.searchParams.delete('reset');location.href=u};
+  b.innerHTML=`<span>預覽模式：${TODAY}（進度另外存，不影響正式紀錄）</span><button id="pv1">◀ 前一天</button><button id="pv2">後一天 ▶</button><button id="pv3">清空預覽進度</button>`;
+  $('pv1').onclick=()=>go(-1);$('pv2').onclick=()=>go(1);$('pv3').onclick=()=>{const u=new URL(location.href);u.searchParams.set('reset','1');location.href=u}}
+
+show('home',true);
+})();
+</script>
+</body>
+</html>
