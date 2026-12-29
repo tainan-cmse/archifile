@@ -78,7 +78,7 @@
   for (var j = 0; j < MS.length; j++) if (n < MS[j].n) { next = MS[j]; break; }
   if (next) nx = '借閱章 <b>' + n + '</b> 格，再 <b>' + (next.n - n) + '</b> 格解鎖' + next.name + '。';
   else nx = '借閱章 <b>' + n + '</b> 格，隊長配件都解鎖了。';
-  if (next && !SOL) nx += '<span>漏掉一天也不會歸零。</span>';
+  if (next && !SOL) nx += '<span>漏掉一天也不會怎樣，我們會默默等你。</span>';
 
   var box = document.createElement('div');
   box.className = 'dly' + (SOL ? ' sol' : '');

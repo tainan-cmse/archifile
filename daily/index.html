@@ -176,6 +176,22 @@ footer a{color:#e9e2ff}
   .cardhead h2{font-size:21px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ewen 12-30「每天版那邊又太清楚了。像素感回增 3%」：按鈕、分頁、小標題、標籤用像素字，內文維持黑體加一點硬邊陰影（和像素版首頁同一個配方）。
+   像素字是 12 點點陣，只在螢幕整數倍時銳利：2 倍螢幕用 6 的倍數，3 倍螢幕用 4 的倍數。 */
+:root{--pS:18px;--pM:18px;--pL:24px}
+@media (min-resolution:2.5dppx){:root{--pS:16px;--pM:20px;--pL:24px}}
+.btn,.panel button,.sec,.bub .who,.tag,.ovbox h3{font-family:var(--px);font-weight:400;-webkit-font-smoothing:none;letter-spacing:.04em}
+.btn,.panel button{font-size:var(--pS)}
+.sec{font-size:var(--pM)}
+.sec small{font-family:var(--tx);font-weight:500;-webkit-font-smoothing:auto;letter-spacing:0}
+.bub .who,.tag{font-size:12px}
+.ovbox h3{font-size:var(--pL)}
+.view{text-shadow:1px 1px 0 rgba(40,24,10,.12)}
+.panel .l2{display:inline-block}.panel .l2.v{margin-left:.4em}
+@media(max-width:420px){.panel button{padding:2px}.panel .l2{display:block}.panel .l2.v{margin-left:0}}
+@media(max-width:420px){.today{grid-template-columns:84px minmax(0,1fr);gap:10px}.today .env{height:100px}.today h2{font-size:19px;text-wrap:balance}.today .btn{white-space:nowrap}.team figcaption{font-size:13px;white-space:nowrap}.item{gap:6px;padding:6px 8px}.item .btn{padding:4px 8px;min-height:40px}.today .btn{padding:6px 10px}}
+@media(max-width:380px){.team canvas{width:56px;height:56px}}
 </style>
 </head>
 <body>
@@ -194,6 +210,7 @@ footer a{color:#e9e2ff}
         <h2 class="sec">借閱章卡 <small id="cardNo"></small></h2>
         <div class="scard" id="scard"></div>
         <div class="goal" id="goal"></div>
+        <p class="muted" style="margin:8px 0 0">漏掉一天也不會怎樣，我們會默默等你。</p>
       </div>
     </section>
 
@@ -213,21 +230,21 @@ footer a{color:#e9e2ff}
         <h2 class="sec">隊長換裝室</h2>
         <div class="team" id="team"></div>
         <div class="items" id="items"></div>
-        <p class="muted" style="margin:10px 0 0">蓋滿 3、7、14 格就能解鎖配件。<br>漏掉一天也不會歸零。</p>
+        <p class="muted" style="margin:10px 0 0">蓋滿 3、7、14 格就能解鎖配件。<br>漏掉一天也不會怎樣，我們會默默等你。</p>
       </div>
     </section>
   </main></div>
   <nav class="panel" aria-label="切換畫面">
-    <button data-go="home">今日一檔</button>
-    <button data-go="lib">我的檔案庫</button>
-    <button data-go="room">隊長換裝室</button>
-    <button id="sndBtn" aria-pressed="true">聲音：開</button>
+    <button data-go="home"><span class="l2">今日</span><span class="l2">一檔</span></button>
+    <button data-go="lib"><span class="l2">我的</span><span class="l2">檔案庫</span></button>
+    <button data-go="room"><span class="l2">隊長</span><span class="l2">換裝室</span></button>
+    <button id="sndBtn" aria-pressed="true"><span class="l2">音效</span><span class="l2 v">開</span></button>
   </nav>
 </div>
 
 <p class="note">這裡的檔案都是真的國家檔案，取自<b>檔案體驗箱箱一「抽屜圖錄卡」</b>，案名、檔號、來源和說明照卡片原文。<br>
 進度只存在這台裝置的瀏覽器裡，不用帳號；清除瀏覽器資料或換裝置，進度會重新開始。</p>
-<footer><a href="../arcade/">去玩像素版問答大挑戰</a><a href="../">檔案國家隊線上任務首頁</a></footer>
+<footer><a href="arcade-trial/">去玩像素版問答大挑戰（試玩首頁）</a><a href="../">檔案國家隊線上任務首頁</a></footer>
 
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="ovbox" id="ovBox"></div></div>
 <div class="zoom" id="zoom" hidden><img id="zoomImg" alt=""></div>
@@ -285,11 +302,50 @@ function wearList(who){const a=[];if(S.wear.badge&&unlocked('badge'))a.push('bad
   if(SOLEMN)return [];return a}
 
 /* ---------- 聲音 ---------- */
-let AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
-function tone(f,d,type='square',v=.05,t0=0,f2){const a=ac();if(!a||!S.snd||SOLEMN)return;const t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}
-const SFX={click:()=>tone(660,.05),ok:()=>{tone(784,.09);tone(1047,.12,'square',.05,.09)},ng:()=>tone(196,.18,'square',.04),
-  stamp:()=>{tone(110,.12,'triangle',.12,0,60);tone(1319,.08,'square',.04,.14);tone(1760,.12,'square',.04,.22)},
-  unlock:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.1,'square',.05,i*.1))}};
+/* 音效：全部用 Web Audio 現場合成，不另載音檔。紙張、信封、印章的聲音用雜訊濾波做，提示音用三角波和方波。 */
+let AC=null,MG=null,NZ=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();const c=AC.createDynamicsCompressor();MG=AC.createGain();MG.gain.value=.9;MG.connect(c);c.connect(AC.destination)}catch(e){AC=null}}
+  if(AC&&AC.state==='suspended'&&AC.resume)AC.resume().catch(()=>{});return AC}
+function mute(){return !S.snd||SOLEMN}
+function tone(f,d,type='square',v=.08,t0=0,f2){const a=ac();if(!a||mute())return;const t=a.currentTime+.02+t0,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MG);o.start(t);o.stop(t+d+.03)}
+function noise(d,v=.3,t0=0,o={}){const a=ac();if(!a||mute())return;if(!NZ){NZ=a.createBuffer(1,a.sampleRate,a.sampleRate);const c=NZ.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}
+  const t=a.currentTime+.02+t0,src=a.createBufferSource(),g=a.createGain();src.buffer=NZ;let n=src;
+  const F=(type,f,f2,q)=>{const b=a.createBiquadFilter();b.type=type;b.frequency.setValueAtTime(f,t);if(f2)b.frequency.exponentialRampToValueAtTime(f2,t+d);if(q)b.Q.value=q;n.connect(b);n=b};
+  if(o.bp)F('bandpass',o.bp,o.bp2,o.q||1.4);if(o.lp)F('lowpass',o.lp,o.lp2);if(o.hp)F('highpass',o.hp);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+(o.att||.008));g.gain.exponentialRampToValueAtTime(.0001,t+d);n.connect(g);g.connect(MG);src.start(t,Math.random()*.4);src.stop(t+d+.03)}
+const SFX={
+  /* 一般按鈕：木頭小敲 */
+  click:()=>{tone(1400,.05,'triangle',.38,0,700);noise(.025,.16,0,{hp:2500})},
+  /* 切換分頁：翻紙 */
+  tab:()=>{noise(.16,.9,0,{bp:700,bp2:3200,att:.04});tone(1760,.04,'triangle',.14,.1)},
+  /* 回上一頁：紙往回收 */
+  back:()=>{noise(.14,.85,0,{bp:3000,bp2:800,att:.03})},
+  /* 拆信封：三下撕紙，再叮咚 */
+  open:()=>{noise(.06,.34,0,{bp:2400,bp2:5200});noise(.08,.34,.07,{bp:2000,bp2:4600});noise(.12,.3,.16,{bp:1700,bp2:3800});
+    tone(1568,.22,'triangle',.22,.34);tone(2093,.38,'triangle',.18,.46)},
+  /* 看照片：相機快門 */
+  zoom:()=>{noise(.03,.13,0,{hp:3000});noise(.05,.1,.07,{hp:1800});tone(2400,.02,'square',.04,0)},
+  zoomOut:()=>{noise(.1,.6,0,{bp:2600,bp2:900})},
+  /* 答對：鈴聲琶音；政治檔案只響一聲 */
+  ok:(quiet)=>{if(quiet){tone(1319,.45,'triangle',.2);return}
+    [1047,1319,1568,2093].forEach((f,i)=>{tone(f,.22,'triangle',.22,i*.07);tone(f/2,.08,'square',.035,i*.07)})},
+  /* 答錯：低低兩聲，不刺耳 */
+  ng:()=>{tone(330,.12,'triangle',.28,0,300);tone(247,.24,'triangle',.28,.13,220)},
+  /* 蓋章：咚一下，再兩聲亮音；政治檔案只留咚 */
+  stamp:(quiet)=>{tone(150,.2,'sine',.7,0,45);noise(.1,.8,0,{lp:900});noise(.035,.22,.015,{hp:2500});
+    if(!quiet){tone(1319,.08,'square',.05,.28);tone(1760,.16,'square',.05,.36)}},
+  /* 解鎖配件：小號角 */
+  unlock:()=>{[523,659,784].forEach((f,i)=>tone(f,.11,'square',.07,i*.11));
+    [1047,1319,1568].forEach(f=>tone(f,.6,'triangle',.13,.36));tone(262,.6,'triangle',.22,.36)},
+  /* 拿到補領券：清脆一聲 */
+  ticket:()=>{tone(2349,.5,'sine',.32);tone(3136,.4,'sine',.16,.05)},
+  /* 換裝：穿上往上跳、脫下往下 */
+  wearOn:()=>{tone(400,.1,'square',.07,0,1000);tone(1500,.07,'triangle',.22,.1)},
+  wearOff:()=>{tone(900,.14,'square',.3,0,350)},
+  nope:()=>{tone(392,.1,'triangle',.22);tone(392,.12,'triangle',.18,.14)}};
+/* 手機（尤其 iPhone）要在第一次點擊時把聲音打開 */
+['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,()=>{const a=ac();if(a&&a.createBuffer){try{const b=a.createBuffer(1,1,22050),x=a.createBufferSource();x.buffer=b;x.connect(a.destination);x.start(0)}catch(e){}}},{once:true,capture:true}));
 
 /* ---------- 像素隊長（照 arcade/index.html 的畫法，外圍多留 2 格放配件） ---------- */
 const O='#1b1714';
@@ -380,10 +436,10 @@ const b4={home(){
    <div><div class="muted">今日一檔 ・ ${md(TODAY)}</div><h2>${doneToday()?esc(TF.title):'一份新的國家檔案'}</h2>
    <div style="margin:2px 0 10px">${catTag(TF.cat)}${got&&!doneToday()?'<span class="tag">檔案庫裡已經有了</span>':''}</div>
    <button class="btn ${doneToday()?'ghost':SOLEMN?'':'red'}" id="openToday">${doneToday()?'再看一次':'打開今天的檔案'}</button></div>`;
-  $('openToday').onclick=()=>{SFX.click();openCard(TID,doneToday()?'review':'today')};
+  $('openToday').onclick=()=>{doneToday()?SFX.tab():SFX.open();openCard(TID,doneToday()?'review':'today')};
   /* 章卡：每張 14 格 */
   const n=nSt(),page=n?Math.floor((n-1)/14):0,base=page*14;
-  $('cardNo').textContent=`第 ${page+1} 張・漏掉一天不會歸零`;
+  $('cardNo').textContent=`第 ${page+1} 張`;
   let h='';for(let i=0;i<14;i++){const k=base+i,on=k<n,m=MS.find(x=>x.n===k+1),tk=!m&&(k+1)%7===0;
     h+=`<div class="slot${on?' on':''}${m||tk?' ms':''}${on&&k===n-1&&justStamped?' new':''}" title="${m?'第 '+m.n+' 格解鎖'+m.name:tk?'第 '+(k+1)+' 格送一張補領券':''}">${on?`<i>${md(S.stamps[k])}</i>`:k+1}${m||tk?'<canvas class="gift spr" data-k="'+(m?m.k:'tk')+'" width="26" height="26"></canvas>':''}</div>`}
   $('scard').innerHTML=h;justStamped=false;
@@ -404,9 +460,9 @@ lib(){hud();const got=S.got,ms=new Set(missed()),n=Object.keys(got).length;
       else h+=`<button class="tile" disabled><span class="no">${f.id}</span><span class="im"><span class="qm">？</span></span><span class="lab">還沒輪到</span><span class="st">&nbsp;</span></button>`}
     h+='</div></div>'}
   $('libGroups').innerHTML=h;
-  $('libGroups').querySelectorAll('.tile[data-id]').forEach(b=>b.onclick=()=>{SFX.click();const id=+b.dataset.id;
-    if(b.dataset.miss){if(tickets())openCard(id,'makeup');else toast('補領券用完了。每蓋滿 7 格章送一張，這份檔案 21 天後也會再輪到。')}
-    else openCard(id,'review')})},
+  $('libGroups').querySelectorAll('.tile[data-id]').forEach(b=>b.onclick=()=>{const id=+b.dataset.id;
+    if(b.dataset.miss){if(tickets()){SFX.open();openCard(id,'makeup')}else{SFX.nope();toast('補領券用完了。每蓋滿 7 格章送一張，這份檔案 21 天後也會再輪到。')}}
+    else{SFX.tab();openCard(id,'review')}})},
 room(){hud();const t=$('team');t.innerHTML='';
   CAPS.forEach(w=>{const f=document.createElement('figure');f.appendChild(sprite(w,112,SOLEMN?'calm':'idle'));f.insertAdjacentHTML('beforeend',`<figcaption>${ROLE[w]}${unlocked('tool')?`<small>${TOOLNAME[w]}</small>`:''}</figcaption>`);t.appendChild(f)});
   const it=$('items');it.innerHTML='';
@@ -415,7 +471,7 @@ room(){hud();const t=$('team');t.innerHTML='';
   rows.forEach(r=>{const d=document.createElement('div');d.className='item';d.appendChild(itemIcon(r.icon||r.k,r.k==='tool'?'box3':'box1'));
     d.insertAdjacentHTML('beforeend',`<div class="nm">${esc(r.name)}<small>${r.ok?esc(r.sub):'蓋滿 '+r.need+' 格解鎖（還差 '+(r.need-nSt())+' 格）'}</small></div>`);
     const b=document.createElement('button');b.className='sw';if(!r.ok||SOLEMN){b.disabled=true;b.textContent=SOLEMN?'今天不換裝':'未解鎖'}else{b.setAttribute('aria-pressed',S.wear[r.k]?'true':'false');b.textContent=S.wear[r.k]?'穿著中':'已脫下';
-      b.onclick=()=>{S.wear[r.k]=!S.wear[r.k];save();SFX.click();b4.room()}}
+      b.onclick=()=>{S.wear[r.k]=!S.wear[r.k];save();S.wear[r.k]?SFX.wearOn():SFX.wearOff();b4.room()}}
     d.appendChild(b);it.appendChild(d)});
   if(SOLEMN)it.insertAdjacentHTML('afterbegin','<p class="muted" style="margin:0">今天是和平紀念日，隊長們不換裝。</p>')}
 };
@@ -449,17 +505,17 @@ function openCard(id,mode){const from=cur==='card'?'home':cur;const f=BYID[id],t
    `<div class="q"><div class="qt">${esc(f.q.t)}</div><div class="opts" id="opts">${o.map((x,i)=>`<button class="opt" data-ok="${x.ok?1:0}"><span class="k">${'ABC'[i]}</span><span>${esc(x.x)}</span></button>`).join('')}</div><div class="qmsg" id="qmsg" aria-live="polite"></div></div>`}`;
   show('card');
   const hc=$('cardHost');adopt(hc,HOST,host);if(!solemnFile)setTimeout(()=>{if(hc._expr==='talk')setExpr(hc,'idle')},2000);
-  $('back').onclick=()=>{SFX.click();show(from)};
-  $('ph').onclick=()=>{$('zoomImg').src=`img/c${t}.jpg`;$('zoomImg').alt=f.title;$('zoom').hidden=false};
+  $('back').onclick=()=>{SFX.back();show(from)};
+  $('ph').onclick=()=>{SFX.zoom();$('zoomImg').src=`img/c${t}.jpg`;$('zoomImg').alt=f.title;$('zoom').hidden=false};
   if(mode==='review')return;
   let tries=0;
   $('opts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ac();
-    if(b.dataset.ok==='1'){b.classList.add('ok');$('opts').querySelectorAll('.opt').forEach(x=>x.disabled=true);SFX.ok();setExpr(hc,solemnFile?'calm':'happy',1500);
+    if(b.dataset.ok==='1'){b.classList.add('ok');$('opts').querySelectorAll('.opt').forEach(x=>x.disabled=true);SFX.ok(solemnFile);setExpr(hc,solemnFile?'calm':'happy',1500);
       $('qmsg').textContent=solemnFile?'答對了。':'答對了。';setTimeout(()=>collect(id,mode,tries),solemnFile?500:700)}
     else{tries++;b.classList.add('ng');b.disabled=true;SFX.ng();setExpr(hc,solemnFile?'calm':'shock',900);$('qmsg').textContent='再想想。'+f.hint;
       const m=f.hint.match(/第(一|二|三)句/);if(m){const el=$('lead').children['一二三'.indexOf(m[1])];el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');el.scrollIntoView({block:'center',behavior:'smooth'})}}})}
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{SFX.click();show(b.dataset.go)});
-$('zoom').onclick=()=>$('zoom').hidden=true;
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{SFX.tab();show(b.dataset.go)});
+$('zoom').onclick=()=>{SFX.zoomOut();$('zoom').hidden=true};
 
 /* ---------- 收進檔案庫、蓋章 ---------- */
 function collect(id,mode,tries){const before=new Set(MS.filter(m=>nSt()>=m.n).map(m=>m.k)),tkBefore=Math.floor(nSt()/7);
@@ -479,18 +535,18 @@ function collect(id,mode,tries){const before=new Set(MS.filter(m=>nSt()>=m.n).ma
   if(!newMs.length&&!newTk){const nm=nextMs();if(nm&&!quiet)h+=`<p class="muted" style="margin:0">再蓋 ${nm.n-nSt()} 格，解鎖${esc(nm.name)}。</p>`}
   h+=`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="ovOk">${mode==='makeup'?'回檔案庫':'好'}</button>${mode!=='makeup'?'<button class="btn ghost" id="ovLib">看我的檔案庫</button>':''}</div>`;
   $('ovBox').innerHTML=h;$('ov').hidden=false;
-  if(stamped)SFX.stamp();
-  if(newMs.length){setTimeout(()=>SFX.unlock(),500);const t=$('ovTeam');CAPS.forEach(w=>t.appendChild(sprite(w,84,'happy')))}
+  if(stamped)SFX.stamp(quiet);if(newTk)setTimeout(()=>SFX.ticket(),newMs.length?1300:700);
+  if(newMs.length){if(!quiet)setTimeout(()=>SFX.unlock(),500);const t=$('ovTeam');CAPS.forEach(w=>t.appendChild(sprite(w,84,'happy')))}
   $('ovOk').focus();
-  $('ovOk').onclick=()=>{$('ov').hidden=true;show(mode==='makeup'?'lib':'home')};
-  if($('ovLib'))$('ovLib').onclick=()=>{$('ov').hidden=true;show('lib')}}
+  $('ovOk').onclick=()=>{SFX.click();$('ov').hidden=true;show(mode==='makeup'?'lib':'home')};
+  if($('ovLib'))$('ovLib').onclick=()=>{SFX.tab();$('ov').hidden=true;show('lib')}}
 
 function toast(t){const e=document.createElement('div');e.setAttribute('role','status');e.textContent=t;e.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:80;background:#17121f;color:#fff;border:3px solid #f4e64b;padding:8px 14px;max-width:90%;font-size:15px';document.body.appendChild(e);setTimeout(()=>e.remove(),4200)}
 
 /* ---------- 聲音開關 ---------- */
-function sndLabel(){$('sndBtn').textContent='聲音：'+(S.snd?'開':'關');$('sndBtn').setAttribute('aria-pressed',S.snd?'true':'false')}
+function sndLabel(){$('sndBtn').innerHTML='<span class="l2">音效</span><span class="l2 v">'+(S.snd?'開':'關')+'</span>';$('sndBtn').setAttribute('aria-label','音效'+(S.snd?'開':'關'));$('sndBtn').setAttribute('aria-pressed',S.snd?'true':'false')}
 $('sndBtn').onclick=()=>{S.snd=!S.snd;save();sndLabel();if(S.snd)SFX.click()};sndLabel();
-if(SOLEMN){document.body.classList.add('solemn');$('sndBtn').disabled=true;$('sndBtn').textContent='今天不放音效'}
+if(SOLEMN){document.body.classList.add('solemn');$('sndBtn').disabled=true;$('sndBtn').innerHTML='<span class="l2">今天</span><span class="l2">不放音效</span>'}
 
 /* ---------- 預覽模式（網址加 ?d=2027-02-28） ---------- */
 if(PREVIEW){const b=$('prevBar');b.hidden=false;const go=n=>{const u=new URL(location.href);u.searchParams.set('d',dstr(dnum(TODAY)+n));u.searchParams.delete('reset');location.href=u};
