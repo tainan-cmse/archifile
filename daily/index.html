@@ -14,7 +14,7 @@
   --tx:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--night);background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.5px),radial-gradient(rgba(244,230,75,.12) 1px,transparent 1.5px);background-size:23px 23px,37px 37px;background-position:0 0,11px 17px;
+body{text-wrap:pretty;background:var(--night);background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.5px),radial-gradient(rgba(244,230,75,.12) 1px,transparent 1.5px);background-size:23px 23px,37px 37px;background-position:0 0,11px 17px;
   color:var(--ink);font:500 16px/1.65 var(--tx);overflow-x:clip;padding:12px 10px 28px}
 h1,h2,h3,b,strong{font-weight:500}
 .px{font-family:var(--px);font-weight:400;-webkit-font-smoothing:none;letter-spacing:.04em}
@@ -371,8 +371,8 @@ const b4={home(){
   $('hostName').textContent=ROLE[HOST];
   const first=nSt()===0&&!doneToday();
   let say=first?'每天這裡會送來一份真的國家檔案。看三句導讀、答對一題，就能收進你的檔案庫，也能在借閱章卡上蓋一格章。'
-    :doneToday()?(PREVIEW?'今天的檔案收好了。下一份明天送到。':`今天的檔案收好了。下一份在 <span id="cd"></span> 後送到。`)
-    :HD&&!SOLEMN?HD.say:'今天的檔案送到了，一起打開看看。';
+    :doneToday()?(PREVIEW?'今天的檔案收好了。<br>下一份明天送到。':`今天的檔案收好了。<br>下一份在 <span id="cd"></span> 後送到。`)
+    :HD&&!SOLEMN?HD.say:'今天的檔案送到了，<br>一起打開看看。';
   if(SOLEMN&&!doneToday())say='今天的檔案，請慢慢看。';
   $('hostSay').innerHTML=say;tick();
   const got=S.got[TID];
