@@ -15,7 +15,9 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--night);background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.5px),radial-gradient(rgba(244,230,75,.12) 1px,transparent 1.5px);background-size:23px 23px,37px 37px;background-position:0 0,11px 17px;
-  color:var(--ink);font:16px/1.6 var(--px);overflow-x:clip;padding:12px 10px 28px;-webkit-font-smoothing:none}
+  color:var(--ink);font:500 16px/1.65 var(--tx);overflow-x:clip;padding:12px 10px 28px}
+h1,h2,h3,b,strong{font-weight:500}
+.px{font-family:var(--px);font-weight:400;-webkit-font-smoothing:none;letter-spacing:.04em}
 body.solemn{background:#3a3a40;background-image:none}
 p,li,dd,.lead div{text-wrap:pretty}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -27,15 +29,15 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .mq::before,.mq::after{content:"";position:absolute;left:0;right:0;height:6px;background:radial-gradient(circle,#fff 2px,var(--red) 2.5px) 0 0/16px 6px;animation:lights 1s steps(2) infinite}
 .mq::before{top:0}.mq::after{bottom:0;animation-delay:.5s}
 @keyframes lights{50%{filter:hue-rotate(90deg) brightness(1.4)}}
-.mq h1{margin:2px 0 0;font-size:clamp(28px,6vw,42px);line-height:1.1;color:var(--red);text-shadow:3px 3px 0 #000,-1px -1px 0 #000;letter-spacing:.08em;font-weight:400}
-.mq small{display:block;font-size:12px;letter-spacing:.3em;color:#000}
+.mq h1{font-family:var(--px);-webkit-font-smoothing:none;margin:2px 0 0;font-size:36px;line-height:1.1;color:var(--red);text-shadow:3px 3px 0 #000,-1px -1px 0 #000;letter-spacing:.08em;font-weight:400}
+.mq small{display:block;font-family:var(--px);-webkit-font-smoothing:none;font-size:12px;letter-spacing:.3em;color:#000}
 .solemn .mq{background:#e8e6e0}.solemn .mq::before,.solemn .mq::after{display:none}.solemn .mq h1{color:#3a3a40;text-shadow:none}
 /* screen */
 .bezel{margin-top:10px;background:#000;border-radius:14px;padding:10px}
 .screen{position:relative;min-height:520px;background:var(--paper);background-image:radial-gradient(rgba(27,23,20,.10) 1px,transparent 1.4px);background-size:6px 6px;border-radius:10px;overflow:hidden;padding:0 14px 18px}
 .solemn .screen{background-color:#eeece8}
 .hud{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;margin:0 -14px 14px;padding:8px 14px;font-size:14px}
-.hud b{color:var(--yellow);font-weight:400}
+.hud b{color:var(--yellow);font-weight:500}
 .view[hidden]{display:none}
 .prev{background:#2f6fb0;color:#fff;margin:-14px -14px 12px;padding:6px 14px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .prev button{background:#fff;color:var(--ink);border:2px solid var(--ink);padding:0 8px;min-height:32px}
@@ -49,7 +51,7 @@ canvas.spr{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 .bob{animation:bob 1.6s steps(2) infinite}@keyframes bob{50%{transform:translateY(-4px)}}
 .solemn .bob{animation:none}
 .panelbox{background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px 14px;margin-top:14px}
-.sec{font-size:18px;margin:0 0 8px;font-weight:400;display:flex;align-items:center;gap:8px}
+.sec{font-size:18px;margin:0 0 8px;font-weight:500;display:flex;align-items:center;gap:8px}
 .sec small{font-size:13px;color:var(--muted)}
 .muted{color:var(--muted);font-size:13px}
 /* host + bubble */
@@ -66,31 +68,31 @@ canvas.spr{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 .today{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
 .env{position:relative;height:140px;background:#d8b87a;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:grid;place-items:center;overflow:hidden}
 .env::before{content:"";position:absolute;left:0;right:0;top:0;height:56px;background:#c9a56a;clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:0}
-.env b{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;background:var(--red);border:3px solid var(--ink);color:#fff;display:grid;place-items:center;font-weight:400;font-size:15px;margin-top:20px}
+.env b{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;background:var(--red);border:3px solid var(--ink);color:#fff;display:grid;place-items:center;font-weight:500;font-size:15px;margin-top:20px}
 .env img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .env .ok{position:absolute;right:4px;bottom:4px;z-index:2;background:#fff;border:3px solid var(--red);color:var(--red);padding:0 4px;font-size:13px;transform:rotate(-10deg)}
-.today h2{margin:0 0 2px;font-size:21px;font-weight:400;line-height:1.35}
-.tag{display:inline-block;border:2px solid var(--ink);padding:0 6px;font-size:12px;line-height:1.6;margin-right:4px}
+.today h2{margin:0 0 2px;font-size:21px;font-weight:500;line-height:1.35}
+.tag{display:inline-block;border:2px solid var(--ink);padding:0 6px;font-size:13px;line-height:1.6;margin-right:4px}
 /* stamp card */
 .scard{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:470px}
 .slot{position:relative;aspect-ratio:1;border:2px dashed #b9ad95;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#b9ad95;background:#fffdf6}
 .slot.on{border:3px solid var(--red);color:var(--red);background:#fff;transform:rotate(-8deg)}
-.slot.on i{font-style:normal;font-size:11px;line-height:1.1;text-align:center}
+.slot.on i{font-style:normal;font-size:12px;line-height:1.1;text-align:center;letter-spacing:-.02em}
 .slot.ms{border-color:var(--gold);border-style:solid}
-.slot .gift{position:absolute;right:-6px;top:-8px;width:26px;height:26px}
+.slot .gift{position:absolute;right:-13px;top:-15px;width:26px;height:26px;z-index:1}
 .slot.new{animation:stampin .6s steps(4)}
 @keyframes stampin{0%{transform:scale(2.2) rotate(-20deg);opacity:0}60%{transform:scale(.9) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
 .goal{margin-top:10px;font-size:15px}
-.goal b{color:var(--red);font-weight:400}
+.goal b{color:var(--red);font-weight:500}
 /* card view */
 .cardhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:4px 0 8px}
-.cardhead h2{flex-basis:100%;margin:2px 0 0;font-size:24px;font-weight:400;line-height:1.3}
+.cardhead h2{flex-basis:100%;margin:2px 0 0;font-size:24px;font-weight:500;line-height:1.3}
 .photo{display:block;width:100%;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:6px;cursor:zoom-in}
 .photo img{display:block;width:100%;max-height:58svh;object-fit:contain;background:#f3efe4}
 .cap{font-size:13px;color:var(--muted);margin-top:8px}
 .lead{margin-top:14px;display:grid;gap:8px}
-.lead div{background:#fff;border:3px solid var(--ink);padding:8px 12px 8px 40px;position:relative;font-family:var(--tx);font-size:16px;line-height:1.75;animation:li .4s steps(3) both}
-.lead div::before{content:attr(data-n);position:absolute;left:8px;top:8px;width:22px;height:22px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--px);font-size:13px}
+.lead div{background:#fff;border:3px solid var(--ink);padding:8px 12px 8px 40px;position:relative;font-size:17px;line-height:1.75;animation:li .4s steps(3) both}
+.lead div::before{content:attr(data-n);position:absolute;left:8px;top:8px;width:22px;height:22px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px}
 .lead div:nth-child(2){animation-delay:.15s}.lead div:nth-child(3){animation-delay:.3s}
 .lead div.flash{animation:fl 1s steps(2) 3;background:#fffbd0}
 @keyframes li{from{opacity:0;transform:translateY(6px)}}
@@ -115,12 +117,12 @@ details.orig dt{color:var(--muted)}details.orig dd{margin:0;overflow-wrap:anywhe
 .ov[hidden]{display:none}
 .ovbox{max-width:440px;width:100%;background:var(--paper);border:4px solid var(--ink);box-shadow:8px 8px 0 #000;padding:18px 16px 16px;text-align:center;animation:pop .45s steps(4)}
 @keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
-.ovbox h3{margin:0 0 8px;font-size:24px;font-weight:400;color:var(--red)}
+.ovbox h3{margin:0 0 8px;font-size:24px;font-weight:500;color:var(--red)}
 .solemn .ovbox h3{color:var(--ink)}
-.bigstamp{display:inline-grid;place-items:center;width:120px;height:120px;border:6px solid var(--red);border-radius:50%;color:var(--red);font-size:20px;line-height:1.2;transform:rotate(-12deg);background:#fff;margin:6px 0 10px;animation:stampin .7s steps(4)}
+.bigstamp{display:inline-grid;place-items:center;width:120px;height:120px;border:6px solid var(--red);border-radius:50%;color:var(--red);font-size:24px;line-height:1.2;transform:rotate(-12deg);background:#fff;margin:6px 0 10px;animation:stampin .7s steps(4)}
 .solemn .bigstamp{border-color:#5b5b63;color:#5b5b63;animation:none}
 .ovteam{display:flex;justify-content:center;gap:4px;margin:6px 0 4px}
-.ovteam canvas{width:76px;height:76px}
+.ovteam canvas{width:84px;height:84px}
 .zoom{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.9);overflow:auto;cursor:zoom-out;display:grid;place-items:center;padding:10px}
 .zoom[hidden]{display:none}
 .zoom img{max-width:100%;height:auto;image-rendering:auto}
@@ -134,7 +136,7 @@ details.orig dt{color:var(--muted)}details.orig dd{margin:0;overflow-wrap:anywhe
 .tile .im img{width:100%;height:100%;object-fit:cover}
 .tile .im .qm{font-size:34px;color:#b9ad95}
 .tile.miss .im img{filter:grayscale(1) brightness(.6) blur(2px)}
-.tile .no{position:absolute;left:4px;top:4px;background:var(--ink);color:#fff;font-size:11px;padding:0 4px;z-index:1}
+.tile .no{position:absolute;left:4px;top:4px;background:var(--ink);color:#fff;font-size:12px;padding:0 4px;z-index:1}
 .tile .lab{min-height:2.7em}
 .tile .st{font-size:12px;color:var(--muted)}
 .tile.miss .st{color:var(--red)}
@@ -143,12 +145,12 @@ details.orig dt{color:var(--muted)}details.orig dd{margin:0;overflow-wrap:anywhe
 /* dressing room */
 .team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:end}
 .team figure{margin:0;text-align:center}
-.team canvas{width:100%;max-width:128px;height:auto;aspect-ratio:1;margin:0 auto}
+.team canvas{width:112px;height:112px;margin:0 auto}
 .team figcaption{font-size:14px}
 .team figcaption small{display:block;color:var(--muted);font-size:12px}
 .items{display:grid;gap:8px;margin-top:12px}
 .item{display:flex;align-items:center;gap:10px;background:var(--paper2);border:3px solid var(--ink);padding:6px 10px;min-height:54px}
-.item canvas{width:40px;height:40px;flex:none}
+.item canvas{width:56px;height:56px;flex:none}
 .item .nm{flex:1;line-height:1.4}
 .item .nm small{display:block;color:var(--muted);font-size:12px}
 .sw{min-width:76px;min-height:40px;border:3px solid var(--ink);background:#fff;font-size:15px}
@@ -160,13 +162,16 @@ details.orig dt{color:var(--muted)}details.orig dd{margin:0;overflow-wrap:anywhe
 .panel button{min-height:52px;background:#0e0a16;color:var(--yellow);border:2px solid var(--yellow);font-size:15px;line-height:1.3;padding:4px}
 .panel button[aria-current="page"]{background:var(--yellow);color:var(--ink)}
 .note{max-width:760px;margin:14px auto 0;color:#e9e2ff;font-size:13px;line-height:1.8;padding:0 6px;text-shadow:1px 1px 0 rgba(0,0,0,.55)}
-.note b{color:var(--yellow);font-weight:400}
+.note b{color:var(--yellow);font-weight:500}
 .note a{color:var(--yellow)}
 footer{max-width:760px;margin:10px auto 0;display:flex;flex-wrap:wrap;gap:6px 16px;color:#e9e2ff;font-size:13px;padding:0 6px}
 footer a{color:#e9e2ff}
 @media(max-width:560px){
   .today{grid-template-columns:96px minmax(0,1fr)}.env{height:118px}
-  .stage canvas{width:92px;height:92px}
+  .stage canvas{width:84px;height:84px}
+  .team canvas{width:84px;height:84px}
+  .mq h1{font-size:24px}
+  .ovteam canvas{width:56px;height:56px}
   .panel button{font-size:14px}
   .cardhead h2{font-size:21px}
 }
@@ -208,7 +213,7 @@ footer a{color:#e9e2ff}
         <h2 class="sec">隊長換裝室</h2>
         <div class="team" id="team"></div>
         <div class="items" id="items"></div>
-        <p class="muted" style="margin:10px 0 0">蓋滿 3、7、14 格章就能解鎖配件。漏掉一天不會歸零，章只會越蓋越多。</p>
+        <p class="muted" style="margin:10px 0 0">蓋滿 3、7、14 格就能解鎖配件。<br>漏掉一天也不會歸零。</p>
       </div>
     </section>
   </main></div>
@@ -239,7 +244,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const CAPS=['box1','box2','box3','box4'];
 const ROLE={box1:'徵集隊長',box2:'保存隊長',box3:'修護隊長',box4:'應用隊長'};
 const TOOLNAME={box1:'放大鏡',box2:'溫濕度計',box3:'修護毛刷',box4:'平板電腦'};
-const MS=[{n:3,k:'badge',name:'隊徽',sub:'四位隊長胸前的金色隊徽'},{n:7,k:'cap',name:'國家隊帽',sub:'黃色隊帽'},{n:14,k:'tool',name:'隊長專屬道具',sub:'放大鏡、溫濕度計、修護毛刷、平板電腦'}];
+const MS=[{n:3,k:'badge',name:'隊徽',sub:'別在胸前的金色隊徽'},{n:7,k:'cap',name:'國家隊帽',sub:'四人同款黃色隊帽'},{n:14,k:'tool',name:'隊長專屬道具',sub:'每位隊長各有一件'}];
 const LOOKNAME={party:'元旦派對帽',lunar:'新春毛帽',balloon:'兒童節氣球',medal:'國際檔案日獎章',pomelo:'中秋柚子帽'};
 
 /* ---------- 日期（一律用臺北時間） ---------- */
@@ -466,7 +471,7 @@ function collect(id,mode,tries){const before=new Set(MS.filter(m=>nSt()>=m.n).ma
   try{if(window.ARCHI&&!PREVIEW)ARCHI.log('collect',{id,mode,stamps:nSt(),streak:streak(),tries,lib:Object.keys(S.got).length})}catch(e){}
   const quiet=BYID[id].cat==='pol'||SOLEMN;
   let h=`<h3 id="ovT">${quiet?'已收進你的檔案庫':'收進檔案庫了'}</h3>
-    <div class="bigstamp">${stamped?'借閱章<br>'+md(TODAY):'補收<br>完成'}</div>
+    <div class="bigstamp px">${stamped?'借閱章<br>'+md(TODAY):'補收<br>完成'}</div>
     <p style="margin:0 0 4px">${esc(BYID[id].title)}${was?'（之前收過，這次複習）':''}</p>
     <p class="muted" style="margin:0 0 10px">${stamped?`借閱章第 ${nSt()} 格。`:''}${mode==='makeup'?`用掉 1 張補領券，還有 ${tickets()} 張。`:''}</p>`;
   if(newMs.length){const m=newMs[newMs.length-1];h+=`<p style="margin:8px 0 0;color:var(--red)">解鎖：${esc(m.name)}</p><div class="ovteam" id="ovTeam"></div>`}
@@ -475,7 +480,7 @@ function collect(id,mode,tries){const before=new Set(MS.filter(m=>nSt()>=m.n).ma
   h+=`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="ovOk">${mode==='makeup'?'回檔案庫':'好'}</button>${mode!=='makeup'?'<button class="btn ghost" id="ovLib">看我的檔案庫</button>':''}</div>`;
   $('ovBox').innerHTML=h;$('ov').hidden=false;
   if(stamped)SFX.stamp();
-  if(newMs.length){setTimeout(()=>SFX.unlock(),500);const t=$('ovTeam');CAPS.forEach(w=>t.appendChild(sprite(w,76,'happy')))}
+  if(newMs.length){setTimeout(()=>SFX.unlock(),500);const t=$('ovTeam');CAPS.forEach(w=>t.appendChild(sprite(w,84,'happy')))}
   $('ovOk').focus();
   $('ovOk').onclick=()=>{$('ov').hidden=true;show(mode==='makeup'?'lib':'home')};
   if($('ovLib'))$('ovLib').onclick=()=>{$('ov').hidden=true;show('lib')}}
@@ -492,7 +497,7 @@ if(PREVIEW){const b=$('prevBar');b.hidden=false;const go=n=>{const u=new URL(loc
   b.innerHTML=`<span>預覽模式：${TODAY}（進度另外存，不影響正式紀錄）</span><button id="pv1">◀ 前一天</button><button id="pv2">後一天 ▶</button><button id="pv3">清空預覽進度</button>`;
   $('pv1').onclick=()=>go(-1);$('pv2').onclick=()=>go(1);$('pv3').onclick=()=>{const u=new URL(location.href);u.searchParams.set('reset','1');location.href=u}}
 
-show('home',true);
+(function(){var h=location.hash.slice(1);show(h==='lib'||h==='room'?h:'home',true)})();
 })();
 </script>
 </body>

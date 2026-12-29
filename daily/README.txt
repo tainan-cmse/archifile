@@ -22,3 +22,12 @@
 四、進度和統計
   - 進度只存在玩家這台裝置的瀏覽器（localStorage），不用帳號。
   - 用網站共用的 collect.js 匿名記錄「開啟」和「收進檔案庫」次數（頁面代號 daily），不含姓名。
+
+【首頁的「今日一檔」入口條（12-30 試玩）】
+- 試玩網址：https://tainan-cmse.github.io/archifile/daily/arcade-trial/
+  這頁是像素版首頁 arcade/index.html 的複本，只多一行 <base href="../../arcade/"> 和頁尾兩支 script；正式版 arcade/ 沒有動。
+- 入口條程式：daily/badge.js（只讀每日一檔的進度，不寫入）。顯示今天日期、今天蓋章了沒、最近 7 天的章、再幾格解鎖配件；228 當天是灰色安靜版。
+- 要放進正式首頁時，在 arcade/index.html 的 </body> 前加這兩行即可：
+  <script src="../daily/files.js"></script>
+  <script src="../daily/badge.js"></script>
+- 預覽某一天：網址後面加 ?d=2027-01-10（讀預覽用的進度，和每日一檔頁的 ?d= 共用）。
