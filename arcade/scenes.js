@@ -1,8 +1,7 @@
 /* 檔案國家隊：場景、題目小圖、日期時間天氣
  * - 每個關卡有自己的像素場景（大廳、收件、庫房、修護室、閱覽室、總決賽）
- * - 天色跟著裝置時間，天氣跟著玩家所在地（Open-Meteo，免金鑰）；不允許定位就用新北市林口（國家檔案館所在地）
+ * - 天色跟著裝置時間；天氣和溫度一律用新北市林口（國家檔案館所在地，Open-Meteo，免金鑰），不問玩家位置
  * - 題目小圖：questions.js 每題的 pic 欄位；沒寫 pic 時依說明文字的關鍵字自動配圖
- * - 位置只用來向 Open-Meteo 查天氣，不存、不傳到別處
  */
 (function(){
 const PAL={k:'#1b1714',w:'#ffffff',p:'#f3ead3',P:'#e2c98f',y:'#f4e64b',Y:'#e0a82e',r:'#d2392b',R:'#8e2018',b:'#2f5fb0',l:'#7fb6e0',c:'#bfe9f5',
@@ -122,16 +121,8 @@ async function fetchWx(lat,lon,here){try{const u=`https://api.open-meteo.com/v1/
 function useTaipei(){return fetchWx(TAIPEI.lat,TAIPEI.lon,false)}
 function locate(){return new Promise(res=>{if(!navigator.geolocation)return res(null);
   navigator.geolocation.getCurrentPosition(p=>res(p.coords),()=>res(null),{enableHighAccuracy:false,maximumAge:30*60e3,timeout:12000})})}
-async function weather(friendly,noAsk){if(wxBusy)return;if(WX.t&&Date.now()-WX.t<30*60e3&&!(WX.soft&&!noAsk))return;wxBusy=true;
-  try{let st=null;try{st=localStorage.getItem(GEO_KEY)}catch(e){}
-    let perm=null;try{if(navigator.permissions)perm=(await navigator.permissions.query({name:'geolocation'})).state}catch(e){}
-    let co=null;
-    if(perm==='granted'||(perm==null&&st==='ok'))co=await locate();
-    else if(noAsk&&perm!=='denied'&&st==null){await useTaipei();WX.soft=true;return}
-    else if(perm!=='denied'&&st==null&&!asked){asked=true;friendly&&friendly('卷卷想看看你那裡今天的天氣，手機會問一次能不能用位置。不想給也沒關係，就看林口的天氣（國家檔案館在新北市林口）。');
-      co=await locate();try{localStorage.setItem(GEO_KEY,co?'ok':'no')}catch(e){}}
-    WX.soft=false;if(co)await fetchWx(co.latitude,co.longitude,true);else await useTaipei()}
-  finally{wxBusy=false}}
+async function weather(friendly,noAsk){if(wxBusy)return;if(WX.t&&Date.now()-WX.t<30*60e3)return;wxBusy=true;
+  try{await useTaipei()}finally{wxBusy=false}}  // 12-30 ewen：一律顯示林口
 
 /* ---------- 場景 ---------- */
 const SKY={dawn:['#7d8fc9','#f3b38a','#fbd9a0'],day:['#4f9fe0','#86c3ee','#c3e6fa'],dusk:['#5b4a8c','#e2795a','#f6b86b'],twi:['#2c2f6b','#5b4a8c','#b0708a'],night:['#0d1230','#18204a','#263063']};
