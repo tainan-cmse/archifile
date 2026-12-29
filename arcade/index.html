@@ -382,6 +382,19 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
 .tframe.nogl #tZoom{background:transparent;cursor:default;z-index:1}.twhy{position:absolute;right:6px;bottom:6px;left:110px;z-index:7;display:flex;align-items:center;gap:6px;padding:3px 4px 3px 8px;background:var(--ink);color:#fff;font-size:13px;line-height:1.3}.twhy[hidden]{display:none}.twhy span{flex:1;min-width:0;overflow-wrap:anywhere}@media(max-width:640px){.twhy{left:66px;font-size:12px}}.twhy button{flex:none;font-family:var(--px);font-size:14px;min-height:30px;padding:2px 8px;background:var(--yellow);color:var(--ink);border:2px solid #fff;cursor:pointer;white-space:nowrap}.tframe.nogl .ttag,.tframe.nogl .tcap{z-index:6}
 #tZoom img{max-width:100%;max-height:100%;border:3px solid var(--paper2);background:#fff}
 @media(max-width:640px){.tcap canvas{width:54px;height:54px}.thint{display:none}.tst button{font-size:14px;min-height:34px;padding:2px 6px}.tbar .btn{font-size:15px}.tnav .btn{font-size:15px;padding:2px 4px}.tdlg .txt{font-size:17px;line-height:1.6}.tframe{min-height:150px}.ttabs button{font-size:14px;min-height:30px}}
+
+/* 12-30 ewen「像素比例再少一點，字有點太糊」「大約清楚個 5%」：
+   像素字是 12 點的點陣，只有在螢幕上剛好整數倍時才銳利：2 倍螢幕（Mac、多數平板）用 6 的倍數，3 倍螢幕（多數手機）用 4 的倍數。
+   中間字級的像素字一律對齊到這些字級；最小的說明字改回清楚的黑體。 */
+:root{--pS:18px;--pM:18px;--pD:18px;--pL:24px}
+@media (min-resolution:2.5dppx){:root{--pS:16px;--pM:20px;--pD:20px;--pL:24px}}
+.dlg .who,.opt .k,.node .lab,.tagline,.bcard .bn,.ws h3,.tourbar .tl,.logo span{font-size:var(--pM)}
+.btn,.mapbar .btn,.sys button,.bubble,.stagewrap .prog,.card .kick,.tbar .btn,.topt .btn,.tnav .btn,.tourbar .btn{font-size:var(--pS)}
+.dlg .txt{font-size:var(--pD)}
+.press,.note h2{font-size:var(--pL)}
+.mq small,#v-title .tiny,.qcard .src,.scnhud,.stagewrap .scnhud,.thint,.ttag,.tst button,.ttabs button{font-family:var(--tx);font-weight:500;-webkit-font-smoothing:auto;letter-spacing:.02em}
+.mq small{font-size:12px}
+@media(max-width:640px){.qscene .bubble{font-size:var(--pS)}}
 </style>
 </head>
 <body>
@@ -398,7 +411,7 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
         <button class="btn" id="bStart" data-primary>投幣開始 ▶</button>
         <button class="btn ghost" id="bResume" hidden>繼續上次進度</button>
       </div>
-      <p class="tiny">CREDIT 03 ・ 題目來自檔案體驗箱四箱展板</p>
+      <p class="tiny">CREDIT 03 ・ <span style="display:inline-block">題目來自檔案體驗箱四箱展板</span></p>
     </section>
 
     <section class="view" id="v-chat" hidden>
@@ -483,6 +496,7 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
 <script src="minigames.js"></script>
 <script src="buddies.js"></script>
 <script src="scenes.js?v=2"></script>
+<script src="hud.js?v=1230"></script>
 <script src="tours.js?v=6"></script>
 <script>
 (()=>{
@@ -900,7 +914,7 @@ async function storyTalk(cast,lines,def){for(const l of lines){const o=typeof l=
 
 /* ---------- title ---------- */
 function title(){show('title');setTimeout(titleScene,0);const lu=$('lineup');lu.innerHTML='';['box1','box2','guide','player','box3','box4'].forEach((w,i)=>{const cv=sprite(w,72);cv.classList.add('bob');cv.style.animationDelay=(i*.2)+'s';lu.appendChild(cv)});
-  $('tagline').textContent=ST.name+'：'+ST.tagline;
+  {const tg=$('tagline');tg.textContent='';[ST.name+'：',ST.tagline].forEach(x=>{const sp=document.createElement('span');sp.style.display='inline-block';sp.textContent=x;tg.appendChild(sp)})}
   $('bResume').hidden=!(S.place||S.partner)}
 $('bStart').onclick=()=>{ac();SFX.coin();setTimeout(()=>bgm('map'),400);intro()};
 $('bResume').onclick=()=>{ac();SFX.click();bgm('map');openMap()};
@@ -1409,5 +1423,7 @@ document.querySelectorAll('#tourBar [data-tour]').forEach(b=>b.onclick=()=>{SFX.
 title();
 })();
 </script>
+<script src="../daily/files.js?v=1230"></script>
+<script src="../daily/badge.js?v=1230"></script>
 </body>
 </html>

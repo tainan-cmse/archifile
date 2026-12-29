@@ -1,5 +1,5 @@
-/* 試玩首頁：畫面角落的日期、時間、天氣改可愛版（ewen 12-30：日期是小月曆、時鐘是小時鐘、文字串一樣要在）
- * 不改 arcade/scenes.js，只在試玩頁把 SCN.Scene 的 hudText 換掉。
+/* 畫面角落的日期、時間、天氣改可愛版（ewen 12-30：日期是小月曆、時鐘是小時鐘、文字串一樣要在）
+ * 放在 scenes.js 後面載入，把 SCN.Scene 的 hudText 換掉；scenes.js 本身不用改。
  * 小圖都是 12×12 的像素圖，畫成 2 倍（24px）才會銳利。
  */
 (function () {
@@ -96,7 +96,7 @@
     var dt = e.d, WX = SCN.WX;
     var date = (dt.getFullYear() - 1911) + '.' + pad(dt.getMonth() + 1) + '.' + pad(dt.getDate()) + '（' + WK[dt.getDay()] + '）';
     var tm = pad(dt.getHours()) + ':' + pad(dt.getMinutes());
-    var temp = WX.temp != null ? Math.round(WX.temp) + '°' + (WX.place ? ' ' + WX.place : '') : '';
+    var temp = WX.temp != null ? Math.round(WX.temp) + '°' + (WX.place ? ' ' + WX.place : WX.here ? ' 所在地' : '') : '';
     var night = e.ph === 'night' || e.ph === 'twi';
     var key = date + tm + temp + e.k + night;
     if (this._h === key) return; this._h = key;
