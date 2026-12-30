@@ -1368,7 +1368,7 @@ function worksheet(){
 /* ---------- 隊長帶你看箱子（文字在 tours.js，3D 在 tour/boxN/） ---------- */
 const TOUR=window.TOUR_DATA||null;
 let TV={box:null,k:0,tab:0,ready:false,q:null,tm:null};
-const TVER='4';/* 換了 tour/ 的檔案就把這個數字加一，手機才不會用到舊的快取 */
+const TVER='5';/* 換了 tour/ 的檔案就把這個數字加一，手機才不會用到舊的快取 */
 const tFall=(auto,why)=>{TV.nogl=true;TV.auto=auto;$('tFrame').classList.add('nogl');const w=$('tWhy');w.querySelector('span').textContent='3D 沒開成'+(why?'：'+why:'')+'，先看圖版圖';w.hidden=false;tPicShow()};
 const tLoad=src=>{clearTimeout(TV.lt);TV.ready=false;TV.loaded=false;TV.nogl=false;TV.auto=false;$('tFrame').classList.remove('nogl');$('tWhy').hidden=true;$('tZoom').hidden=true;$('tIf').src=src;TV.lt=setTimeout(()=>{if(!TV.loaded&&!TV.nogl)tFall(true,'載入太久')},12000)};
 function tPost(m){const w=$('tIf').contentWindow;if(TV.ready&&w)w.postMessage(m,'*');else TV.q=m}
