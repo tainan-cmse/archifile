@@ -234,21 +234,22 @@ footer a{color:#e9e2ff}
 .newsdesk{margin-top:14px}
 .tvset{background:linear-gradient(#8a5a33,#6d4426);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:12px 12px 10px}
 .crt{position:relative;border-radius:18px/14px;overflow:hidden;border:4px solid #1b130d;box-shadow:inset 0 0 0 2px #3a2a1c}
-.studio{position:relative;display:flex;flex-direction:column;min-height:260px;background:
-  linear-gradient(#0c1d57,#10287a 55%,#0c1d57),#10287a}
-.studio::before{content:"";position:absolute;inset:0;background:
-  repeating-linear-gradient(90deg,transparent 0 23px,rgba(90,150,255,.55) 23px 25px),
-  repeating-linear-gradient(0deg,transparent 0 23px,rgba(90,150,255,.55) 23px 25px);opacity:.55}
+.studio{position:relative;display:flex;flex-direction:column;min-height:260px;background:linear-gradient(#f7ec6a,#f4e64b 45%,#ecd33f)}
+.studio::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(214,150,30,.5) 1.5px,transparent 2px) 0 0/8px 8px}
 .studio>*{position:relative}
 .studio .say{margin:10px 10px 0;background:#0b0b10;border:3px solid var(--red);box-shadow:0 0 0 2px #000,inset 0 0 0 2px #5a1a14;border-radius:6px;padding:8px 10px;min-height:5.6em;color:#fff;font:15px/1.6 var(--tx);font-weight:500;text-decoration:none;display:block}
 .studio .say b{display:inline-block;color:var(--yellow);font-weight:500;margin-right:6px}
 .studio .say .cur{display:inline-block;width:.55em;height:1em;background:#fff;vertical-align:-2px;margin-left:2px;animation:airblink .8s steps(2) infinite}
-.studio .clock{flex:1;display:grid;place-items:center;align-content:center;gap:2px;padding:8px 6px;color:#f2f2f2;text-shadow:2px 2px 0 #000;text-align:center}
+.studio .clock{flex:1;display:grid;place-items:center;align-content:center;gap:2px;padding:8px 6px;color:var(--ink);text-shadow:2px 2px 0 #fffbd0;text-align:center}
 .studio .clock .d{font:var(--pS)/1.3 var(--px);-webkit-font-smoothing:none}
 .studio .clock .d span{display:inline-block;white-space:nowrap;margin:0 .3em}
 .studio .clock .t{font:var(--pL)/1.1 var(--px);-webkit-font-smoothing:none;letter-spacing:.04em}
 .studio .bench{height:116px;display:flex;justify-content:space-around;align-items:flex-end;padding:0 8%}
 .studio .bench canvas{width:112px;height:112px}
+.studio .pic{width:70px;height:70px;margin-bottom:44px;background:#fff8e2;border:3px solid var(--ink);box-shadow:3px 3px 0 rgba(23,18,31,.35);display:grid;place-items:center}
+.studio .pic canvas{width:64px;height:64px;image-rendering:pixelated}
+.studio .pic.flip{animation:tvflip .3s steps(3)}
+@keyframes tvflip{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
 .studio .desk{position:relative;height:44px;background:linear-gradient(#e8e8ec,#bdbdc6);border-top:3px solid #000;display:grid;place-items:center;font:var(--pS)/1 var(--px);color:#13606a;-webkit-font-smoothing:none;margin-top:-38px;box-shadow:inset 0 3px 0 #fff}
 .studio .desk small{font:12px/1 var(--tx);color:#555;margin-left:8px}
 .studio .air{position:absolute;right:8px;top:50%;transform:translateY(-50%);color:#fff;font:11px/1.5 var(--tx);font-weight:500;background:#000;border:2px solid #000;padding:0 5px}
@@ -263,10 +264,21 @@ footer a{color:#e9e2ff}
 .tvctl .dots i{width:8px;height:8px;border-radius:50%;background:#3a2414;border:1px solid #000}
 .tvctl .dots i.on{background:#7cff6b}
 .newsdesk .more{display:inline-block;margin-top:8px;font-size:13px;color:var(--ink)}
-.newsdesk.quiet .tvset{background:linear-gradient(#77706a,#5d5751)}.newsdesk.quiet .studio{filter:grayscale(.6)}
-@media(max-width:420px){.studio{min-height:250px}.studio .say{font-size:14px;min-height:6.4em}.studio .bench{height:88px;padding:0 4%}.studio .bench canvas{width:84px;height:84px}.studio .desk{height:36px;margin-top:-28px;justify-items:start;padding-left:12px}.studio .desk small{display:none}.tvctl .dots{display:none}}
+.newsdesk.quiet .tvset{background:linear-gradient(#77706a,#5d5751)}.newsdesk.quiet .studio{filter:grayscale(.85)}
+@media(max-width:420px){.studio{min-height:250px}.studio .say{font-size:14px;min-height:6.4em}.studio .bench{height:88px;padding:0 4%}.studio .bench canvas{width:84px;height:84px}.studio .pic{width:54px;height:54px;margin-bottom:34px}.studio .pic canvas{width:48px;height:48px}.studio .desk{height:36px;margin-top:-28px;justify-items:start;padding-left:12px}.studio .desk small{display:none}.tvctl .dots{display:none}}
 .newsdesk .sec{flex-wrap:wrap;row-gap:0}.newsdesk .sec>span{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.studio .air::before,.studio .say .cur{animation:none}}
+
+/* 限定造型收藏 */
+.shelf{display:grid;gap:8px}
+.lk{display:flex;align-items:center;gap:10px;background:var(--paper2);border:3px dashed #b9ad95;padding:6px 10px;min-height:54px}
+.lk.own{border:3px solid var(--ink);background:#fffbe0}
+.lk .ic canvas{width:56px;height:56px;display:block}
+.lk .nm{flex:1;line-height:1.4;min-width:0}
+.lk .nm small{display:block;color:var(--muted);font-size:12px}
+.lk .bt{display:flex;flex-direction:column;gap:4px}
+.lk .sw{min-width:72px;min-height:34px;font-size:14px}
+.lk .brag{background:var(--yellow)}
 </style>
 </head>
 <body>
@@ -306,6 +318,7 @@ footer a{color:#e9e2ff}
         <h2 class="sec">隊長換裝室</h2>
         <div class="team" id="team"></div>
         <div class="items" id="items"></div>
+        <div id="lookShelf"></div>
         <p class="muted" style="margin:10px 0 0">蓋滿 3、7、14 格就能解鎖配件。<br>漏掉一天也不會怎樣，我們會默默等你。</p>
       </div>
     </section>
@@ -359,19 +372,24 @@ const md=ds=>{const [,m,d]=ds.split('-');return (+m)+'/'+(+d)};
 /* ---------- 進度 ---------- */
 const KEY=PREVIEW?'archidaily_preview_v1':'archidaily_v1';
 if(PREVIEW&&qs.has('reset'))try{localStorage.removeItem(KEY)}catch(e){}
-function blank(){return {first:TODAY,stamps:[],got:{},used:0,wear:{badge:true,cap:true,tool:true,look:true},snd:true}}
+function blank(){return {first:TODAY,stamps:[],got:{},used:0,wear:{badge:true,cap:true,tool:true,look:true},snd:true,looks:{},wearLook:''}}
 let S;try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||'null')||{})}catch(e){S=blank()}
 if(S.first>TODAY)S.first=TODAY;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(!S.looks)S.looks={};
+/* 限定造型收藏：節日當天打開每日一檔就收進來（之後在換裝室隨時能穿，也能存成炫耀卡） */
+let NEWLOOK=false;const LOOKKEY=HD&&HD.look&&!(HD&&HD.solemn)?HD.look+'@'+TODAY.slice(0,4):null;
+if(LOOKKEY&&!S.looks[LOOKKEY]){S.looks[LOOKKEY]={d:TODAY,h:HD.name};NEWLOOK=true}
 save();
 const nSt=()=>S.stamps.length;
+const ownLook=k=>Object.keys(S.looks||{}).some(x=>x.split('@')[0]===k);
 const tickets=()=>Math.max(0,Math.floor(nSt()/7)-S.used);
 const unlocked=k=>{const m=MS.find(x=>x.k===k);return m&&nSt()>=m.n};
 const doneToday=()=>S.stamps.includes(TODAY);
 function streak(){const set=new Set(S.stamps);let d=dnum(TODAY);if(!set.has(TODAY))d--;let n=0;while(set.has(dstr(d))){n++;d--}return n}
 function missed(){const out=[],seen=new Set();for(let d=dnum(S.first);d<dnum(TODAY);d++){const id=fileOn(dstr(d));if(!S.got[id]&&!seen.has(id)){seen.add(id);out.push(id)}}return out}
 function wearList(who){const a=[];if(S.wear.badge&&unlocked('badge'))a.push('badge');
-  const look=HD&&HD.look&&S.wear.look?HD.look:null;
+  const look=HD&&HD.look&&S.wear.look?HD.look:(!(HD&&HD.look)&&S.wearLook&&ownLook(S.wearLook)?S.wearLook:null);
   if(look&&look!=='medal'&&look!=='balloon')a.push(look);else if(S.wear.cap&&unlocked('cap'))a.push('cap');
   if(look==='medal'||look==='balloon')a.push(look);
   if(S.wear.tool&&unlocked('tool'))a.push('tool');
@@ -522,6 +540,24 @@ function tipOn(ds){const k=dnum(ds)-dnum(EPOCH),fx=FACTS[ds.slice(5)];
 let NEWS=null;
 let NI=0,NT=null;
 function anchorsOn(ds){const R=rng(dnum(ds)*97+13),a=CAPS.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,2)}  // 每天隨機兩位隊長雙主播
+/* 新聞小圖：16×16 像素圖，依標題關鍵字挑一張 */
+const NPAL={k:'#17121f',w:'#ffffff',y:'#f4e64b',Y:'#e0a92a',r:'#d2392b',R:'#8e2018',b:'#3a8fd6',B:'#1f4f8a',g:'#3f9f5f',G:'#2a6b40',p:'#f6efdc',P:'#cdb98d',s:'#aab2bc',S:'#5b6470',o:'#c98a3b',O:'#8a5a2b'};
+const NICON={
+trophy:['................','...kkkkkkkkkk...','..kyyyyyyyyyyk..','.kkywyyyyyyYykk.','k.kywyyyyyyYyk.k','k.kyyyyyyyyYyk.k','.kkyyyyyyyyYykk.','...kyyyyyyYyk...','....kyyyyyYk....','.....kkyykk.....','.......yY.......','......kYYk......','.....kYYYYk.....','....kkkkkkkk....','....kOOOOOOk....','....kkkkkkkk....'],
+building:['................','.......kk.......','......kggk......','.....kgGggk.....','....kggggGgk....','..kkkkkkkkkkkk..','..krrkbbbbkrrk..','..kRRkbwbbkRRk..','..krrkbbbbkrrk..','..kRRkbbwbkRRk..','..krrkbbbbkrrk..','..kRRkbbbbkRRk..','..krrkbkkbkrrk..','..krrkbkkbkrrk..','.kkkkkkkkkkkkkk.','................'],
+pc:['................','..kkkkkkkkkkkk..','..kSSSSSSSSSSk..','..kSbbbbbbbbSk..','..kSbwbbbbbbSk..','..kSbbkbbkbbSk..','..kSbbkbbkbbSk..','..kSbbbbbbbbSk..','..kSbkbbbbkbSk..','..kSbbkkkkbbSk..','..kSSSSSSSSSSk..','..kkkkkkkkkkkk..','......kSSk......','....kkkkkkkk....','...ksssssssssk..','...kkkkkkkkkkk..'],
+frame:['................','.kkkkkkkkkkkkkk.','.koooooooooooOk.','.kokkkkkkkkkkOk.','.kokbbbbbbbyyOk.','.kokbbbbbbbyyOk.','.kokbbbbbbbbkOk.','.kokbbbgbbbbkOk.','.kokbbgGgbbbkOk.','.kokbgggGgbgkOk.','.kokggggggGGkOk.','.kokkkkkkkkkkOk.','.kOOOOOOOOOOOOk.','.kkkkkkkkkkkkkk.','................','................'],
+book:['................','................','..kkkkk..kkkkk..','.kwwwwwkkwwwwwk.','.kwkkkwkkwkkkwk.','.kwwwwwkkwwwwwk.','.kwkkkwkkwkkkwk.','.kwwwwwkkwwwwwk.','.kwkkkwkkwkkwwk.','.kwwwwwkkwwwwwk.','.kwwwwwkkwwwwwk.','.krrrrrkkrrrrrk.','..kkkkkkkkkkkk..','................','................','................'],
+mail:['................','................','................','.kkkkkkkkkkkkkk.','.kkppppppppppkk.','.kpkppppppppkpk.','.kppkppppppkppk.','.kpppkpprpkpppk.','.kppppkrrkppppk.','.kpppppkkpppppk.','.kppppppppppppk.','.kppppppppppppk.','.kkkkkkkkkkkkkk.','................','................','................'],
+doc:['................','...kkkkkkkkk....','...kppppppppkk..','...kpkkkkkppkpk.','...kppppppppkkk.','...kpkkkkkkkppk.','...kppppppppppk.','...kpkkkkkkkppk.','...kppppppppppk.','...kpkkkkkppppk.','...kppppppppppk.','...kppppppprrpk.','...kpppppprrrrk.','...kppppppprrpk.','...kkkkkkkkkkkk.','................'],
+vase:['................','.....kkkkkk.....','.....kbwwbk.....','......kbbk......','.....kbbbbk.....','....kbwbbbBk....','...kbwbbbbbBk...','...kbbbyybbBk...','...kbbyyyybBk...','...kbbbyybbBk...','....kbbbbbBk....','.....kbbbBk.....','.....kkkkkk.....','....kBBBBBBk....','....kkkkkkkk....','................'],
+tv:['................','.....k....k.....','......k..k......','.......kk.......','.kkkkkkkkkkkkkk.','.kookkkkkkkkook.','.kokssssssskook.','.koksswsssskOOk.','.kokssssssskook.','.kokssssssskOOk.','.kokssssssskook.','.kookkkkkkkkook.','.kkkkkkkkkkkkkk.','..kk........kk..','................','................'],
+box:['................','................','.kkkkkkkkkkkkkk.','.kPPPPPPPPPPPPk.','.kkkkkkkkkkkkkk.','..kooooooooook..','..koookkkkoook..','..kookwwwwkook..','..kookwkkwkook..','..kookwwwwkook..','..koookkkkoook..','..kooooooooook..','..kOOOOOOOOOOk..','..kkkkkkkkkkkk..','................','................']};
+function newsIcon(t){if(/AI|數位|電子|資訊|線上|網路|智慧/.test(t))return 'pc';if(/1987|影像|影片|倒帶|錄影|紀錄片/.test(t))return 'tv';if(/展覽|常設展|特展|策展|展示|展出/.test(t))return 'frame';
+  if(/故宮|文物|博物/.test(t))return 'vase';if(/獎|肯定|殊榮/.test(t))return 'trophy';if(/建築|檔案館|館舍/.test(t))return 'building';
+  if(/課程|講義|研習|教育|學習|講座|實習|營隊/.test(t))return 'book';if(/通知|公告|錄取|名單|招募/.test(t))return 'mail';return 'doc'}
+function drawIcon(cv,k){const g=cv.getContext('2d'),m=NICON[k]||NICON.doc;g.clearRect(0,0,16,16);
+  for(let y=0;y<16;y++)for(let x=0;x<16;x++){const c=m[y][x];if(c&&c!=='.'&&c!==' '&&NPAL[c]){g.fillStyle=NPAL[c];g.fillRect(x,y,1,1)}}}
 const WK='日一二三四五六';
 function newsHTML(){if(!NEWS||!NEWS.items||!NEWS.items.length)return '';
   const L=NEWS.items.slice(0,5);
@@ -529,7 +565,7 @@ function newsHTML(){if(!NEWS||!NEWS.items||!NEWS.items.length)return '';
    <div class="tvset"><div class="crt"><div class="studio">
      <a class="say" id="nwSay" target="_blank" rel="noopener" aria-live="polite"></a>
      <div class="clock"><span class="d" id="nwD"></span><span class="t" id="nwTm"></span></div>
-     <div class="bench"><canvas class="spr" id="anc1" width="84" height="84" aria-hidden="true"></canvas><canvas class="spr" id="anc2" width="84" height="84" aria-hidden="true"></canvas></div>
+     <div class="bench"><canvas class="spr" id="anc1" width="84" height="84" aria-hidden="true"></canvas><div class="pic" id="nwPicW"><canvas id="nwPic" width="16" height="16" aria-hidden="true"></canvas></div><canvas class="spr" id="anc2" width="84" height="84" aria-hidden="true"></canvas></div>
      <div class="desk"><span>檔案局新聞<small>國家發展委員會檔案管理局</small></span><span class="air">ON AIR</span></div>
    </div></div>
    <div class="tvctl"><button id="nwPrev" aria-label="上一則">◀</button><a class="go" id="nwGo" target="_blank" rel="noopener">看這則新聞 ↗</a><button id="nwNext" aria-label="下一則">▶</button><span class="dots">${['',...L].map((_,i)=>`<i data-i="${i}"></i>`).join('')}</span></div></div>
@@ -543,11 +579,12 @@ function newsWire(){const say=$('nwSay');if(!say)return;const L=NEWS.items.slice
     el.textContent=`${h<12?'上午':'下午'} ${h%12||12}時${String(m).padStart(2,'0')}分`};clk();
   const hr=new Date(Date.now()+8*36e5).getUTCHours(),hi=hr<11?'早安':hr<18?'午安':'晚安';
   const lines=[{who:0,t:SOLEMN?`這裡是檔案局新聞台。今天是和平紀念日，我們安靜地播報。`:`${hi}，這裡是檔案局新聞台。今天由我和${ROLE[AN[1]]}為你播報檔案局的最新消息。`,u:''}]
-    .concat(L.map((n,i)=>{const a=t-dnum(n.d),nw=a>=0&&a<=3;return {who:(i+1)%2,t:`${i===0?'第一則':'下一則'}${nw?'最新消息':'新聞'}，${+n.d.slice(5,7)} 月 ${+n.d.slice(8)} 日。${n.t}`,u:n.u}}));
+    .concat(L.map((n,i)=>{const a=t-dnum(n.d),nw=a>=0&&a<=3;return {who:(i+1)%2,t:`${i===0?'第一則':'下一則'}${nw?'最新消息':'新聞'}，${+n.d.slice(5,7)} 月 ${+n.d.slice(8)} 日。${n.t}`,u:n.u,raw:n.t}}));
   const go=$('nwGo'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const showN=(i,manual)=>{NI=mod(i,lines.length);const ln=lines[NI],cv=cvs[ln.who],other=cvs[1-ln.who];
     document.querySelectorAll('.tvctl .dots i').forEach(x=>x.classList.toggle('on',+x.dataset.i===NI));
     if(ln.u){say.href=ln.u;go.href=ln.u;go.removeAttribute('aria-disabled')}else{say.removeAttribute('href');go.removeAttribute('href');go.setAttribute('aria-disabled','true')}
+    const pw=$('nwPicW');drawIcon($('nwPic'),ln.u?newsIcon(ln.raw):'box');pw.classList.remove('flip');void pw.offsetWidth;pw.classList.add('flip');
     const head=`<b>${ROLE[AN[ln.who]]}</b>`;clearInterval(TYP);if(!SOLEMN)setExpr(other,'idle');
     if(RM){say.innerHTML=head+esc(ln.t);if(!SOLEMN)setExpr(cv,'talk',1600)}
     else{let k=0;if(!SOLEMN)setExpr(cv,'talk');TYP=setInterval(()=>{k+=2;if(k>=ln.t.length){k=ln.t.length;clearInterval(TYP);say.innerHTML=head+esc(ln.t);if(!SOLEMN)setExpr(cv,'idle');return}
@@ -565,7 +602,7 @@ function topic(){const box=$('topicBox');if(!box)return;const tp=SOLEMN?null:tip
 const b4={home(){
   hud();const r=$('homeRibbon');r.innerHTML='';
   if(SOLEMN)r.innerHTML=`<div class="ribbon quiet">${esc(HD.say)}</div>`;
-  else if(HD)r.innerHTML=HD.look?`<div class="ribbon">${esc(HD.name)}限定：${esc(LOOKNAME[HD.look]||'')}（換裝室可以關掉）</div>`:`<div class="ribbon">今天是${esc(HD.name)}</div>`;
+  else if(HD)r.innerHTML=HD.look?`<div class="ribbon">${esc(HD.name)}限定：${esc(LOOKNAME[HD.look]||'')}${NEWLOOK?'，已收進換裝室的限定造型收藏':'（收藏在換裝室）'}</div>`:`<div class="ribbon">今天是${esc(HD.name)}</div>`;
   if(OT){const y=+TODAY.slice(0,4)-OT.y;r.innerHTML+=`<div class="ribbon otd">${y} 年前的今天｜${esc(OT.t)}</div>`}
   const cv=$('hostCv');adopt(cv,HOST,SOLEMN?'calm':'talk');setTimeout(()=>{if(cv._expr==='talk')setExpr(cv,'idle')},2400);
   $('hostName').textContent=ROLE[HOST];
@@ -618,8 +655,48 @@ room(){hud();const t=$('team');t.innerHTML='';
     const b=document.createElement('button');b.className='sw';if(!r.ok||SOLEMN){b.disabled=true;b.textContent=SOLEMN?'今天不換裝':'未解鎖'}else{b.setAttribute('aria-pressed',S.wear[r.k]?'true':'false');b.textContent=S.wear[r.k]?'穿著中':'已脫下';
       b.onclick=()=>{S.wear[r.k]=!S.wear[r.k];save();S.wear[r.k]?SFX.wearOn():SFX.wearOff();b4.room()}}
     d.appendChild(b);it.appendChild(d)});
-  if(SOLEMN)it.insertAdjacentHTML('afterbegin','<p class="muted" style="margin:0">今天是和平紀念日，隊長們不換裝。</p>')}
+  if(SOLEMN)it.insertAdjacentHTML('afterbegin','<p class="muted" style="margin:0">今天是和平紀念日，隊長們不換裝。</p>');
+  lookShelf()}
 };
+/* ---------- 限定造型收藏 + 炫耀卡 ---------- */
+const LOOKS=[{k:'party',when:'1/1 元旦'},{k:'lunar',when:'春節'},{k:'balloon',when:'4/4 兒童節'},{k:'medal',when:'6/9 國際檔案日'},{k:'pomelo',when:'中秋節'}];
+function lookShelf(){const box=$('lookShelf');if(!box)return;const keys=Object.keys(S.looks||{}).sort((a,b)=>S.looks[a].d<S.looks[b].d?-1:1);
+  const got=new Set(keys.map(x=>x.split('@')[0]));
+  let h=`<h3 class="sec" style="margin-top:16px">限定造型收藏 <small>${got.size} / ${LOOKS.length} 種</small></h3><div class="shelf">`;
+  for(const L of LOOKS){const ks=keys.filter(x=>x.split('@')[0]===L.k),own=ks.length>0,on=S.wearLook===L.k&&!(HD&&HD.look);
+    h+=`<div class="lk${own?' own':''}" data-k="${L.k}"><div class="ic"></div><div class="nm">${esc(LOOKNAME[L.k])}<small>${own?ks.map(x=>S.looks[x].d.replace(/-/g,'.')).join('、')+' 收到':esc(L.when)+'當天打開就能收到'}</small></div>`+
+      (own?`<div class="bt"><button class="sw" data-wear="${L.k}" aria-pressed="${on}"${HD&&HD.look||SOLEMN?' disabled':''}>${on?'穿著中':'穿上'}</button><button class="sw brag" data-brag="${ks[ks.length-1]}">炫耀卡</button></div>`:'')+`</div>`}
+  h+=`</div><p class="muted" style="margin:6px 0 0">節日限定造型只有當天拿得到。收到以後，平常日子也能在這裡穿上。</p>`;
+  box.innerHTML=h;
+  box.querySelectorAll('.lk').forEach(el=>{const k=el.dataset.k,ic=itemIcon(k,'box1');if(!el.classList.contains('own'))ic.style.filter='brightness(0) opacity(.25)';el.querySelector('.ic').appendChild(ic)});
+  box.querySelectorAll('[data-wear]').forEach(b=>b.onclick=()=>{const k=b.dataset.wear;S.wearLook=S.wearLook===k?'':k;save();S.wearLook?SFX.wearOn():SFX.wearOff();b4.room()});
+  box.querySelectorAll('[data-brag]').forEach(b=>b.onclick=()=>{SFX.click();bragCard(b.dataset.brag)})}
+async function bragCard(key){const [k]=key.split('@'),rec=S.looks[key];if(!rec)return;
+  try{await document.fonts.load('48px "Fusion Pixel 12px Proportional Traditional Chinese"');await document.fonts.load('500 40px "Noto Sans TC"')}catch(e){}
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  g.fillStyle='#f4e64b';g.fillRect(0,0,W,H);g.fillStyle='rgba(214,150,30,.45)';for(let y=6;y<H;y+=18)for(let x=(y/18%2)*9+6;x<W;x+=18){g.beginPath();g.arc(x,y,3.2,0,7);g.fill()}
+  g.fillStyle='#17121f';g.fillRect(40,40,W-80,H-80);g.fillStyle='#fff8e2';g.fillRect(52,52,W-104,H-104);
+  const PX='"Fusion Pixel 12px Proportional Traditional Chinese","Noto Sans TC",sans-serif',TX='500 1px "Noto Sans TC","PingFang TC",sans-serif';
+  const T=(t,x,y,font,col,al)=>{g.font=font;g.fillStyle=col;g.textAlign=al||'center';g.fillText(t,x,y)};
+  g.textBaseline='alphabetic';
+  T('檔案國家隊・每日一檔',W/2,150,'48px '+PX,'#d2392b');
+  T('我收集到限定造型了',W/2,250,'72px '+PX,'#17121f');
+  g.fillStyle='#d2392b';g.fillRect(150,300,W-300,110);g.fillStyle='#17121f';g.fillRect(150,410,W-300,8);
+  T(LOOKNAME[k],W/2,378,'60px '+PX,'#ffffff');
+  const acc=['badge','cap','tool'].filter(a=>S.wear[a]&&unlocked(a));const sp=224;
+  CAPS.forEach((w,i)=>{const c=document.createElement('canvas');c.width=c.height=sp;const a=acc.filter(x=>!(x==='cap'&&k!=='medal'&&k!=='balloon'));a.push(k);drawCap(c,w,'happy',0,a);
+    g.imageSmoothingEnabled=false;g.drawImage(c,W/2-2*sp-30+i*(sp+20),470)});
+  T(`${rec.d.replace(/-/g,'.')}　${rec.h}當天才拿得到`,W/2,800,'500 40px "Noto Sans TC",sans-serif','#17121f');
+  const got=new Set(Object.keys(S.looks).map(x=>x.split('@')[0])).size;
+  const st=[nSt()?`借閱章 ${nSt()} 格`:'',Object.keys(S.got).length?`檔案庫 ${Object.keys(S.got).length} 份`:'',`限定造型 ${got} 種`].filter(Boolean).join('・');
+  T(st,W/2,870,'500 34px "Noto Sans TC",sans-serif','#6b6257');
+  g.fillStyle='#17121f';g.fillRect(140,940,W-280,4);
+  T('每天一份真的國家檔案，答對一題蓋一格章。',W/2,1030,'500 36px "Noto Sans TC",sans-serif','#17121f');
+  T('你也來收集看看',W/2,1090,'500 36px "Noto Sans TC",sans-serif','#17121f');
+  T('tainan-cmse.github.io/archifile/daily/',W/2,1200,'36px '+PX,'#d2392b');
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)return;const name=`archifile-daily-${k}-${rec.d}.png`;
+  try{const file=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'每日一檔 限定造型'});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}
 let justStamped=false;
 function giftIcon(cv,k){const c=cv.getContext('2d'),s=2;const P=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x*s,y*s,w*s,h*s)};
   if(k==='tk'){P(1,3,11,7,O);P(2,4,9,5,'#fff');P(2,4,9,1,'#3a8fd6');P(4,6,5,1,'#999');P(4,7,3,1,'#999')}

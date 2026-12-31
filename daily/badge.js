@@ -1,5 +1,5 @@
 /* 每日一檔入口條（試玩）
- * 放在頁面看板（.mq）下面，一進來就看到：今天的日期、今天蓋章了沒、最近 7 天的章、再幾格解鎖配件。
+ * 放在頁面看板（.mq）下面，一進來就看到：今天的日期、今天蓋章了沒、最近 7 天的章、再幾格解鎖配件，以及今日話題（隊長說的檔案小知識）。
  * 用法：先載入 files.js，再載入這支：
  *   <script src="../daily/files.js"></script><script src="../daily/badge.js"></script>
  * 進度讀的是每日一檔頁存在瀏覽器裡的紀錄（同一個網站共用），這支只讀不寫。
@@ -55,6 +55,12 @@
     '.dly-nx b{color:#d2392b;font-weight:500}' +
     '.dly-tag{display:inline-block;background:#d2392b;color:#fff;font-size:12px;padding:0 6px;margin-left:6px;vertical-align:2px}' +
     '.dly.sol .dly-wk i.now{background:#fff;border-color:#5b5b63;color:#3a3a40}.dly.sol .dly-env b{background:#8a8a90}.dly.sol{background:#eeece8}.dly.sol .dly-t{color:#3a3a40}.dly.sol .dly-go{background:#5b5b63}.dly.sol .dly-dot,.dly.sol .dly-wk i.now{animation:none}' +
+    '.dly-tp{display:flex;align-items:flex-end;gap:10px;margin-top:8px;padding-top:8px;border-top:2px dashed #c9bfa8}' +
+    '.dly-tp img{flex:none;width:56px;height:56px;image-rendering:pixelated}' +
+    '.dly-tpb{position:relative;flex:1;min-width:0;background:#fff;border:3px solid #17121f;padding:6px 10px;font-size:15px;line-height:1.6}' +
+    '.dly-tpb::before{content:"";position:absolute;left:-12px;bottom:12px;border:6px solid transparent;border-right-color:#17121f;border-right-width:9px}' +
+    '.dly-tpb .w{display:inline-block;background:#f4e64b;border:2px solid #17121f;padding:0 6px;font-size:13px;margin-right:6px}' +
+    '.dly-tpb .k{display:inline-block;white-space:nowrap;font-size:13px;color:#6b6257}.dly-tpb p{margin:3px 0 1px}.dly-tpb small{display:block;font-size:12px;color:#6b6257}' +
     '@keyframes dlyb{50%{opacity:.35}}' +
     '@media(max-width:560px){.dly-in{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"e h" "s s" "g g";row-gap:6px}.dly-h{align-self:center}.dly-go{justify-content:center}.dly-t{font-size:24px}.dly-wk i{width:28px;height:28px}}' +
     '@media(prefers-reduced-motion:reduce){.dly *{animation:none!important}}';
@@ -80,6 +86,20 @@
   else nx = '借閱章 <b>' + n + '</b> 格，隊長配件都解鎖了。';
   if (next && !SOL) nx += '<span>漏掉一天也不會怎樣，我們會默默等你。</span>';
 
+  /* 今日話題（和每日一檔首頁同一則）：四位隊長輪流說檔案小知識，紀念日換成當天的小知識；228 不放 */
+  var TIPS = window.DAILY_TIPS || null, FACTS = window.DAILY_DAY_FACTS || {}, CAPS = ['box1', 'box2', 'box3', 'box4'],
+      ROLE = { box1: '徵集隊長', box2: '保存隊長', box3: '修護隊長', box4: '應用隊長' };
+  function mod(a, b) { return ((a % b) + b) % b; }
+  var tip = null;
+  if (TIPS && !SOL) {
+    var kk = dnum(TODAY) - dnum(EPOCH), fx = FACTS[TODAY.slice(5)];
+    if (fx) tip = { who: fx.who, t: fx.t.replace('{N}', +TODAY.slice(0, 4) - fx.base), src: '資料：' + fx.src, kind: '今天是什麼日子' };
+    else { var who = CAPS[mod(kk, 4)], L = TIPS[who] || []; if (L.length) { var x = L[mod(Math.floor(kk / 4), L.length)]; tip = { who: who, t: x[1], src: '出自箱' + '一二三四'.charAt(CAPS.indexOf(who)) + ' ' + x[0] + ' 展板', kind: '檔案小知識' }; } }
+  }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var tipHTML = tip ? '<div class="dly-tp"><img src="' + DAILY + 'img/cap_' + tip.who + '.png" alt="" width="56" height="56">' +
+    '<div class="dly-tpb"><span class="w">' + ROLE[tip.who] + '</span><span class="k">今日話題・' + tip.kind + '</span><p>' + esc(tip.t) + '</p><small>' + esc(tip.src) + '</small></div></div>' : '';
+
   var box = document.createElement('div');
   box.className = 'dly' + (SOL ? ' sol' : '');
   box.setAttribute('role', 'region'); box.setAttribute('aria-label', '每日一檔');
@@ -90,7 +110,7 @@
       '<span class="dly-s">' + sub + '</span>' +
       '<span class="dly-go' + (done ? ' done' : '') + '">' + (done ? '看我的檔案庫' : first ? '開始收集 ▶' : '領今天的檔案 ▶') + '</span>' +
     '</a>' +
-    '<div class="dly-row"><span class="dly-wk" aria-label="最近 7 天的借閱章">' + wk + '</span><span class="dly-nx">' + nx + '</span></div>';
+    '<div class="dly-row"><span class="dly-wk" aria-label="最近 7 天的借閱章">' + wk + '</span><span class="dly-nx">' + nx + '</span></div>' + tipHTML;
   if (done) box.querySelector('.dly-in').href = href + '#lib';
 
   function mount() {
