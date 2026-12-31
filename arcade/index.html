@@ -395,6 +395,14 @@ body{font:500 17px/1.65 var(--tx);-webkit-font-smoothing:auto}
 .mq small,#v-title .tiny,.qcard .src,.scnhud,.stagewrap .scnhud,.thint,.ttag,.tst button,.ttabs button{font-family:var(--tx);font-weight:500;-webkit-font-smoothing:auto;letter-spacing:.02em}
 .mq small{font-size:12px}
 @media(max-width:640px){.qscene .bubble{font-size:var(--pS)}}
+
+/* 12-31 ewen「修好小手機的招牌」：小手機和矮螢幕筆電的首頁收緊間距，招牌上緣才不會被切掉。
+   safe center：萬一還是放不下，從上面排起，招牌一定完整。 */
+#v-title{justify-content:safe center}
+@media(max-width:640px),(max-height:900px){#v-title p{margin:0}#v-title{gap:10px}}
+@media(max-width:400px){#v-title{padding-bottom:42px}#v-title .logo{padding:10px 18px 7px}#v-title .tagline{font-size:16px;padding:2px 8px}#v-title .tiny{font-size:13px;padding:2px 8px}
+  #lineup{width:100%}#lineup canvas{width:min(50px,15.6%)!important;height:auto!important;aspect-ratio:1}}
+@media(max-width:350px){#v-title .tagline{font-size:14px;padding:2px 6px}}
 </style>
 </head>
 <body>
@@ -1422,7 +1430,7 @@ document.querySelectorAll('#tourBar [data-tour]').forEach(b=>b.onclick=()=>{SFX.
 title();
 })();
 </script>
-<script src="greetings.js?v=3"></script>
+<script src="greetings.js?v=4"></script>
 <script src="../daily/files.js?v=1230"></script>
 <script src="../daily/badge.js?v=1230"></script>
 </body>

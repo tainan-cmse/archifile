@@ -81,7 +81,8 @@
     '#fest.sol{background:#55555c;outline-color:#cfccc4}#fest.sol .ft{color:#fff}' +
     '#v-title.hasfest .press{display:none}' +
     '@media(min-width:641px) and (max-height:900px){#v-title.hasfest{gap:11px}#v-title.hasfest .tiny{display:none}}' + /* 矮螢幕筆電：收緊一點，招牌才不會被切到 */
-    '@media(max-width:640px){#fest{padding:12px 16px 11px;box-shadow:4px 4px 0 var(--ink)}#fest .ft{font-size:28px}#fest .fs{font-size:15px}#fest .fc{font-size:14px}#v-title.hasfest .tiny,#v-title.hasfest .tagline{display:none}}';
+    '@media(max-width:640px){#fest{padding:12px 16px 11px;box-shadow:4px 4px 0 var(--ink)}#fest .ft{font-size:28px}#fest .fs{font-size:15px}#fest .fc{font-size:14px}#v-title.hasfest .tiny,#v-title.hasfest .tagline{display:none}}' +
+    '@media(max-width:350px){#fest{padding:10px 12px}#fest .ft{font-size:22px}#fest .fc{font-size:13px;padding:1px 6px}}';
   document.head.appendChild(css);
 
   var box = document.createElement('div'); box.id = 'fest'; box.hidden = true; box.setAttribute('role', 'status');
