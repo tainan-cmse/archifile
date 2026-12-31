@@ -217,6 +217,28 @@ footer a{color:#e9e2ff}
 .solemn .tv,.tv.quiet{background:#3a3a40}
 .tv.quiet .tvbig{background:#5a5a62}
 @media(max-width:560px){.tvcap{width:84px;height:84px;right:-12px;bottom:-8px}.tvbar{padding-right:68px;gap:6px}.tvbar button{min-width:40px;padding:0 6px}.tvscr video::cue{font-size:14px}.tvbig{width:64px;height:64px;font-size:26px}}
+
+/* 今日話題：每天一則檔案小知識（四位隊長輪流）＋檔案局新聞專區最新消息 */
+.topic .tp{display:flex;align-items:flex-end;gap:10px}
+.topic .tp canvas{flex:none;width:84px;height:84px}
+.topic .tpb{position:relative;flex:1;background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:8px 10px;font-size:15px;line-height:1.65;margin-bottom:8px}
+.topic .tpb::before{content:"";position:absolute;left:-12px;bottom:12px;border:6px solid transparent;border-right-color:var(--ink);border-right-width:9px}
+.topic .tpb .who{display:inline-block;background:var(--yellow);border:2px solid var(--ink);padding:0 6px;font-size:13px;margin-right:6px}
+.topic .tpb .kind{font-size:13px;color:var(--muted)}
+.topic .tpb p{margin:4px 0 2px}
+.topic .tpb small{display:block;font-size:12px;color:var(--muted)}
+.news{margin-top:12px;border-top:2px dashed #cdb98d;padding-top:10px}
+.news h3{margin:0 0 8px;font-size:15px;font-weight:500;line-height:1.4}
+.news h3 small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.topic>.news:first-child{margin-top:0;border-top:0;padding-top:0}
+.news ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.news li a{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:6px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.55}
+.news li a span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.news li a:hover span,.news li a:focus span{text-decoration:underline}
+.news time{font-size:13px;color:var(--muted);padding-top:1px}
+.news .nw{display:inline-block;background:var(--red);color:#fff;font-size:12px;line-height:1.5;padding:0 4px;margin-right:5px;border:2px solid var(--ink)}
+.news .more{display:inline-block;margin-top:8px;font-size:13px;color:var(--ink)}
+@media(max-width:420px){.topic .tp canvas{width:56px;height:56px}.topic .tpb{font-size:15px}}
 </style>
 </head>
 <body>
@@ -231,6 +253,7 @@ footer a{color:#e9e2ff}
       <div class="stage"><canvas class="spr" id="hostCv" width="112" height="112" aria-hidden="true"></canvas>
         <div class="bub"><span class="who" id="hostName"></span><div id="hostSay"></div></div></div>
       <div class="panelbox today" id="todayBox"></div>
+      <div class="panelbox topic" id="topicBox"></div>
       <div class="panelbox">
         <h2 class="sec">借閱章卡 <small id="cardNo"></small></h2>
         <div class="scard" id="scard"></div>
@@ -462,17 +485,33 @@ function hud(){const n=Object.keys(S.got).length;
 function catTag(c){const C=CATS[c];return `<span class="tag" style="background:${C.col};color:${C.ink}">${esc(C.name)}</span>`}
 function nextMs(){return MS.find(m=>nSt()<m.n)}
 
+const TIPS=window.DAILY_TIPS||{},FACTS=window.DAILY_DAY_FACTS||{};
+function holSay(h){return h.base?h.say.replace('{N}',+TODAY.slice(0,4)-h.base):h.say}
+function tipOn(ds){const k=dnum(ds)-dnum(EPOCH),fx=FACTS[ds.slice(5)];
+  if(fx)return {who:fx.who,t:fx.t.replace('{N}',+ds.slice(0,4)-fx.base),src:'資料：'+fx.src,kind:'今天是什麼日子'};
+  const who=CAPS[mod(k,4)],L=TIPS[who]||[];if(!L.length)return null;const x=L[mod(Math.floor(k/4),L.length)];
+  return {who,t:x[1],src:'出自箱'+'一二三四'[CAPS.indexOf(who)]+' '+x[0]+' 展板',kind:'檔案小知識'}}
+let NEWS=null;
+function newsHTML(){if(!NEWS||!NEWS.items||!NEWS.items.length)return '';
+  const t=dnum(TODAY),li=NEWS.items.slice(0,3).map(n=>{const a=t-dnum(n.d),nw=a>=0&&a<=3;
+    return `<li><a href="${esc(n.u)}" target="_blank" rel="noopener"><time>${+n.d.slice(5,7)}/${+n.d.slice(8)}</time><span>${nw?'<b class="nw">新</b>':''}${esc(n.t)}</span></a></li>`}).join('');
+  return `<div class="news"><h3>檔案局新聞<small>國家發展委員會檔案管理局・新聞專區</small></h3><ul>${li}</ul><a class="more" href="${esc(NEWS.src)}" target="_blank" rel="noopener">看更多檔案局新聞 ↗</a></div>`}
+function topic(){const box=$('topicBox');if(!box)return;const tp=SOLEMN?null:tipOn(TODAY);
+  box.innerHTML=(tp?`<h2 class="sec">今日話題 <small>${md(TODAY)}</small></h2><div class="tp"><div class="tpb"><span class="who">${ROLE[tp.who]}</span><span class="kind">${tp.kind}</span><p>${esc(tp.t)}</p><small>${esc(tp.src)}</small></div></div>`:'')+newsHTML();
+  box.hidden=!box.innerHTML;
+  if(tp){const cv=sprite(tp.who,innerWidth<=420?56:84,'talk');box.querySelector('.tp').prepend(cv);setTimeout(()=>{if(cv._expr==='talk')setExpr(cv,'idle')},2000)}
+  if(!NEWS)fetch('news.json?d='+TODAY).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){NEWS=j;topic()}}).catch(()=>{})}
 const b4={home(){
   hud();const r=$('homeRibbon');r.innerHTML='';
   if(SOLEMN)r.innerHTML=`<div class="ribbon quiet">${esc(HD.say)}</div>`;
-  else if(HD)r.innerHTML=`<div class="ribbon">${esc(HD.name)}限定：${esc(LOOKNAME[HD.look]||'')}${HD.look?'（換裝室可以關掉）':''}</div>`;
+  else if(HD)r.innerHTML=HD.look?`<div class="ribbon">${esc(HD.name)}限定：${esc(LOOKNAME[HD.look]||'')}（換裝室可以關掉）</div>`:`<div class="ribbon">今天是${esc(HD.name)}</div>`;
   if(OT){const y=+TODAY.slice(0,4)-OT.y;r.innerHTML+=`<div class="ribbon otd">${y} 年前的今天｜${esc(OT.t)}</div>`}
   const cv=$('hostCv');adopt(cv,HOST,SOLEMN?'calm':'talk');setTimeout(()=>{if(cv._expr==='talk')setExpr(cv,'idle')},2400);
   $('hostName').textContent=ROLE[HOST];
   const first=nSt()===0&&!doneToday();
   let say=first?'每天這裡會送來一份真的國家檔案。看三句導讀、答對一題，就能收進你的檔案庫，也能在借閱章卡上蓋一格章。'
     :doneToday()?(PREVIEW?'今天的檔案收好了。<br>下一份明天送到。':`今天的檔案收好了。<br>下一份在 <span id="cd"></span> 後送到。`)
-    :HD&&!SOLEMN?HD.say:'今天的檔案送到了，<br>一起打開看看。';
+    :HD&&!SOLEMN?holSay(HD):'今天的檔案送到了，<br>一起打開看看。';
   if(SOLEMN&&!doneToday())say='今天的檔案，請慢慢看。';
   $('hostSay').innerHTML=say;tick();
   const got=S.got[TID];
@@ -492,6 +531,7 @@ const b4={home(){
   if(nm)g=`再蓋 <b>${nm.n-n}</b> 格，解鎖：${esc(nm.name)}。`;else g=`隊長配件都解鎖了。之後每蓋滿 7 格，送一張補領券。`;
   const tk=tickets();if(tk)g+=`你有 <b>${tk}</b> 張補領券，可以到「我的檔案庫」補收錯過的檔案。`;
   $('goal').innerHTML=g;
+  topic();
 },
 lib(){hud();const got=S.got,ms=new Set(missed()),n=Object.keys(got).length;
   $('libN').textContent=`已收 ${n} / ${F.length} 份`;$('libBar').style.width=(n/F.length*100)+'%';
