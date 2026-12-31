@@ -38,11 +38,11 @@
       say: '兒童節快樂！今天由你當隊長，我來當你的助手。' },
     { on: '06-09', name: '國際檔案日', t: '國際檔案日', s: '今天，世界各地的檔案館一起過節。', fx: 'confetti',
       say: '今天是國際檔案日，世界各地的檔案館都在過節呢！' },
-    { on: '09-28', name: '教師節', t: '教師節快樂', s: '謝謝每一位帶大家認識檔案的老師。', fx: 'confetti',
+    { on: '09-28', name: '教師節', t: '教師節快樂', s: '謝謝帶大家認識檔案的老師。', fx: 'confetti',
       say: '教師節快樂！如果老師在旁邊，記得說聲謝謝。' },
     { on: '10-10', name: '國慶日', t: '國慶日快樂', s: '翻開國家檔案，看看一路走來的故事。', fx: 'fireworks',
       say: '國慶日快樂！國家一路走來的故事，都留在檔案裡。' },
-    { on: '11-22', name: '國家檔案館開館紀念日', t: '國家檔案館 {A} 歲了', s: '{A} 年前的今天，國家檔案館正式開館。', fx: 'confetti',
+    { on: '11-22', name: '國家檔案館開館紀念日', t: '國家檔案館 {A} 歲', s: '{A} 年前的今天，國家檔案館正式開館。', fx: 'confetti',
       say: '今天是國家檔案館的生日！{A} 年前的今天，國家檔案館在林口正式開館。' }
   ];
 
@@ -92,7 +92,7 @@
   var cur = null, day = '', hushed = false;
   function pad(n) { return String(n).padStart(2, '0'); }
   /* 一句一句斷行，不會把一句話從中間切開 */
-  function sent(el, t) { el.textContent = ''; (t.match(/[^。！？]+[。！？]?/g) || []).forEach(function (x) { var i = document.createElement('i'); i.textContent = x; el.appendChild(i); }); }
+  function sent(el, t) { el.textContent = ''; (t.match(/[^，。！？]+[，。！？]?/g) || []).forEach(function (x) { var i = document.createElement('i'); i.textContent = x; el.appendChild(i); }); }
   function tick() {
     var d = iso();
     if (d !== day) { day = d; cur = find(d);
