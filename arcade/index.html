@@ -922,7 +922,7 @@ $('bResume').onclick=()=>{ac();SFX.click();bgm('map');openMap()};
 async function intro(){
   show('chat');chatScene('gate');const st=$('chatStage');st.innerHTML='';const g=sprite('guide',144);g.classList.add('bob');const me=sprite('player',120);st.append(me,g);
   const G=DATA.guide.name;$('chatProg').textContent='序章 ・ 和導覽員聊聊';
-  await talk(g,G,['嗨！我是檔案導覽員卷卷。歡迎來到「檔案國家隊」的訓練基地！']);
+  await talk(g,G,['嗨！我是檔案導覽員卷卷。歡迎來到「檔案國家隊」的訓練基地！',...(window.FEST?FEST.say():[])]);
   if(ROOM&&netOK()){await line(g,G,`你的朋友邀請你加入連線遊戲室 ${ROOM}！要加入嗎？`);if(!(await choose(['加入！','不用，我要自己選玩法']))){setMode('net');return guestJoin(true)}}
   await line(g,G,'這次是幾個人一起玩呢？');
   let md=await choose(['一個人玩','兩個人輪流玩（同一台手機或平板）','兩個人連線（各用自己的手機）']);
@@ -1422,6 +1422,7 @@ document.querySelectorAll('#tourBar [data-tour]').forEach(b=>b.onclick=()=>{SFX.
 title();
 })();
 </script>
+<script src="greetings.js?v=1"></script>
 <script src="../daily/files.js?v=1230"></script>
 <script src="../daily/badge.js?v=1230"></script>
 </body>
