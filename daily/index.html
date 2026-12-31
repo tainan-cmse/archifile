@@ -227,18 +227,46 @@ footer a{color:#e9e2ff}
 .topic .tpb .kind{font-size:13px;color:var(--muted)}
 .topic .tpb p{margin:4px 0 2px}
 .topic .tpb small{display:block;font-size:12px;color:var(--muted)}
-.news{margin-top:12px;border-top:2px dashed #cdb98d;padding-top:10px}
-.news h3{margin:0 0 8px;font-size:15px;font-weight:500;line-height:1.4}
-.news h3 small{display:block;font-size:12px;color:var(--muted);font-weight:500}
-.topic>.news:first-child{margin-top:0;border-top:0;padding-top:0}
-.news ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-.news li a{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:6px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.55}
-.news li a span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.news li a:hover span,.news li a:focus span{text-decoration:underline}
-.news time{font-size:13px;color:var(--muted);padding-top:1px}
-.news .nw{display:inline-block;background:var(--red);color:#fff;font-size:12px;line-height:1.5;padding:0 4px;margin-right:5px;border:2px solid var(--ink)}
-.news .more{display:inline-block;margin-top:8px;font-size:13px;color:var(--ink)}
+
 @media(max-width:420px){.topic .tp canvas{width:56px;height:56px}.topic .tpb{font-size:15px}}
+
+/* 檔案局新聞台：老電視裡的新聞棚。上方對白框由主播說新聞，中間大大的日期時間，下面兩位隊長坐在主播台後面（每天隨機雙主播） */
+.newsdesk{margin-top:14px}
+.tvset{background:linear-gradient(#8a5a33,#6d4426);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:12px 12px 10px}
+.crt{position:relative;border-radius:18px/14px;overflow:hidden;border:4px solid #1b130d;box-shadow:inset 0 0 0 2px #3a2a1c}
+.studio{position:relative;display:flex;flex-direction:column;min-height:260px;background:
+  linear-gradient(#0c1d57,#10287a 55%,#0c1d57),#10287a}
+.studio::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,transparent 0 23px,rgba(90,150,255,.55) 23px 25px),
+  repeating-linear-gradient(0deg,transparent 0 23px,rgba(90,150,255,.55) 23px 25px);opacity:.55}
+.studio>*{position:relative}
+.studio .say{margin:10px 10px 0;background:#0b0b10;border:3px solid var(--red);box-shadow:0 0 0 2px #000,inset 0 0 0 2px #5a1a14;border-radius:6px;padding:8px 10px;min-height:5.6em;color:#fff;font:15px/1.6 var(--tx);font-weight:500;text-decoration:none;display:block}
+.studio .say b{display:inline-block;color:var(--yellow);font-weight:500;margin-right:6px}
+.studio .say .cur{display:inline-block;width:.55em;height:1em;background:#fff;vertical-align:-2px;margin-left:2px;animation:airblink .8s steps(2) infinite}
+.studio .clock{flex:1;display:grid;place-items:center;align-content:center;gap:2px;padding:8px 6px;color:#f2f2f2;text-shadow:2px 2px 0 #000;text-align:center}
+.studio .clock .d{font:var(--pS)/1.3 var(--px);-webkit-font-smoothing:none}
+.studio .clock .d span{display:inline-block;white-space:nowrap;margin:0 .3em}
+.studio .clock .t{font:var(--pL)/1.1 var(--px);-webkit-font-smoothing:none;letter-spacing:.04em}
+.studio .bench{height:116px;display:flex;justify-content:space-around;align-items:flex-end;padding:0 8%}
+.studio .bench canvas{width:112px;height:112px}
+.studio .desk{position:relative;height:44px;background:linear-gradient(#e8e8ec,#bdbdc6);border-top:3px solid #000;display:grid;place-items:center;font:var(--pS)/1 var(--px);color:#13606a;-webkit-font-smoothing:none;margin-top:-38px;box-shadow:inset 0 3px 0 #fff}
+.studio .desk small{font:12px/1 var(--tx);color:#555;margin-left:8px}
+.studio .air{position:absolute;right:8px;top:50%;transform:translateY(-50%);color:#fff;font:11px/1.5 var(--tx);font-weight:500;background:#000;border:2px solid #000;padding:0 5px}
+.studio .air::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff3b30;margin-right:4px;vertical-align:1px;animation:airblink 1.2s steps(2) infinite}
+@keyframes airblink{50%{opacity:.2}}
+.crt::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.35) 100%)}
+.tvctl{display:flex;align-items:center;gap:8px;margin-top:10px}
+.tvctl button,.tvctl a{min-height:40px;background:#2a1a0e;color:#f5d9a0;border:2px solid #000;border-radius:6px;box-shadow:0 3px 0 #000;font:14px/1 var(--tx);font-weight:500;padding:0 10px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.tvctl .go{flex:1;justify-content:center;background:var(--yellow);color:var(--ink)}
+.tvctl .go[aria-disabled="true"]{opacity:.55;pointer-events:none}
+.tvctl .dots{display:flex;gap:4px;margin-left:auto}
+.tvctl .dots i{width:8px;height:8px;border-radius:50%;background:#3a2414;border:1px solid #000}
+.tvctl .dots i.on{background:#7cff6b}
+.newsdesk .more{display:inline-block;margin-top:8px;font-size:13px;color:var(--ink)}
+.newsdesk.quiet .tvset{background:linear-gradient(#77706a,#5d5751)}.newsdesk.quiet .studio{filter:grayscale(.6)}
+@media(max-width:420px){.studio{min-height:250px}.studio .say{font-size:14px;min-height:6.4em}.studio .bench{height:88px;padding:0 4%}.studio .bench canvas{width:84px;height:84px}.studio .desk{height:36px;margin-top:-28px;justify-items:start;padding-left:12px}.studio .desk small{display:none}.tvctl .dots{display:none}}
+.newsdesk .sec{flex-wrap:wrap;row-gap:0}.newsdesk .sec>span{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.studio .air::before,.studio .say .cur{animation:none}}
 </style>
 </head>
 <body>
@@ -492,14 +520,47 @@ function tipOn(ds){const k=dnum(ds)-dnum(EPOCH),fx=FACTS[ds.slice(5)];
   const who=CAPS[mod(k,4)],L=TIPS[who]||[];if(!L.length)return null;const x=L[mod(Math.floor(k/4),L.length)];
   return {who,t:x[1],src:'出自箱'+'一二三四'[CAPS.indexOf(who)]+' '+x[0]+' 展板',kind:'檔案小知識'}}
 let NEWS=null;
+let NI=0,NT=null;
+function anchorsOn(ds){const R=rng(dnum(ds)*97+13),a=CAPS.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,2)}  // 每天隨機兩位隊長雙主播
+const WK='日一二三四五六';
 function newsHTML(){if(!NEWS||!NEWS.items||!NEWS.items.length)return '';
-  const t=dnum(TODAY),li=NEWS.items.slice(0,3).map(n=>{const a=t-dnum(n.d),nw=a>=0&&a<=3;
-    return `<li><a href="${esc(n.u)}" target="_blank" rel="noopener"><time>${+n.d.slice(5,7)}/${+n.d.slice(8)}</time><span>${nw?'<b class="nw">新</b>':''}${esc(n.t)}</span></a></li>`}).join('');
-  return `<div class="news"><h3>檔案局新聞<small>國家發展委員會檔案管理局・新聞專區</small></h3><ul>${li}</ul><a class="more" href="${esc(NEWS.src)}" target="_blank" rel="noopener">看更多檔案局新聞 ↗</a></div>`}
+  const L=NEWS.items.slice(0,5);
+  return `<div class="newsdesk${SOLEMN?' quiet':''}"><h2 class="sec"><span>檔案局新聞台</span><small>每天隨機雙主播</small></h2>
+   <div class="tvset"><div class="crt"><div class="studio">
+     <a class="say" id="nwSay" target="_blank" rel="noopener" aria-live="polite"></a>
+     <div class="clock"><span class="d" id="nwD"></span><span class="t" id="nwTm"></span></div>
+     <div class="bench"><canvas class="spr" id="anc1" width="84" height="84" aria-hidden="true"></canvas><canvas class="spr" id="anc2" width="84" height="84" aria-hidden="true"></canvas></div>
+     <div class="desk"><span>檔案局新聞<small>國家發展委員會檔案管理局</small></span><span class="air">ON AIR</span></div>
+   </div></div>
+   <div class="tvctl"><button id="nwPrev" aria-label="上一則">◀</button><a class="go" id="nwGo" target="_blank" rel="noopener">看這則新聞 ↗</a><button id="nwNext" aria-label="下一則">▶</button><span class="dots">${['',...L].map((_,i)=>`<i data-i="${i}"></i>`).join('')}</span></div></div>
+   <a class="more" href="${esc(NEWS.src)}" target="_blank" rel="noopener">看更多檔案局新聞 ↗</a></div>`}
+let TYP=null;
+function newsWire(){const say=$('nwSay');if(!say)return;const L=NEWS.items.slice(0,5),t=dnum(TODAY),AN=anchorsOn(TODAY),cvs=[$('anc1'),$('anc2')],small=innerWidth<=420;
+  cvs.forEach((c,k)=>{c.width=c.height=small?84:112;adopt(c,AN[k],SOLEMN?'calm':'idle')});
+  const [Y,M,D]=TODAY.split('-').map(Number),wd=new Date(Date.UTC(Y,M-1,D)).getUTCDay();
+  $('nwD').innerHTML=`<span>民國 ${Y-1911} 年 ${M} 月 ${D} 日</span><span>星期${WK[wd]}</span>`;
+  const clk=()=>{const n=new Date(Date.now()+8*36e5),h=n.getUTCHours(),m=n.getUTCMinutes(),el=$('nwTm');if(!el)return;
+    el.textContent=`${h<12?'上午':'下午'} ${h%12||12}時${String(m).padStart(2,'0')}分`};clk();
+  const hr=new Date(Date.now()+8*36e5).getUTCHours(),hi=hr<11?'早安':hr<18?'午安':'晚安';
+  const lines=[{who:0,t:SOLEMN?`這裡是檔案局新聞台。今天是和平紀念日，我們安靜地播報。`:`${hi}，這裡是檔案局新聞台。今天由我和${ROLE[AN[1]]}為你播報檔案局的最新消息。`,u:''}]
+    .concat(L.map((n,i)=>{const a=t-dnum(n.d),nw=a>=0&&a<=3;return {who:(i+1)%2,t:`${i===0?'第一則':'下一則'}${nw?'最新消息':'新聞'}，${+n.d.slice(5,7)} 月 ${+n.d.slice(8)} 日。${n.t}`,u:n.u}}));
+  const go=$('nwGo'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const showN=(i,manual)=>{NI=mod(i,lines.length);const ln=lines[NI],cv=cvs[ln.who],other=cvs[1-ln.who];
+    document.querySelectorAll('.tvctl .dots i').forEach(x=>x.classList.toggle('on',+x.dataset.i===NI));
+    if(ln.u){say.href=ln.u;go.href=ln.u;go.removeAttribute('aria-disabled')}else{say.removeAttribute('href');go.removeAttribute('href');go.setAttribute('aria-disabled','true')}
+    const head=`<b>${ROLE[AN[ln.who]]}</b>`;clearInterval(TYP);if(!SOLEMN)setExpr(other,'idle');
+    if(RM){say.innerHTML=head+esc(ln.t);if(!SOLEMN)setExpr(cv,'talk',1600)}
+    else{let k=0;if(!SOLEMN)setExpr(cv,'talk');TYP=setInterval(()=>{k+=2;if(k>=ln.t.length){k=ln.t.length;clearInterval(TYP);say.innerHTML=head+esc(ln.t);if(!SOLEMN)setExpr(cv,'idle');return}
+      say.innerHTML=head+esc(ln.t.slice(0,k))+'<span class="cur"></span>'},45)}
+    if(manual&&!SOLEMN&&window.SFX)SFX.click()};
+  clearInterval(NT);const auto=()=>{clearInterval(NT);NT=setInterval(()=>{clk();if(cur==='home'&&!document.hidden&&!RM)showN(NI+1)},8000)};
+  $('nwPrev').onclick=()=>{showN(NI-1,1);auto()};$('nwNext').onclick=()=>{showN(NI+1,1);auto()};
+  showN(NI);auto()}
 function topic(){const box=$('topicBox');if(!box)return;const tp=SOLEMN?null:tipOn(TODAY);
   box.innerHTML=(tp?`<h2 class="sec">今日話題 <small>${md(TODAY)}</small></h2><div class="tp"><div class="tpb"><span class="who">${ROLE[tp.who]}</span><span class="kind">${tp.kind}</span><p>${esc(tp.t)}</p><small>${esc(tp.src)}</small></div></div>`:'')+newsHTML();
   box.hidden=!box.innerHTML;
   if(tp){const cv=sprite(tp.who,innerWidth<=420?56:84,'talk');box.querySelector('.tp').prepend(cv);setTimeout(()=>{if(cv._expr==='talk')setExpr(cv,'idle')},2000)}
+  if(NEWS)newsWire();
   if(!NEWS)fetch('news.json?d='+TODAY).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){NEWS=j;topic()}}).catch(()=>{})}
 const b4={home(){
   hud();const r=$('homeRibbon');r.innerHTML='';
