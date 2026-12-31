@@ -1,0 +1,29 @@
+# 每日一檔：每天抓檔案管理局官網「新聞專區」最新消息，更新 daily/news.json
+name: daily-news
+on:
+  schedule:
+    - cron: '7 16 * * *'   # 臺灣時間 00:07
+    - cron: '7 4 * * *'    # 臺灣時間 12:07
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-news
+  cancel-in-progress: false
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch news
+        run: python3 daily/tools/fetch_news.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- daily/news.json; then echo "no change"; exit 0; fi
+          git config user.name "archifile-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daily/news.json
+          git commit -m "每日一檔：更新檔案局新聞"
+          git pull --rebase -q origin main
+          git push -q origin HEAD:main
