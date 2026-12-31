@@ -62,7 +62,7 @@
   box.innerHTML = '<span class="ft"></span><span class="fs"></span><span class="fc" hidden aria-live="off"></span>';
   line.insertAdjacentElement('afterend', box);
   var cv = document.createElement('canvas'); cv.className = 'festfx'; cv.setAttribute('aria-hidden', 'true'); cv.hidden = true;
-  host.insertBefore(cv, host.firstChild);
+  host.insertBefore(cv, host.querySelector('.logo')); /* 一定要排在背景（檔案館場景）後面，不然會被蓋住 */
 
   var cur = null, day = '', hushed = false;
   function pad(n) { return String(n).padStart(2, '0'); }
