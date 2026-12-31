@@ -49,13 +49,13 @@
     '#fest{flex:none;box-sizing:border-box;width:max-content;max-width:min(560px,96%);background:#b3231a;color:#fff;border:4px solid var(--ink);outline:3px solid var(--yellow);outline-offset:-8px;box-shadow:6px 6px 0 var(--ink);padding:14px 26px 13px;display:grid;gap:4px;justify-items:center}' +
     '#fest[hidden]{display:none}' +
     '#fest .ft{font:400 36px/1.15 var(--px);-webkit-font-smoothing:none;color:var(--yellow);letter-spacing:.05em;text-shadow:3px 3px 0 var(--ink)}' +
-    '#fest .fs{font:500 17px/1.5 var(--tx);text-wrap:balance}' +
+    '#fest .fs{font:500 17px/1.5 var(--tx);text-wrap:balance}#fest .fs i{font-style:normal;display:inline-block}' +
     '#fest .fc{font:500 15px/1.5 var(--tx);background:var(--ink);padding:1px 10px;margin-top:3px;font-variant-numeric:tabular-nums}' +
     '#fest .fc[hidden]{display:none}' +
     '#fest .fc b{font-weight:700;color:var(--yellow);margin-left:4px}' +
     '#fest.sol{background:#55555c;outline-color:#cfccc4}#fest.sol .ft{color:#fff}' +
     '#v-title.hasfest .press{display:none}' +
-    '@media(max-width:640px){#fest{padding:12px 16px 11px;box-shadow:4px 4px 0 var(--ink)}#fest .ft{font-size:28px}#fest .fs{font-size:15px}#fest .fc{font-size:14px}#v-title.hasfest .tiny{display:none}#v-title.hasfest .logo{padding:10px 18px 8px}}';
+    '@media(max-width:640px){#fest{padding:12px 16px 11px;box-shadow:4px 4px 0 var(--ink)}#fest .ft{font-size:28px}#fest .fs{font-size:15px}#fest .fc{font-size:14px}#v-title.hasfest .tiny,#v-title.hasfest .tagline{display:none}}';
   document.head.appendChild(css);
 
   var box = document.createElement('div'); box.id = 'fest'; box.hidden = true; box.setAttribute('role', 'status');
@@ -66,12 +66,14 @@
 
   var cur = null, day = '', hushed = false;
   function pad(n) { return String(n).padStart(2, '0'); }
+  /* 一句一句斷行，不會把一句話從中間切開 */
+  function sent(el, t) { el.textContent = ''; (t.match(/[^。！？]+[。！？]?/g) || []).forEach(function (x) { var i = document.createElement('i'); i.textContent = x; el.appendChild(i); }); }
   function tick() {
     var d = iso();
     if (d !== day) { day = d; cur = find(d);
       host.classList.toggle('hasfest', !!cur); box.hidden = !cur; cv.hidden = !(cur && cur.fx);
       if (cur) { box.classList.toggle('sol', !!cur.solemn);
-        box.querySelector('.ft').textContent = fill(cur.t); box.querySelector('.fs').textContent = fill(cur.s);
+        box.querySelector('.ft').textContent = fill(cur.t); sent(box.querySelector('.fs'), fill(cur.s));
         box.querySelector('.fc').hidden = !cur.count;
         if (cur.solemn && !hushed) { hushed = true; var b = document.getElementById('bSnd'); if (b && b.getAttribute('aria-pressed') === 'true') b.click(); } } }
     if (cur && cur.count) { var left = Math.floor((864e5 - (now() + H8) % 864e5) / 1000);
@@ -84,9 +86,9 @@
   var FX = {
     fireworks: function (c, w, h, g, f) { /* 在天空的幾個位置輪流放 */
       for (var k = 0; k < 5; k++) { var T = 34, a = f + k * 13, n = Math.floor(a / T), p = a % T, s = n * 7 + k * 31;
-        var side = (k + n) % 2, x = Math.round(w * (side ? .72 + rnd(s) * .24 : .04 + rnd(s) * .24)), y = Math.round(g * (.14 + rnd(s + 1) * .42)), col = COL[(k + n) % COL.length];
+        var side = (k + n) % 2, x = Math.round(w * (side ? .72 + rnd(s) * .24 : .04 + rnd(s) * .24)), y = Math.round(g * (.1 + rnd(s + 1) * (w < 110 ? .7 : .42))), col = COL[(k + n) % COL.length];
         if (p < 9) { var ry = Math.round(g + (y - g) * (p / 9)); c.fillStyle = '#fff'; c.fillRect(x, ry, 1, 2); c.fillStyle = col; c.fillRect(x, ry + 2, 1, 2); continue; }
-        var q = p - 9; if (q > 20) continue; var R = 13 * (1 - Math.pow(1 - Math.min(1, q / 12), 2)), drop = q > 10 ? (q - 10) * .5 : 0;
+        var q = p - 9; if (q > 20) continue; var R = (w < 110 ? 10 : 13) * (1 - Math.pow(1 - Math.min(1, q / 12), 2)), drop = q > 10 ? (q - 10) * .5 : 0;
         for (var j = 0; j < 16; j++) { if (q > 13 && (j + q) % 2) continue; var an = j * Math.PI / 8, r2 = j % 2 ? R : R * .62;
           c.fillStyle = j % 2 ? col : '#fff'; c.fillRect(Math.round(x + Math.cos(an) * r2), Math.round(y + Math.sin(an) * r2 + drop), q < 8 ? 2 : 1, q < 8 ? 2 : 1); }
         if (q < 3) { c.fillStyle = '#fff'; c.fillRect(x - 1, y - 1, 3, 3); } } }
