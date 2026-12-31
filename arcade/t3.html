@@ -2,7 +2,7 @@
 /* f=檔名|日期|寬x高|倍率,... ；h=3 模擬 3 倍螢幕的字級；n=1 新玩家（沒有「繼續」按鈕） */
 const q=new URLSearchParams(location.search),z=+(q.get('z')||.6),h3=q.get('h')==='3',out=[];
 q.get('f').split(',').forEach(x=>{const [n,d,s]=x.split('|'),[w,h]=s.split('x').map(Number);const b=document.createElement('div');b.style.cssText=`width:${w*z}px;color:#fff`;const c=document.createElement('div');c.style.cssText=`height:${Math.min(h,700)*z}px;overflow:hidden`;
- const f=document.createElement('iframe');f.width=w;f.height=h;f.scrolling='no';f.style.cssText=`border:0;transform:scale(${z});transform-origin:0 0`;f.src=n+'.html?d='+d;
+ const f=document.createElement('iframe');f.width=w;f.height=h;f.scrolling='no';f.style.cssText=`border:0;transform:scale(${z});transform-origin:0 0`;f.setAttribute('aria-hidden','true');f.src=n+'.html?d='+d;
  f.onload=()=>{const D=f.contentDocument;if(h3){const st=D.createElement('style');st.textContent=':root{--pS:16px!important;--pM:20px!important;--pD:20px!important;--pL:24px!important}';D.head.appendChild(st)}
   setTimeout(()=>{const r=D.getElementById('bResume');r.hidden=q.get('n')==='1';setTimeout(()=>{f.contentWindow.scrollTo(0,D.querySelector('.bezel').offsetTop-4);const v=D.getElementById('v-title'),V=v.getBoundingClientRect(),R=e=>e.getBoundingClientRect();
    const els=[...v.children].filter(e=>e.offsetParent&&e.tagName!=='CANVAS'&&!/pics|scnhud/.test(e.className));const hud=v.querySelector('.scnhud'),top=Math.round(R(els[0]).top-V.top),bot=Math.round(R(hud).top-R(els[els.length-1]).bottom);
