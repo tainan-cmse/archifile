@@ -85,7 +85,7 @@
   function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   var FX = {
     fireworks: function (c, w, h, g, f) { /* 在天空的幾個位置輪流放 */
-      for (var k = 0; k < 5; k++) { var T = 34, a = f + k * 13, n = Math.floor(a / T), p = a % T, s = n * 7 + k * 31;
+      for (var k = 0, K = w < 110 ? 8 : 6; k < K; k++) { var T = 34, a = f + k * 13, n = Math.floor(a / T), p = a % T, s = n * 7 + k * 31;
         var side = (k + n) % 2, x = Math.round(w * (side ? .72 + rnd(s) * .24 : .04 + rnd(s) * .24)), y = Math.round(g * (.1 + rnd(s + 1) * (w < 110 ? .7 : .42))), col = COL[(k + n) % COL.length];
         if (p < 9) { var ry = Math.round(g + (y - g) * (p / 9)); c.fillStyle = '#fff'; c.fillRect(x, ry, 1, 2); c.fillStyle = col; c.fillRect(x, ry + 2, 1, 2); continue; }
         var q = p - 9; if (q > 20) continue; var R = (w < 110 ? 10 : 13) * (1 - Math.pow(1 - Math.min(1, q / 12), 2)), drop = q > 10 ? (q - 10) * .5 : 0;
