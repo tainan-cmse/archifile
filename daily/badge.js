@@ -73,6 +73,7 @@
     '.dly-sign .bd{display:none}.dly-walk.open .dly-sign .bd{display:block;animation:dlyopen .32s steps(4) both}' +
     '@keyframes dlyopen{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}' +
     '.dly-sign .w{display:inline-block;background:#f4e64b;border:2px solid #17121f;padding:0 6px;font-size:13px;line-height:1.5;margin-top:6px}' +
+    '.dly-sign .nw,.dly-tpb .nw{white-space:nowrap}' +
     '.dly-sign p{margin:4px 0 2px}.dly-sign small{display:block;font-size:12px;color:#6b6257}' +
     '.dly-stick{position:absolute;z-index:1;right:29px;bottom:46px;width:6px;height:56px;background:#8a5a2a;box-shadow:inset 2px 0 0 #b98446,inset -1px 0 0 #5a3a1e}' +
     '.dly-guy{position:relative;z-index:2;width:84px;height:84px;margin-right:20px;background:0 0/252px 84px no-repeat;image-rendering:pixelated;cursor:pointer}' +
@@ -115,8 +116,9 @@
     if (fx) tip = { who: fx.who, t: fx.t.replace('{N}', +TODAY.slice(0, 4) - fx.base), src: '資料：' + fx.src, kind: '今天是什麼日子' };
     else { var who = CAPS[mod(kk, 4)], L = TIPS[who] || []; if (L.length) { var x = L[mod(Math.floor(kk / 4), L.length)]; tip = { who: who, t: x[1], src: '出自箱' + '一二三四'.charAt(CAPS.indexOf(who)) + ' ' + x[0] + ' 展板', kind: '檔案小知識' }; } }
   }
+  function escT(t) { return esc(t).replace(/《[^》]{1,8}》|\d+ 年 \d+ 月 \d+ 日/g, function (m) { return '<span class="nw">' + m + '</span>'; }); }   /* 書名、日期不拆行 */
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var tipB = tip ? '<div class="dly-tpb"><h4>今日話題</h4><br><span class="w">' + ROLE[tip.who] + '</span><span class="k">' + tip.kind + '</span><p>' + esc(tip.t) + '</p><small>' + esc(tip.src) + '</small></div>' : '',
+  var tipB = tip ? '<div class="dly-tpb"><h4>今日話題</h4><br><span class="w">' + ROLE[tip.who] + '</span><span class="k">' + tip.kind + '</span><p>' + escT(tip.t) + '</p><small>' + escT(tip.src) + '</small></div>' : '',
       tipImg = tip ? '<img src="' + DAILY + 'img/cap_' + tip.who + '.png" alt="" width="84" height="84">' : '';
   var tipHTML = tip ? '<div class="dly-tp">' + tipImg + tipB + '</div>' : '';
 
@@ -138,7 +140,7 @@
   var wk = null, wkDone = false, wkT = 0, wkTm = [];
   if (tip) {
     wk = document.createElement('div'); wk.className = 'dly-walk'; wk.setAttribute('role', 'note'); wk.setAttribute('aria-label', '今日話題');
-    wk.innerHTML = '<div class="dly-sign"><div class="hd"><b>今日話題</b><span>' + tip.kind + '</span></div><div class="bd"><span class="w">' + ROLE[tip.who] + '</span><p>' + esc(tip.t) + '</p><small>' + esc(tip.src) + '</small></div></div>' +
+    wk.innerHTML = '<div class="dly-sign"><div class="hd"><b>今日話題</b><span>' + tip.kind + '</span></div><div class="bd"><span class="w">' + ROLE[tip.who] + '</span><p>' + escT(tip.t) + '</p><small>' + escT(tip.src) + '</small></div></div>' +
       '<i class="dly-stick"></i><div class="dly-guy" title="' + ROLE[tip.who] + '" style="background-image:url(' + DAILY + 'img/walk_' + tip.who + '.png)"></div>';
     wk.querySelector('.dly-guy').addEventListener('click', function () { var g = this; g.style.animation = 'none'; void g.offsetWidth; g.style.animation = 'dlyhop .5s steps(1)'; setTimeout(function () { g.style.animation = ''; }, 520); });
   }
